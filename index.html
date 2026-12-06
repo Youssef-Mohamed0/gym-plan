@@ -3,71 +3,81 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#090d14" id="metaThemeColor">
+  <meta name="theme-color" content="#05070b" id="metaThemeColor">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="خطة التضخيم">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="description" content="خطة التضخيم الشخصية الشاملة — رفيق الجيم الذكي لحماية وتر الرسغ وتغطية كل زوايا الجسم مع تتبع التقدم والأوزان والتغذية بالجرامات بدون إنترنت">
   <link rel="manifest" href="./manifest.json">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23090d14'/%3E%3Crect x='10' y='24' width='8' height='16' rx='3' fill='%2310b981'/%3E%3Crect x='46' y='24' width='8' height='16' rx='3' fill='%2310b981'/%3E%3Crect x='18' y='28' width='28' height='8' rx='2' fill='%23f59e0b'/%3E%3C/svg%3E">
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%23090d14'/%3E%3Crect x='30' y='66' width='22' height='48' rx='8' fill='%2310b981'/%3E%3Crect x='128' y='66' width='22' height='48' rx='8' fill='%2310b981'/%3E%3Crect x='52' y='79' width='76' height='22' rx='6' fill='%23f59e0b'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2305070b'/%3E%3Cellipse cx='32' cy='32' rx='24' ry='7' transform='rotate(-16 32 32)' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-opacity='0.88'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%2305070b' stroke='%23e2e8f0' stroke-width='2.6'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%2305070b'/%3E%3Cellipse cx='90' cy='90' rx='66' ry='19' transform='rotate(-16 90 90)' fill='none' stroke='%23ffffff' stroke-width='6' stroke-opacity='0.9'/%3E%3Ccircle cx='90' cy='90' r='31' fill='%2305070b' stroke='%23e2e8f0' stroke-width='7'/%3E%3C/svg%3E">
   <title>خطة التضخيم الشخصية الشاملة — Personal Hypertrophy Plan v6</title>
   <style>
     :root {
       color-scheme: dark;
-      --bg: #090d14;
-      --surface: #111824;
-      --surface-2: #172133;
-      --surface-3: #1e2b42;
-      --border: #243247;
-      --border-strong: #334663;
-      --text: #f3f6fa;
+      --bg: #05070b;
+      --surface: rgba(15, 18, 25, 0.72);
+      --surface-solid: #0f1219;
+      --surface-2: rgba(255, 255, 255, 0.045);
+      --surface-3: rgba(255, 255, 255, 0.09);
+      --border: rgba(255, 255, 255, 0.14);
+      --border-strong: rgba(255, 255, 255, 0.26);
+      --text: #ffffff;
+      --text-secondary: #e2e8f0;
       --muted: #94a3b8;
-      --primary: #10b981;
-      --primary-hover: #059669;
-      --primary-soft: rgba(16, 185, 129, 0.14);
-      --primary-border: rgba(16, 185, 129, 0.36);
-      --accent: #f59e0b;
-      --accent-hover: #d97706;
-      --accent-soft: rgba(245, 158, 11, 0.14);
-      --accent-border: rgba(245, 158, 11, 0.4);
+      --primary: #ffffff;
+      --on-primary: #05070b;
+      --primary-hover: #e2e8f0;
+      --primary-soft: rgba(255, 255, 255, 0.10);
+      --primary-border: rgba(255, 255, 255, 0.28);
+      --accent: #e2e8f0;
+      --on-accent: #05070b;
+      --accent-hover: #cbd5e1;
+      --accent-soft: rgba(226, 232, 240, 0.08);
+      --accent-border: rgba(226, 232, 240, 0.24);
+      --glow: 0 0 18px rgba(255, 255, 255, 0.22);
+      --glow-strong: 0 0 24px rgba(255, 255, 255, 0.34);
       --danger: #ef4444;
       --danger-soft: rgba(239, 68, 68, 0.13);
       --danger-border: rgba(239, 68, 68, 0.42);
-      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.22);
-      --hero-bg: linear-gradient(135deg, #0b2421 0%, #10192b 58%, #261b0e 100%);
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
-      --nav-height: 68px;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.32);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 9px;
+      --nav-height: 66px;
     }
 
     [data-theme="light"] {
       color-scheme: light;
-      --bg: #f4f6f8;
+      --bg: #f8fafc;
       --surface: #ffffff;
-      --surface-2: #eef2f6;
+      --surface-solid: #ffffff;
+      --surface-2: #f1f5f9;
       --surface-3: #e2e8f0;
-      --border: #d0dbe7;
-      --border-strong: #b4c3d4;
+      --border: #cbd5e1;
+      --border-strong: #94a3b8;
       --text: #0f172a;
+      --text-secondary: #1e293b;
       --muted: #475569;
-      --primary: #059669;
-      --primary-hover: #047857;
-      --primary-soft: #ecfdf5;
-      --primary-border: #86efac;
-      --accent: #d97706;
-      --accent-hover: #b45309;
-      --accent-soft: #fffbeb;
-      --accent-border: #fcd34d;
+      --primary: #0f172a;
+      --on-primary: #ffffff;
+      --primary-hover: #1e293b;
+      --primary-soft: rgba(15, 23, 42, 0.06);
+      --primary-border: rgba(15, 23, 42, 0.22);
+      --accent: #334155;
+      --on-accent: #ffffff;
+      --accent-hover: #1e293b;
+      --accent-soft: rgba(51, 65, 85, 0.07);
+      --accent-border: rgba(51, 65, 85, 0.24);
+      --glow: 0 4px 16px rgba(15, 23, 42, 0.10);
+      --glow-strong: 0 8px 24px rgba(15, 23, 42, 0.16);
       --danger: #dc2626;
       --danger-soft: #fef2f2;
       --danger-border: #fca5a5;
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
-      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
-      --hero-bg: linear-gradient(135deg, #065f46 0%, #0f3644 58%, #92400e 100%);
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      --shadow-sm: 0 3px 12px rgba(15, 23, 42, 0.05);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -75,15 +85,26 @@
       scroll-behavior: smooth;
       scroll-padding-top: 84px;
       -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
     }
     body {
       margin: 0;
       font-family: 'Cairo', 'Noto Sans Arabic', 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(ellipse 85% 38% at 50% -4%, rgba(255, 255, 255, 0.07), transparent 62%),
+        var(--bg);
       color: var(--text);
       line-height: 1.55;
-      transition: background-color 0.14s ease, color 0.14s ease;
+      transition: background-color 0.16s ease, color 0.16s ease;
       padding-bottom: env(safe-area-inset-bottom);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    [data-theme="light"] body {
+      background:
+        radial-gradient(ellipse 85% 38% at 50% -4%, rgba(15, 23, 42, 0.04), transparent 62%),
+        var(--bg);
     }
 
     .ltr {
@@ -98,16 +119,31 @@
       outline-offset: 2px;
     }
 
-    /* Sticky Topbar */
+    /* Minimal Frosted Sticky Topbar */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 60;
-      background: color-mix(in srgb, var(--surface) 92%, transparent);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(5, 7, 11, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
       padding-top: env(safe-area-inset-top);
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    [data-theme="light"] .topbar {
+      background: rgba(248, 250, 252, 0.86);
+    }
+
+    .topbar.is-home-minimal {
+      background: rgba(5, 7, 11, 0.42);
+      border-bottom-color: rgba(255, 255, 255, 0.08);
+    }
+
+    [data-theme="light"] .topbar.is-home-minimal {
+      background: rgba(248, 250, 252, 0.76);
+      border-bottom-color: rgba(15, 23, 42, 0.08);
     }
 
     .topbar-inner {
@@ -154,17 +190,19 @@
       gap: 7px;
       font-family: inherit;
       font-weight: 800;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       white-space: nowrap;
       cursor: pointer;
     }
 
     .brand-dot {
-      width: 10px;
-      height: 10px;
+      width: 12px;
+      height: 12px;
       border-radius: 50%;
       flex-shrink: 0;
-      background: var(--primary);
+      background: var(--bg);
+      border: 2px solid var(--primary);
+      box-shadow: var(--glow);
     }
 
     .week-stepper {
@@ -175,15 +213,16 @@
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 999px;
-      padding: 3px 6px;
-      font-size: 0.78rem;
+      padding: 2px 6px;
+      font-size: 0.76rem;
       font-weight: 800;
     }
 
     .week-stepper.is-deload {
-      background: var(--accent-soft);
-      border-color: var(--accent-border);
-      color: var(--accent);
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--text);
+      box-shadow: var(--glow);
     }
 
     .week-step-btn {
@@ -191,7 +230,7 @@
       height: 26px;
       border-radius: 50%;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--surface-solid);
       color: var(--text);
       font-weight: 800;
       cursor: pointer;
@@ -209,7 +248,7 @@
     }
 
     .week-step-btn:disabled {
-      opacity: 0.4;
+      opacity: 0.35;
       cursor: not-allowed;
     }
 
@@ -218,33 +257,64 @@
       white-space: nowrap;
     }
 
+    .timer-toggle-btn {
+      min-height: 36px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      gap: 5px;
+    }
+
+    .timer-toggle-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--glow);
+    }
+
+    .timer-toggle-btn .timer-toggle-badge {
+      font-family: 'Inter', monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.75rem;
+      font-weight: 800;
+      direction: ltr;
+    }
+
     .top-actions {
-      display: flex;
+      display: none;
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
     }
 
+    .topbar.timer-visible .top-actions {
+      display: flex;
+      width: 100%;
+    }
+
     .timer-box {
+      width: 100%;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 4px 8px;
+      padding: 6px 10px;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .timer-box.active {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 2px var(--accent-soft);
+      border-color: var(--primary);
+      box-shadow: var(--glow);
     }
 
     .timer-status-group {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
 
     .timer-presets-group {
@@ -262,7 +332,8 @@
     }
 
     .timer-box.active .timer-pulse {
-      background: var(--accent);
+      background: var(--primary);
+      box-shadow: 0 0 10px var(--primary);
       animation: timerPulse 1.2s ease-in-out infinite;
     }
 
@@ -275,19 +346,17 @@
       font-family: 'Inter', monospace;
       font-variant-numeric: tabular-nums;
       font-weight: 800;
-      font-size: 0.88rem;
-      color: var(--primary);
-      min-width: 46px;
+      font-size: 0.92rem;
+      color: var(--text);
+      min-width: 48px;
       text-align: center;
       direction: ltr;
     }
 
-    .timer-box.active .timer-display { color: var(--accent); }
-
     .auto-timer-btn.is-on {
       background: var(--primary-soft);
       border-color: var(--primary-border);
-      color: var(--primary);
+      color: var(--text);
     }
 
     .btn {
@@ -303,13 +372,14 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
       font-family: inherit;
       min-height: 38px;
     }
 
     .btn:hover {
-      border-color: var(--primary);
+      border-color: var(--primary-border);
+      background: var(--surface-3);
       transform: translateY(-1px);
     }
 
@@ -325,23 +395,26 @@
     .btn-primary {
       background: var(--primary);
       border-color: var(--primary);
-      color: #ffffff;
+      color: var(--on-primary);
+      box-shadow: var(--glow);
     }
 
     .btn-primary:hover {
       background: var(--primary-hover);
       border-color: var(--primary-hover);
+      color: var(--on-primary);
     }
 
     .btn-accent {
       background: var(--accent-soft);
       border-color: var(--accent-border);
-      color: var(--accent);
+      color: var(--text-secondary);
     }
 
     .btn-accent:hover {
-      background: var(--accent);
-      color: #ffffff;
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
     }
 
     .btn-cta-hero {
@@ -353,13 +426,14 @@
       min-height: 52px;
       background: var(--primary);
       border-color: var(--primary);
-      color: #ffffff;
-      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.28);
+      color: var(--on-primary);
+      box-shadow: var(--glow-strong);
     }
 
     .btn-cta-hero:hover {
       background: var(--primary-hover);
       border-color: var(--primary-hover);
+      color: var(--on-primary);
     }
 
     .btn-link-subtle {
@@ -373,6 +447,7 @@
 
     .btn-link-subtle:hover {
       color: var(--text);
+      background: transparent;
       border-color: transparent;
       transform: none;
     }
@@ -390,10 +465,12 @@
     .nav-tab {
       border: 1px solid var(--border);
       background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       color: var(--muted);
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 0.9rem;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -406,17 +483,17 @@
 
     .nav-tab:hover {
       color: var(--text);
-      border-color: var(--primary);
+      border-color: var(--primary-border);
     }
 
     .nav-tab.active {
       background: var(--primary);
       border-color: var(--primary);
-      color: #ffffff;
-      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+      color: var(--on-primary);
+      box-shadow: var(--glow);
     }
 
-    /* Mobile Bottom Navigation Bar (5 Tabs) */
+    /* Sleek Dark Frosted Bottom Navigation Bar */
     .bottom-nav {
       display: none;
       position: fixed;
@@ -424,13 +501,17 @@
       left: 0;
       right: 0;
       z-index: 70;
-      background: color-mix(in srgb, var(--surface) 96%, transparent);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(10, 13, 20, 0.84);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
       border-top: 1px solid var(--border);
-      padding: 5px 3px calc(5px + env(safe-area-inset-bottom));
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 2px;
+    }
+
+    [data-theme="light"] .bottom-nav {
+      background: rgba(255, 255, 255, 0.90);
     }
 
     .bottom-tab {
@@ -438,9 +519,9 @@
       background: transparent;
       color: var(--muted);
       padding: 5px 2px;
-      border-radius: 10px;
+      border-radius: 12px;
       font-family: inherit;
-      font-size: 0.63rem;
+      font-size: 0.62rem;
       font-weight: 700;
       line-height: 1.22;
       cursor: pointer;
@@ -448,16 +529,17 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      min-height: 52px;
+      gap: 4px;
+      min-height: 50px;
       text-align: center;
-      transition: color 0.16s ease, background-color 0.16s ease;
+      transition: color 0.16s ease, background-color 0.16s ease, filter 0.16s ease;
     }
 
     .bottom-tab svg {
-      width: 19px;
-      height: 19px;
+      width: 20px;
+      height: 20px;
       flex-shrink: 0;
+      transition: transform 0.16s ease, filter 0.16s ease;
     }
 
     .bottom-tab.active {
@@ -465,11 +547,20 @@
       background: var(--primary-soft);
     }
 
+    .bottom-tab.active svg {
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.6));
+      transform: translateY(-1px);
+    }
+
+    [data-theme="light"] .bottom-tab.active svg {
+      filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.25));
+    }
+
     /* Main Container */
     .container {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 16px 16px 48px;
+      padding: 14px 16px 48px;
     }
 
     .panel { display: none; }
@@ -487,13 +578,15 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Alerts & Callouts */
+    /* Alerts & Callouts (Monochrome Platinum + Crimson strictly for Wrist Pain & Weight Alerts) */
     .callout {
       border-radius: var(--radius-md);
       padding: 13px 16px;
       margin: 12px 0;
       font-size: 0.91rem;
       border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
     }
 
     .callout-emerald {
@@ -524,6 +617,8 @@
       padding: 12px 15px;
       margin-bottom: 14px;
       font-size: 0.9rem;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
     }
 
     .alert-banner-title {
@@ -532,103 +627,291 @@
       display: block;
     }
 
-    /* Hero / Launcher Header */
-    .launcher-hero {
-      background: var(--hero-bg);
-      color: #ffffff;
-      border-radius: var(--radius-lg);
-      padding: 20px 22px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+    /* Black Hole Hero + Overlapping Frosted Summary Card */
+    .bh-hero-section {
+      position: relative;
+      margin-bottom: 16px;
     }
 
-    .launcher-hero-top {
+    .bh-stage {
+      position: relative;
+      height: 194px;
+      margin: -6px -16px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      pointer-events: none;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 84%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 84%, transparent 100%);
+    }
+
+    .bh-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .bh-corona {
+      position: absolute;
+      width: 340px;
+      height: 170px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -58%);
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.28) 0%, rgba(226, 232, 240, 0.11) 44%, transparent 74%);
+      filter: blur(12px);
+    }
+
+    [data-theme="light"] .bh-corona {
+      background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.16) 0%, rgba(51, 65, 85, 0.06) 44%, transparent 74%);
+    }
+
+    .bh-accretion-belt {
+      position: absolute;
+      width: 316px;
+      height: 46px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -70%) rotate(-15deg);
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.42);
+      box-shadow: 0 0 24px rgba(255, 255, 255, 0.34), inset 0 0 12px rgba(255, 255, 255, 0.22);
+      opacity: 0.55;
+    }
+
+    [data-theme="light"] .bh-accretion-belt {
+      border-color: rgba(15, 23, 42, 0.35);
+      box-shadow: 0 0 18px rgba(15, 23, 42, 0.16), inset 0 0 10px rgba(15, 23, 42, 0.10);
+    }
+
+    .bh-shadow-core {
+      position: relative;
+      z-index: 2;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      transform: translateY(-16px);
+      background: radial-gradient(circle at 38% 36%, #090d14 0%, #020306 66%, #000000 100%);
+      box-shadow:
+        inset 0 0 14px #000000,
+        0 0 0 1.5px rgba(255, 255, 255, 0.94),
+        0 0 18px 4px rgba(255, 255, 255, 0.58),
+        0 0 46px 12px rgba(226, 232, 240, 0.22);
+    }
+
+    [data-theme="light"] .bh-shadow-core {
+      background: radial-gradient(circle at 38% 36%, #1e293b 0%, #0f172a 66%, #020617 100%);
+      box-shadow:
+        inset 0 0 12px #020617,
+        0 0 0 2px rgba(255, 255, 255, 0.96),
+        0 0 16px 3px rgba(15, 23, 42, 0.24),
+        0 0 36px 8px rgba(51, 65, 85, 0.12);
+    }
+
+    .hero-glass-card {
+      position: relative;
+      z-index: 4;
+      margin-top: -48px;
+      background: var(--surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 22px;
+      padding: 14px 16px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    [data-theme="light"] .hero-glass-card {
+      border-color: rgba(15, 23, 42, 0.14);
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.09);
+    }
+
+    .hero-glass-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
-    .launcher-hero h1 {
-      margin: 0;
-      font-size: 1.52rem;
-      font-weight: 800;
-      line-height: 1.28;
-    }
-
-    .launcher-sub {
-      color: #cbd5e1;
-      font-size: 0.9rem;
-      margin-top: 4px;
-    }
-
-    .pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
-    .hero-pill {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-
-    /* Daily 3-Min Routine Card on Home Launcher */
-    .daily-routine-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 14px 16px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .daily-routine-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 10px;
       margin-bottom: 10px;
     }
 
+    .hero-eyebrow {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .hero-kpi-line {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 900;
+      line-height: 1.2;
+      color: var(--text);
+      text-shadow: 0 0 20px rgba(255, 255, 255, 0.18);
+    }
+
+    [data-theme="light"] .hero-kpi-line {
+      text-shadow: none;
+    }
+
+    .hero-side-stat {
+      text-align: end;
+      font-size: 0.72rem;
+      color: var(--muted);
+      line-height: 1.35;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 1px;
+      flex-shrink: 0;
+    }
+
+    .hero-side-stat strong {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .hero-today-title .ltr {
+      white-space: nowrap;
+    }
+
+    .hero-today-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-family: inherit;
+      text-align: start;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.16s ease;
+    }
+
+    .hero-today-btn:hover {
+      border-color: var(--primary-border);
+      background: var(--surface-3);
+      transform: translateY(-1px);
+    }
+
+    .hero-today-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      display: block;
+      color: var(--text);
+    }
+
+    .hero-today-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .hero-jump-pill {
+      flex-shrink: 0;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      box-shadow: var(--glow);
+      white-space: nowrap;
+    }
+
+    .hero-rest-line {
+      background: var(--surface-2);
+      border: 1px dashed var(--border);
+      border-radius: 13px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .hero-profile-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .section-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 4px 0 11px;
+    }
+
+    .section-heading {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .section-text-link {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .section-text-link:hover {
+      border-color: var(--primary-border);
+      background: var(--surface-3);
+    }
+
+    /* Daily 3-Min Modal Rows */
     .daily-routine-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
     .daily-item-box {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      flex-direction: column;
+      gap: 10px;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 9px 11px;
+      border-radius: 14px;
+      padding: 12px;
       transition: border-color 0.16s ease, background-color 0.16s ease;
     }
 
     .daily-item-box.done {
-      border-color: var(--primary);
-      background: color-mix(in srgb, var(--primary-soft) 50%, var(--surface-2));
+      border-color: var(--primary-border);
+      background: var(--primary-soft);
     }
 
     .daily-toggle-label {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       cursor: pointer;
-      flex: 1;
-      min-width: 0;
+      width: 100%;
       min-height: 36px;
     }
 
@@ -640,47 +923,73 @@
       cursor: pointer;
     }
 
-    /* Launcher Day Cards Grid */
+    .daily-item-vids {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* 2-Column Glassmorphic Workout Grid */
     .launcher-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
       margin-bottom: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .launcher-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .bh-stage {
+        height: 226px;
+      }
+      .bh-shadow-core {
+        width: 90px;
+        height: 90px;
+      }
     }
 
     .day-launch-card {
       background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      text-align: start;
+      border-radius: 20px;
+      padding: 13px 12px 13px;
+      text-align: center;
       cursor: pointer;
       color: var(--text);
       font-family: inherit;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      align-items: center;
+      gap: 8px;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
       position: relative;
       min-width: 0;
     }
 
     .day-launch-card:hover {
       transform: translateY(-2px);
-      border-color: var(--primary);
+      border-color: var(--primary-border);
       box-shadow: var(--shadow);
     }
 
     .day-launch-card.is-today {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 1px var(--accent-border), var(--shadow-sm);
-      background: linear-gradient(180deg, var(--accent-soft) 0%, var(--surface) 38%);
+      border-color: var(--primary-border);
+      box-shadow: var(--glow), var(--shadow-sm);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, var(--surface) 48%);
+    }
+
+    [data-theme="light"] .day-launch-card.is-today {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.05) 0%, #ffffff 48%);
     }
 
     .day-launch-card.is-complete {
-      border-color: var(--primary-border);
-      background: linear-gradient(180deg, var(--primary-soft) 0%, var(--surface) 45%);
+      border-color: var(--primary);
     }
 
     .launch-card-top {
@@ -688,123 +997,169 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      flex-wrap: wrap;
       width: 100%;
     }
 
     .launch-day-num {
-      font-size: 0.78rem;
+      font-size: 0.7rem;
       font-weight: 800;
-      color: var(--primary);
-      background: var(--primary-soft);
-      border: 1px solid var(--primary-border);
-      padding: 3px 10px;
+      color: var(--text-secondary);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
       border-radius: 999px;
+      white-space: nowrap;
     }
 
-    .today-pill {
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: #ffffff;
-      background: var(--accent);
-      padding: 3px 9px;
+    .day-launch-card.is-today .launch-day-num {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .corner-pill {
+      width: 18px;
+      height: 6px;
       border-radius: 999px;
+      background: rgba(255, 255, 255, 0.26);
+      flex-shrink: 0;
+    }
+
+    [data-theme="light"] .corner-pill {
+      background: rgba(15, 23, 42, 0.20);
+    }
+
+    .corner-pill.is-lit {
+      background: var(--primary);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.72);
+    }
+
+    [data-theme="light"] .corner-pill.is-lit {
+      box-shadow: 0 0 6px rgba(15, 23, 42, 0.35);
+    }
+
+    .card-ring-box {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      margin: 2px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-ring-svg {
+      width: 72px;
+      height: 72px;
+      transform: rotate(-90deg);
+      overflow: visible;
+    }
+
+    .mini-ring-bg {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.12);
+      stroke-width: 5;
+    }
+
+    [data-theme="light"] .mini-ring-bg {
+      stroke: rgba(15, 23, 42, 0.10);
+    }
+
+    .mini-ring-fill {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 5;
+      stroke-linecap: round;
+      filter: drop-shadow(0 0 7px rgba(255, 255, 255, 0.48));
+      transition: stroke-dashoffset 0.35s ease;
+    }
+
+    [data-theme="light"] .mini-ring-fill {
+      filter: none;
+    }
+
+    .card-ring-pct {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text);
+      direction: ltr;
+    }
+
+    .launch-title-ar {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+      width: 100%;
+    }
+
+    .launch-title-en {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .launch-muscles {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.38;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 2.1em;
+    }
+
+    .card-tags-foot {
+      margin-top: auto;
+      padding-top: 6px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px;
     }
 
     .wrist-tag {
-      font-size: 0.75rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
+      white-space: nowrap;
     }
 
     .tag-warn {
       background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--accent-border);
+      color: var(--text-secondary);
+      border: 1px dashed var(--border-strong);
     }
 
     .tag-ok {
       background: var(--primary-soft);
-      color: var(--primary);
+      color: var(--text);
       border: 1px solid var(--primary-border);
     }
 
-    .launch-title-ar {
-      font-size: 1.05rem;
+    .tag-pain {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+
+    .today-pill {
+      font-size: 0.72rem;
       font-weight: 800;
-      color: var(--text);
-      line-height: 1.35;
-    }
-
-    .launch-title-en {
-      font-size: 0.83rem;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .launch-muscles {
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    .launch-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: auto;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
-      width: 100%;
-    }
-
-    .launch-progress-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text);
-      flex-wrap: wrap;
-    }
-
-    .mini-ring {
-      width: 28px;
-      height: 28px;
-      transform: rotate(-90deg);
-      flex-shrink: 0;
-    }
-
-    .mini-ring-bg { fill: none; stroke: var(--border); stroke-width: 3.5; }
-    .mini-ring-fill {
-      fill: none;
-      stroke: var(--primary);
-      stroke-width: 3.5;
-      stroke-linecap: round;
-      transition: stroke-dashoffset 0.35s ease;
-    }
-
-    .launch-go {
-      font-size: 0.83rem;
-      font-weight: 800;
-      color: var(--primary);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      white-space: nowrap;
-    }
-
-    .launcher-secondary-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px 16px;
+      color: var(--on-primary);
+      background: var(--primary);
+      padding: 2px 8px;
+      border-radius: 999px;
     }
 
     /* Step Header Bar (Warm-Up & Workout) */
@@ -827,9 +1182,9 @@
     }
 
     .step-crumb.current {
-      color: var(--primary);
-      background: var(--primary-soft);
-      border: 1px solid var(--primary-border);
+      color: var(--on-primary);
+      background: var(--primary);
+      border: 1px solid var(--primary);
       padding: 2px 9px;
       border-radius: 999px;
     }
@@ -837,6 +1192,8 @@
     /* Cards & Grids */
     .card {
       background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 16px 18px;
@@ -1135,7 +1492,7 @@
     .badge-work {
       background: var(--primary-soft);
       border-color: var(--primary-border);
-      color: var(--primary);
+      color: var(--text);
     }
 
     .badge-deload {
@@ -1147,14 +1504,14 @@
     .badge-rest {
       background: var(--accent-soft);
       border-color: var(--accent-border);
-      color: var(--accent);
+      color: var(--text-secondary);
       cursor: pointer;
       font-family: 'Inter', system-ui, sans-serif;
       min-height: 32px;
       transition: background-color 0.15s ease, color 0.15s ease;
     }
 
-    .badge-rest:hover { background: var(--accent); color: #ffffff; }
+    .badge-rest:hover { background: var(--primary); color: var(--on-primary); }
 
     .ex-cue { font-size: 0.86rem; color: var(--muted); margin: 0 0 10px; }
 
@@ -1309,7 +1666,7 @@
     .set-check:checked + .set-check-pill {
       background: var(--primary);
       border-color: var(--primary);
-      color: #ffffff;
+      color: var(--on-primary);
     }
 
     .set-check:focus-visible + .set-check-pill {
@@ -1323,27 +1680,34 @@
       justify-content: center;
       gap: 5px;
       text-decoration: none;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      padding: 8px 12px;
+      padding: 7px 11px;
       border-radius: 10px;
       white-space: nowrap;
       min-height: 38px;
-      transition: transform 0.15s ease, filter 0.15s ease;
+      transition: transform 0.15s ease, filter 0.15s ease, border-color 0.15s ease;
     }
 
-    .vid-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .vid-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
 
     .vid-coach {
-      background: var(--primary-soft);
-      border: 1px solid var(--primary-border);
-      color: var(--primary);
+      background: var(--primary);
+      border: 1px solid var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--glow);
     }
 
     .vid-yt {
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      color: var(--accent);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .vid-ar {
+      background: var(--primary-soft);
+      border: 1px dashed var(--primary-border);
+      color: var(--text);
     }
 
     /* Embedded Neck Sub-Section Inside Day 2 & Day 4 */
@@ -1365,6 +1729,8 @@
     /* Wrist Tendon Check-in + 1-10 Scale */
     .checkin-card {
       background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 16px 18px;
@@ -1393,8 +1759,8 @@
     }
 
     .checkin-btn:hover { border-color: var(--border-strong); }
-    .checkin-btn[data-status="comfort"].selected { background: var(--primary); border-color: var(--primary); color: #ffffff; }
-    .checkin-btn[data-status="mild"].selected { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .checkin-btn[data-status="comfort"].selected { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+    .checkin-btn[data-status="mild"].selected { background: var(--surface-3); border-color: var(--primary-border); color: var(--text); box-shadow: var(--glow); }
     .checkin-btn[data-status="pain"].selected { background: var(--danger); border-color: var(--danger); color: #ffffff; }
 
     .pain-scale-wrap {
@@ -1415,7 +1781,7 @@
 
     .scale-btn {
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--surface-solid);
       color: var(--text);
       border-radius: 8px;
       font-family: 'Inter', system-ui, sans-serif;
@@ -1427,15 +1793,15 @@
       padding: 0;
     }
 
-    .scale-btn:hover { border-color: var(--accent); }
+    .scale-btn:hover { border-color: var(--primary-border); }
     .scale-btn.selected { background: var(--danger); border-color: var(--danger); color: #ffffff; }
     .scale-btn[data-scale-val="1"].selected,
     .scale-btn[data-scale-val="2"].selected,
     .scale-btn[data-scale-val="3"].selected,
     .scale-btn[data-scale-val="4"].selected {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
     }
 
     /* Progress Dashboard (Pure SVG Charts & Measurements) */
@@ -1520,11 +1886,11 @@
     .modal-card {
       width: 100%;
       max-width: 480px;
-      background: var(--surface);
-      border: 1px solid var(--primary);
+      background: var(--surface-solid);
+      border: 1px solid var(--primary-border);
       border-radius: var(--radius-lg);
       padding: 20px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow), var(--glow);
       max-height: 90vh;
       overflow-y: auto;
     }
@@ -1602,7 +1968,7 @@
       flex: 1 1 auto;
     }
 
-    .meal-btn.active { background: var(--primary); color: #ffffff; }
+    .meal-btn.active { background: var(--primary); color: var(--on-primary); }
 
     .eaten-summary {
       background: var(--surface-2);
@@ -1670,7 +2036,7 @@
       cursor: pointer;
     }
 
-    .eaten-toggle-label.checked { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+    .eaten-toggle-label.checked { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
     .eaten-toggle-label input { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; }
 
     .food-rows { display: flex; flex-direction: column; gap: 6px; }
@@ -1745,7 +2111,7 @@
 
     .bw-select {
       width: 100%;
-      background: var(--surface-2);
+      background: var(--surface-solid);
       border: 1px solid var(--border);
       border-radius: 9px;
       padding: 8px 10px;
@@ -1790,9 +2156,9 @@
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
-      background: var(--surface-3);
+      background: var(--surface-solid);
       color: var(--text);
-      border: 1px solid var(--primary);
+      border: 1px solid var(--primary-border);
       padding: 10px 18px;
       border-radius: 999px;
       font-weight: 700;
@@ -1846,9 +2212,7 @@
       .top-utility-btns .btn { padding: 6px 10px; min-height: 40px; min-width: 40px; }
       .badge-rest { min-height: 40px; padding: 6px 12px; font-size: 0.82rem; }
       .vid-btn { min-height: 42px; padding: 8px 14px; }
-      .launcher-hero { padding: 16px; }
-      .launcher-hero h1 { font-size: 1.32rem; }
-      .launcher-grid { grid-template-columns: 1fr; }
+      .print-hide-home { display: none; }
       .ex-item { grid-template-columns: auto minmax(0, 1fr); gap: 10px; padding: 12px; }
       .ex-check-wrap { min-width: 44px; min-height: 44px; }
       .ex-actions {
@@ -1900,7 +2264,7 @@
 <body>
 
   <!-- STICKY TOPBAR -->
-  <header class="topbar">
+  <header class="topbar is-home-minimal" id="appTopbar">
     <div class="topbar-inner">
       <div class="topbar-row-main">
         <div class="brand-group">
@@ -1917,19 +2281,32 @@
         </div>
 
         <div class="top-utility-btns">
+          <button type="button" class="btn timer-toggle-btn" id="timerToggleBtn" aria-expanded="false" aria-controls="timerActionsBar" aria-label="إظهار أو إخفاء مؤقت الراحة" title="مؤقت الراحة">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="13" r="8"></circle>
+              <path d="M12 9v4l2.5 2.5"></path>
+              <path d="M9 2h6"></path>
+            </svg>
+            <span class="timer-toggle-badge" id="timerToggleBadge"></span>
+          </button>
+
           <button type="button" class="btn" id="themeToggleBtn" aria-label="تبديل المظهر">
-            <span id="themeIcon" aria-hidden="true">☀️</span>
+            <span id="themeIcon" aria-hidden="true" style="display:inline-flex;align-items:center;"></span>
             <span id="themeLabel" class="btn-label-hide-xs">وضع نهاري</span>
           </button>
 
-          <button type="button" class="btn" id="printBtn" aria-label="طباعة الخطة">
-            <span aria-hidden="true">🖨️</span>
+          <button type="button" class="btn print-hide-home" id="printBtn" aria-label="طباعة الخطة">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
             <span id="printLabel" class="btn-label-hide-xs">طباعة / PDF</span>
           </button>
         </div>
       </div>
 
-      <div class="top-actions">
+      <div class="top-actions" id="timerActionsBar">
         <div class="timer-box" id="timerBox" title="مؤقت الراحة بين المجموعات">
           <div class="timer-status-group">
             <span style="display:inline-flex; align-items:center; gap:6px;">
@@ -2076,7 +2453,9 @@
               <tr><td>الباي · <span class="ltr">Biceps</span></td><td><span class="ltr">6 (~11 كسرية)</span> <span class="vol-bar-bg"><span class="vol-bar-fill" style="width:50%"></span></span></td><td class="ltr">4 (D2) + 2 (D4)</td></tr>
               <tr><td>التراي · <span class="ltr">Triceps</span></td><td><span class="ltr">6 (~10 كسرية)</span> <span class="vol-bar-bg"><span class="vol-bar-fill" style="width:50%"></span></span></td><td class="ltr">4 (D1) + 2 (D4)</td></tr>
               <tr><td>السمانة · <span class="ltr">Calves</span></td><td><span class="ltr">6</span> <span class="vol-bar-bg"><span class="vol-bar-fill" style="width:50%"></span></span></td><td class="ltr">3 (D3) + 3 (D5)</td></tr>
-              <tr><td>الكتف الخلفي · <span class="ltr">Rear Delts</span></td><td><span class="ltr">4</span> <span class="vol-bar-bg"><span class="vol-bar-fill" style="width:35%"></span></span></td><td class="ltr">4 (D2)</td></tr>
+              <tr><td><strong>الكتف الأمامي · <span class="ltr">Front Delts</span></strong></td><td><span class="ltr">2 مباشر + ضغط الصدر</span> <span class="vol-bar-bg"><span class="vol-bar-fill" style="width:55%"></span></span></td><td><span class="ltr">Seated DB Shoulder Press (D4)</span> + تحفيز كل ضغط الصدر المائل والمستوي</td></tr>
+              <tr><td>الكتف الخلفي والترابيس السفلية · <span class="ltr">Rear Delts &amp; Lower Traps</span></td><td><span class="ltr">4</span> <span class="vol-bar-bg"><span class="vol-bar-fill" style="width:35%"></span></span></td><td><span class="ltr">2 Cable Y-Raise + 2 Reverse Pec Deck (D2)</span></td></tr>
+              <tr><td><strong>السيرتس وثبات الكتف · <span class="ltr">Serratus Anterior</span></strong></td><td><span class="ltr">2 مباشر</span> <span class="vol-bar-bg"><span class="vol-bar-fill" style="width:28%"></span></span></td><td><span class="ltr">2 Cable Serratus Punch (D1)</span></td></tr>
               <tr><td><strong>الترابيس العلوية · <span class="ltr">Upper Traps</span></strong></td><td><span class="ltr">2 مباشر + غير مباشر</span> <span class="vol-bar-bg"><span class="vol-bar-fill" style="width:30%"></span></span></td><td><span class="ltr">2 Dumbbell Shrugs (D2)</span> + سحب وتجديف غير مباشر</td></tr>
             </tbody>
           </table>
@@ -2164,6 +2543,23 @@
     </div>
   </div>
 
+  <!-- DAILY 3-MIN ROUTINE MODAL -->
+  <div id="dailyRoutineModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="dailyModalTitle">
+    <div class="modal-card">
+      <div class="card-header" style="margin-bottom:12px;">
+        <div>
+          <h2 class="card-title" id="dailyModalTitle">روتين الـ 3 دقائق اليومي</h2>
+          <div class="card-sub ltr" id="dailyModalSub">Chin Tuck + Pelvic Floor</div>
+        </div>
+        <button type="button" class="btn btn-mini" id="closeDailyModalBtn" aria-label="إغلاق روتين 3 دقائق">✕</button>
+      </div>
+      <div id="dailyModalBody"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" id="dismissDailyModalBtn">تم — إغلاق</button>
+      </div>
+    </div>
+  </div>
+
   <!-- MOBILE BOTTOM NAVIGATION BAR (5 TABS) -->
   <nav class="bottom-nav" id="bottomNav" aria-label="التنقل السفلي للموبايل">
     <button type="button" class="bottom-tab active" data-panel="panel-home">
@@ -2242,7 +2638,9 @@
         videos: [
           { label: "▶ يوتيوب: روتين 5 دقائق", url: "https://www.youtube.com/watch?v=k9MY1ijAvGo" },
           { label: "▶ يوتيوب: تسخين كتف", url: "https://www.youtube.com/watch?v=1p9yXAl2T58" },
-          { label: "▶ يوتيوب: Band Pull-Aparts", url: "https://www.youtube.com/watch?v=stwYTTPXubo" }
+          { label: "▶ يوتيوب: Band Pull-Aparts", url: "https://www.youtube.com/watch?v=stwYTTPXubo" },
+          { label: "▶ شرح عربي", url: "https://www.youtube.com/watch?v=poaYUSslsyw", ar: true },
+          { label: "▶ إحماء مصري", url: "https://www.youtube.com/watch?v=g-my5q30ZNI", ar: true }
         ]
       },
       lower: {
@@ -2281,7 +2679,8 @@
       1: {
         dayNameAr: "السبت · يوم 1",
         shortEn: "Push A",
-        musclesAr: "صدر · كتف جانبي · تراي · سواعد أ · كور",
+        shortFocusAr: "صدر · كتف · سيرتس · سواعد",
+        musclesAr: "صدر · كتف جانبي · تراي · سيرتس · سواعد أ · كور",
         wristTag: "ثني رسغ أ",
         wristSafeType: "warn",
         warmups: ["wrist", "upper", "rampup"],
@@ -2335,7 +2734,7 @@
             id: "d1e7", en: "Cable / DB Wrist Curl", muscle: "سواعد داخلية", type: "coach", url: "https://www.youtube.com/watch?v=V0qUjgoQNmk", work: "2 Work", workSets: 2, wu: "1 W.U", reps: "15–20", topReps: 20, rir: "RIR 2", rest: "60–90s", restSec: 60, cue: "كابل أو دامبل مش بار؛ نزول بطيء 3ث، بلاش فشل أول شهر لحماية الوتر.",
             alts: [
               { name: "Cable Wrist Flexion", note: "شد ثابت على البكرة بدل الدامبل", type: "coach", url: "https://www.youtube.com/watch?v=96GqFgO4-Cs" },
-              { name: "Seated DB Single-Arm Wrist Curl", note: "ذراع واحدة على الركبة لتحكم أدق", type: "coach", url: "https://www.youtube.com/watch?v=V0qUjgoQNmk" }
+              { name: "Seated DB Single-Arm Wrist Curl", note: "ذراع واحدة على الركبة لتحكم أدق", type: "yt", url: "https://www.youtube.com/results?search_query=seated+single+arm+dumbbell+wrist+curl" }
             ]
           },
           {
@@ -2343,6 +2742,13 @@
             alts: [
               { name: "Cable Wrist Extension", note: "بديل بالكابل بحركة ناعمة على الوتر", type: "coach", url: "https://www.youtube.com/watch?v=rUzy1WICMLA" },
               { name: "Light Cable Reverse Curl", note: "لو ظهر الرسغ حساس للثني المباشر", type: "coach", url: "https://www.youtube.com/watch?v=_cfnX1qsEWw" }
+            ]
+          },
+          {
+            id: "d1e10", en: "Cable Serratus Punch", muscle: "سيرتس وثبات الكتف", type: "yt", url: "https://www.youtube.com/watch?v=Waj7EC5yDyM", work: "2 Work", workSets: 2, wu: "—", reps: "12–15 / side", topReps: 15, rir: "RIR 1–0", rest: "60s", restSec: 60, cue: "ادفع الكابل لقدام مع فتح لوح الكتف بالكامل بدون ثني الكوع؛ ممتاز للسيرتس وثبات الكتف.",
+            alts: [
+              { name: "Push Up Plus (Scapular Protraction)", note: "دفع لوحي الكتف في وضع الضغط بدون جهاز", type: "coach", url: "https://www.youtube.com/watch?v=d0LsheUe30c" },
+              { name: "Band Serratus Punch", note: "نفس الحركة باستخدام باند المقاومة", type: "yt", url: "https://www.youtube.com/results?search_query=resistance+band+serratus+punch" }
             ]
           },
           {
@@ -2357,7 +2763,8 @@
       2: {
         dayNameAr: "الأحد · يوم 2",
         shortEn: "Pull A",
-        musclesAr: "ضهر (عرض) · ترابيس · كتف خلفي · باي · ساعد · رقبة 1",
+        shortFocusAr: "ضهر · ترابيس · باي · رقبة 1",
+        musclesAr: "ضهر (عرض) · ترابيس علوية وسفلية · كتف خلفي · باي · ساعد · رقبة 1",
         wristTag: "رسغ ثابت + رقبة 1",
         wristSafeType: "ok",
         warmups: ["wrist", "upper", "rampup"],
@@ -2394,10 +2801,11 @@
             ]
           },
           {
-            id: "d2e4", en: "Face Pull", muscle: "كتف خلفي", type: "yt", url: "https://www.youtube.com/watch?v=V8dZ3pyiCBo", work: "2 Work", workSets: 2, wu: "1 W.U", reps: "12–20", topReps: 20, rir: "RIR 1–0", rest: "60–90s", restSec: 60, cue: "للكتف الخلفي وتحسين وضع الكتف.",
+            id: "d2e9", en: "Cable Y-Raise", muscle: "ترابيس سفلية وكتف خلفي", type: "coach", url: "https://www.youtube.com/watch?v=9zhh-aGUrcs", work: "2 Work", workSets: 2, wu: "1 W.U", reps: "12–15", topReps: 15, rir: "RIR 1–0", rest: "60–90s", restSec: 60, cue: "ارفع بزاوية Y (~30–45°) بذراع شبه مستقيم — استهداف مباشر للترابيس السفلية والكتف الخلفي.",
             alts: [
-              { name: "Cable Rear Delt Fly", note: "كابل متقاطع بزاوية مريحة بدون حبل", type: "coach", url: "https://www.youtube.com/watch?v=2-FOMAlhuD0" },
-              { name: "Rear Delt Fly Machine", note: "ماكينة بقبضة محايدة ثابتة", type: "coach", url: "https://www.youtube.com/watch?v=0838Or0PCR8" }
+              { name: "Face Pull", note: "البديل الكلاسيكي للكتف الخلفي وتحسين وضع الكتف", type: "yt", url: "https://www.youtube.com/watch?v=V8dZ3pyiCBo" },
+              { name: "Seated Cable Y-Raises", note: "نفس حركة الـ Y جالسًا بثبات أعلى للجذع", type: "coach", url: "https://www.youtube.com/watch?v=1eK8CyQs9DM" },
+              { name: "Rear Delt Fly Machine", note: "ماكينة بقبضة محايدة ثابتة للرسغ", type: "coach", url: "https://www.youtube.com/watch?v=0838Or0PCR8" }
             ]
           },
           {
@@ -2426,6 +2834,7 @@
       3: {
         dayNameAr: "الاثنين · يوم 3",
         shortEn: "Legs A",
+        shortFocusAr: "كوادز · فخذ داخلي · سمانة",
         musclesAr: "كوادز · هامسترنج · أرداف · فخذ داخلي · سمانة · كور",
         wristTag: "راحة رسغ",
         wristSafeType: "ok",
@@ -2495,7 +2904,8 @@
       4: {
         dayNameAr: "الأربعاء · يوم 4",
         shortEn: "Upper B",
-        musclesAr: "صدر · ضهر · كتف جانبي · دراعات · ساعد · رقبة 2",
+        shortFocusAr: "صدر · ضهر · كتف · دراع · رقبة 2",
+        musclesAr: "صدر · ضهر · كتف أمامي وجانبي · دراعات · ساعد · رقبة 2",
         wristTag: "رسغ ثابت + رقبة 2",
         wristSafeType: "ok",
         warmups: ["wrist", "upper", "rampup"],
@@ -2529,6 +2939,13 @@
             alts: [
               { name: "Narrow Mag Grip Seated Row", note: "قبضة مريحة جدًا لأوتار الرسغ", type: "coach", url: "https://www.youtube.com/watch?v=vyBV_LgnMC8" },
               { name: "Wide Seated Row (Mag)", note: "لسمك الضهر الأوسط بدون لوي الرسغ", type: "coach", url: "https://www.youtube.com/watch?v=yhKukHiQoqE" }
+            ]
+          },
+          {
+            id: "d4e10", en: "Seated Dumbbell Shoulder Press", muscle: "كتف أمامي", type: "coach", url: "https://www.youtube.com/watch?v=H0A51QQYS9E", work: "2 Work", workSets: 2, wu: "1 W.U", reps: "8–12", topReps: 12, rir: "RIR 1–2", rest: "2m", restSec: 120, cue: "مقعد بزاوية 75–80°، والكوعين للأمام ~30° لحماية الكتف، مع إبقاء الرسغ عمودي فوق الساعد.",
+            alts: [
+              { name: "Machine Shoulder Press", note: "مسار ثابت وآمن بدون إجهاد توازن الرسغ", type: "coach", url: "https://www.youtube.com/watch?v=CULlo7nRtyE" },
+              { name: "Seated Smith Shoulder Press", note: "بالسميث لتحكم أسهل في مسار الضغط واستقامة الرسغ", type: "coach", url: "https://www.youtube.com/watch?v=rhjjLU6Skbc" }
             ]
           },
           {
@@ -2571,6 +2988,7 @@
       5: {
         dayNameAr: "الخميس · يوم 5",
         shortEn: "Legs B",
+        shortFocusAr: "هامسترنج · أرداف · سواعد + Grip",
         musclesAr: "هامسترنج · كوادز · أرداف جانبية · سمانة · كتف · سواعد + Grip",
         wristTag: "سواعد + Grip",
         wristSafeType: "warn",
@@ -2582,7 +3000,7 @@
           {
             id: "d5e1", en: "Romanian Deadlift", muscle: "هامسترنج وأرداف", type: "coach", url: "https://www.youtube.com/watch?v=zoYMNYMk1rM", work: "3 Work", workSets: 3, wu: "2 W.U", reps: "8–12", topReps: 12, rir: "RIR 1–2", rest: "2–3m", restSec: 150, cue: "الورك لورا والركبة مثنية شوية (استعمل Straps لحماية الرسغ).",
             alts: [
-              { name: "Dumbbell RDL (with Straps)", note: "حرية حركة للمعصم لو البار مشغول", type: "coach", url: "https://www.youtube.com/watch?v=zoYMNYMk1rM" },
+              { name: "Dumbbell RDL (with Straps)", note: "حرية حركة للمعصم لو البار مشغول", type: "yt", url: "https://www.youtube.com/results?search_query=dumbbell+romanian+deadlift+with+straps" },
               { name: "Smith Hip Thrust", note: "تحميل قوي للخلفية والأرداف بدون قبضة", type: "coach", url: "https://www.youtube.com/watch?v=-C3rQT56iSs" }
             ]
           },
@@ -2603,7 +3021,7 @@
           {
             id: "d5e10", en: "Hip Abduction Machine", muscle: "أرداف جانبية وحوض", type: "coach", url: "https://www.youtube.com/watch?v=EH0CLAXzPgw", work: "2 Work", workSets: 2, wu: "—", reps: "12–15", topReps: 15, rir: "RIR 1–0", rest: "90s", restSec: 90, cue: "اقعد مستقيم أو ميل لقدام شوية، وافتح بتحكم مع وقفة ثانية لثبات الحوض والأرداف.",
             alts: [
-              { name: "Cable / Band Standing Hip Abduction", note: "بالكابل حول الكاحل لو الماكينة مشغولة", type: "coach", url: "https://www.youtube.com/watch?v=EH0CLAXzPgw" },
+              { name: "Cable / Band Standing Hip Abduction", note: "بالكابل حول الكاحل لو الماكينة مشغولة", type: "yt", url: "https://www.youtube.com/results?search_query=cable+standing+hip+abduction" },
               { name: "Side-Lying Clamshell / Leg Raise", note: "بوزن الجسم أو باند لثبات الحوض", type: "coach", url: "https://www.youtube.com/watch?v=RcfKfvjVsUY" }
             ]
           },
@@ -2625,7 +3043,7 @@
             id: "d5e6", en: "Cable / DB Wrist Curl", muscle: "سواعد داخلية", type: "coach", url: "https://www.youtube.com/watch?v=V0qUjgoQNmk", work: "2 Work", workSets: 2, wu: "—", reps: "15–20", topReps: 20, rir: "RIR 2", rest: "60s", restSec: 60, cue: "نزول بطيء 3ث، بلاش فشل أول شهر لحماية الوتر.",
             alts: [
               { name: "Cable Wrist Flexion", note: "مقاومة سلسة على الكابل", type: "coach", url: "https://www.youtube.com/watch?v=96GqFgO4-Cs" },
-              { name: "Light Dumbbell Finger Roll", note: "بدون ثني عنيف للرسغ", type: "coach", url: "https://www.youtube.com/watch?v=V0qUjgoQNmk" }
+              { name: "Light Dumbbell Finger Roll", note: "بدون ثني عنيف للرسغ", type: "yt", url: "https://www.youtube.com/results?search_query=dumbbell+finger+curl+forearm" }
             ]
           },
           {
@@ -2638,7 +3056,7 @@
           {
             id: "d5e8", en: "Farmer's Walk", muscle: "سواعد وقبضة (Grip)", type: "yt", url: "https://www.youtube.com/watch?v=NH7Xv-7NQNQ", work: "2 Work", workSets: 2, wu: "—", reps: "30–40s", topReps: 40, rir: "—", rest: "90s", restSec: 90, cue: "قبضة قوية ورسغ مستقيم تمامًا — وراها الجمعة راحة كاملة للوتر.",
             alts: [
-              { name: "Static Dumbbell Hold (at sides)", note: "وقفة ثابتة بنفس المكان لو الممر زحمة", type: "yt", url: "https://www.youtube.com/watch?v=NH7Xv-7NQNQ" },
+              { name: "Static Dumbbell Hold (at sides)", note: "وقفة ثابتة بنفس المكان لو الممر زحمة", type: "yt", url: "https://www.youtube.com/results?search_query=static+dumbbell+hold+grip+strength" },
               { name: "Dead Hang (Neutral Grip)", note: "تعلّق محايد 20–35 ثانية للقبضة والأكتاف", type: "yt", url: "https://www.youtube.com/watch?v=l6-aIZTbAR0" }
             ]
           },
@@ -2655,24 +3073,24 @@
 
     const EMBEDDED_NECK_TEMPLATES = [
       {
-        suffix: "n1", en: "Neck Flexion (band / light plate)", muscle: "رقبة أمامية", type: "yt", url: "https://www.youtube.com/watch?v=gimeRpdqWQw", work: "2 × 12–20", workSets: 2, reps: "12–20", topReps: 20, rest: "60s", restSec: 60, cue: "يوم 2 و 4. ابدأ بدون وزن أو بباند خفيف جدًا.",
+        suffix: "n1", en: "Neck Flexion (band / light plate)", muscle: "رقبة أمامية", type: "yt", url: "https://www.youtube.com/watch?v=gimeRpdqWQw", arUrl: "https://www.youtube.com/watch?v=K1pvMt0kJFI", work: "2 × 12–20", workSets: 2, reps: "12–20", topReps: 20, rest: "60s", restSec: 60, cue: "يوم 2 و 4. ابدأ بدون وزن أو بباند خفيف جدًا.",
         alts: [
-          { name: "Bodyweight Supine Neck Flexion", note: "بوزن الرأس فقط على طرف البنش", type: "yt", url: "https://www.youtube.com/watch?v=gimeRpdqWQw" },
-          { name: "Hand-Resistance Isometric Hold", note: "مقاومة خفيفة بكف الإيد بدون أجهزة", type: "yt", url: "https://www.youtube.com/watch?v=gimeRpdqWQw" }
+          { name: "Bodyweight Supine Neck Flexion", note: "بوزن الرأس فقط على طرف البنش", type: "yt", url: "https://www.youtube.com/results?search_query=supine+bodyweight+neck+flexion" },
+          { name: "Hand-Resistance Isometric Hold", note: "مقاومة خفيفة بكف الإيد بدون أجهزة", type: "yt", url: "https://www.youtube.com/results?search_query=isometric+neck+flexion+hand+resistance" }
         ]
       },
       {
-        suffix: "n2", en: "Neck Extension", muscle: "رقبة خلفية", type: "yt", url: "https://www.youtube.com/watch?v=Qigdv84RfWI", work: "2 × 12–20", workSets: 2, reps: "12–20", topReps: 20, rest: "60s", restSec: 60, cue: "حركة بطيئة، من غير ارتجاع أو عنف.",
+        suffix: "n2", en: "Neck Extension", muscle: "رقبة خلفية", type: "yt", url: "https://www.youtube.com/watch?v=Qigdv84RfWI", arUrl: "https://www.youtube.com/watch?v=K1pvMt0kJFI", work: "2 × 12–20", workSets: 2, reps: "12–20", topReps: 20, rest: "60s", restSec: 60, cue: "حركة بطيئة، من غير ارتجاع أو عنف.",
         alts: [
-          { name: "Banded Neck Extension", note: "باند مطاطي خفيف حول مؤخرة الرأس", type: "yt", url: "https://www.youtube.com/watch?v=Qigdv84RfWI" },
-          { name: "Prone Bodyweight Neck Extension", note: "منبطح على البنش بوزن الرأس فقط", type: "yt", url: "https://www.youtube.com/watch?v=Qigdv84RfWI" }
+          { name: "Banded Neck Extension", note: "باند مطاطي خفيف حول مؤخرة الرأس", type: "yt", url: "https://www.youtube.com/results?search_query=banded+neck+extension+exercise" },
+          { name: "Prone Bodyweight Neck Extension", note: "منبطح على البنش بوزن الرأس فقط", type: "yt", url: "https://www.youtube.com/results?search_query=prone+bodyweight+neck+extension" }
         ]
       },
       {
-        suffix: "n3", en: "Lateral Neck Flexion", muscle: "رقبة جانبية", type: "yt", url: "https://www.youtube.com/watch?v=WtKdTeMZx5E", work: "2 × 12–15 / side", workSets: 2, reps: "12–15", topReps: 15, rest: "60s", restSec: 60, cue: "كل جانب لوحده، بوزن خفيف جدًا.",
+        suffix: "n3", en: "Lateral Neck Flexion", muscle: "رقبة جانبية", type: "yt", url: "https://www.youtube.com/watch?v=WtKdTeMZx5E", arUrl: "https://www.youtube.com/watch?v=K1pvMt0kJFI", work: "2 × 12–15 / side", workSets: 2, reps: "12–15", topReps: 15, rest: "60s", restSec: 60, cue: "كل جانب لوحده، بوزن خفيف جدًا.",
         alts: [
-          { name: "Side-Lying Bodyweight Neck Flexion", note: "بوزن الرأس على الجانب بدون طارة", type: "yt", url: "https://www.youtube.com/watch?v=WtKdTeMZx5E" },
-          { name: "Isometric Side Hand Resistance", note: "ثبات 5 ثواني لكل جانب", type: "yt", url: "https://www.youtube.com/watch?v=WtKdTeMZx5E" }
+          { name: "Side-Lying Bodyweight Neck Flexion", note: "بوزن الرأس على الجانب بدون طارة", type: "yt", url: "https://www.youtube.com/results?search_query=side+lying+neck+flexion+exercise" },
+          { name: "Isometric Side Hand Resistance", note: "ثبات 5 ثواني لكل جانب", type: "yt", url: "https://www.youtube.com/results?search_query=isometric+lateral+neck+hold" }
         ]
       }
     ];
@@ -2690,9 +3108,9 @@
       { ...EMBEDDED_NECK_TEMPLATES[1], id: "n2" },
       { ...EMBEDDED_NECK_TEMPLATES[2], id: "n3" },
       {
-        id: "n4", en: "Chin Tuck", muscle: "وضع الرقبة والرأس", type: "yt", url: "https://www.youtube.com/watch?v=gIBoxQ6AlS0", work: "2 × 10 (5s hold)", workSets: 2, reps: "10", topReps: 10, rest: "30s", restSec: 30, cue: "كل يوم؛ بيصلّح وضع الرأس للأمام.",
+        id: "n4", en: "Chin Tuck", muscle: "وضع الرقبة والرأس", type: "yt", url: "https://www.youtube.com/watch?v=gIBoxQ6AlS0", arUrl: "https://www.youtube.com/watch?v=-Iz57PoU4RI", work: "2 × 10 (5s hold)", workSets: 2, reps: "10", topReps: 10, rest: "30s", restSec: 30, cue: "كل يوم؛ بيصلّح وضع الرأس للأمام.",
         alts: [
-          { name: "Wall Chin Tuck", note: "اسند ظهرك ورأسك على الحيطة واضغط للخلف 5ث", type: "yt", url: "https://www.youtube.com/watch?v=gIBoxQ6AlS0" }
+          { name: "Wall Chin Tuck", note: "اسند ظهرك ورأسك على الحيطة واضغط للخلف 5ث", type: "yt", url: "https://www.youtube.com/results?search_query=wall+chin+tuck+posture+exercise" }
         ]
       }
     ];
@@ -2850,7 +3268,7 @@
     const WRIST_LABELS = {
       comfort: { text: "مرتاح", cls: "tag-ok" },
       mild: { text: "شد خفيف", cls: "tag-warn" },
-      pain: { text: "ألم", cls: "tag-warn" }
+      pain: { text: "ألم", cls: "tag-pain" }
     };
 
     const STORE_KEYS = [
@@ -2918,6 +3336,8 @@
     let activePanel = "panel-home";
     let homeStep = "launcher"; // "launcher" | "warmup" | "workout" | "all"
     let selectedDay = 1;
+    let showAllWarmups = false;
+    let timerManualOpen = false;
     let openSwapDrawers = {};
     let openBusyDrawers = {};
     let progressSelectedEx = "d1e1";
@@ -2927,6 +3347,11 @@
     let wakeLockSentinel = null;
     let toastTimeout = null;
     let summaryTargetDay = null;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let bhRafId = null;
+    let bhObserver = null;
+    let bhVisible = true;
+    let bhPhase = 0;
 
     function getLocalDateStr(offsetDays = 0) {
       const d = new Date();
@@ -3025,19 +3450,23 @@
     const themeLabel = document.getElementById("themeLabel");
     const metaThemeColor = document.getElementById("metaThemeColor");
 
+    const THEME_SUN_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>';
+    const THEME_MOON_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+
     function applyTheme(theme) {
       const clean = theme === "light" ? "light" : "dark";
       htmlEl.setAttribute("data-theme", clean);
       if (clean === "dark") {
-        themeIcon.textContent = "☀️";
+        themeIcon.innerHTML = THEME_SUN_SVG;
         themeLabel.textContent = "وضع نهاري";
-        metaThemeColor.setAttribute("content", "#090d14");
+        metaThemeColor.setAttribute("content", "#05070b");
       } else {
-        themeIcon.textContent = "🌙";
+        themeIcon.innerHTML = THEME_MOON_SVG;
         themeLabel.textContent = "وضع ليلي";
-        metaThemeColor.setAttribute("content", "#f4f6f8");
+        metaThemeColor.setAttribute("content", "#f8fafc");
       }
       saveStore("hp_v6_theme", clean);
+      if (typeof drawBlackHoleFrame === "function") drawBlackHoleFrame();
     }
 
     applyTheme(loadStore("hp_v6_theme", "dark"));
@@ -3088,10 +3517,37 @@
     document.getElementById("weekNextBtn").addEventListener("click", () => setCycleWeek(cycleWeek + 1));
     renderWeekStepper();
 
-    // Drift-Free Rest Timer
+    // Drift-Free Rest Timer & Minimal Home Drawer Sync
+    const appTopbar = document.getElementById("appTopbar");
     const timerBox = document.getElementById("timerBox");
     const timerDisplay = document.getElementById("timerDisplay");
     const autoTimerBtn = document.getElementById("autoTimerBtn");
+    const timerToggleBtn = document.getElementById("timerToggleBtn");
+    const timerToggleBadge = document.getElementById("timerToggleBadge");
+
+    function syncTopbarUI() {
+      const isHomeLauncher = (activePanel === "panel-home" && homeStep === "launcher");
+      const inWorkout = (activePanel === "panel-home" && (homeStep === "workout" || homeStep === "all"));
+      const running = Boolean(timerInterval && targetEndTime > Date.now());
+      const showTimer = timerManualOpen || inWorkout || running;
+
+      appTopbar.classList.toggle("is-home-minimal", isHomeLauncher);
+      appTopbar.classList.toggle("timer-visible", showTimer);
+      timerToggleBtn.classList.toggle("is-active", showTimer);
+      timerToggleBtn.setAttribute("aria-expanded", showTimer ? "true" : "false");
+
+      if (running) {
+        const left = Math.max(0, Math.ceil((targetEndTime - Date.now()) / 1000));
+        timerToggleBadge.textContent = formatSec(left);
+      } else {
+        timerToggleBadge.textContent = "";
+      }
+    }
+
+    timerToggleBtn.addEventListener("click", () => {
+      timerManualOpen = !appTopbar.classList.contains("timer-visible");
+      syncTopbarUI();
+    });
 
     function renderAutoTimerBtn() {
       autoTimerBtn.textContent = autoTimerEnabled ? "تلقائي: شغّال" : "تلقائي: مقفول";
@@ -3145,8 +3601,11 @@
         playBeepAndVibrate();
         showToast("انتهت الراحة — يلا المجموعة اللي بعدها!");
         syncWakeLock();
+        syncTopbarUI();
       } else {
-        timerDisplay.textContent = formatSec(left);
+        const formatted = formatSec(left);
+        timerDisplay.textContent = formatted;
+        timerToggleBadge.textContent = formatted;
       }
     }
 
@@ -3159,6 +3618,7 @@
       showToast("بدأ مؤقت الراحة: " + formatSec(sec));
       timerInterval = setInterval(tickTimer, 250);
       syncWakeLock();
+      syncTopbarUI();
     }
 
     function stopTimer() {
@@ -3169,6 +3629,7 @@
       timerDisplay.textContent = "00:00";
       timerBox.classList.remove("active");
       syncWakeLock();
+      syncTopbarUI();
     }
 
     if (targetEndTime > Date.now()) {
@@ -3211,6 +3672,8 @@
       if (panelId === "panel-home") renderHomeFlow();
       if (panelId === "panel-progress") renderProgressDashboard();
       syncWakeLock();
+      syncTopbarUI();
+      if (typeof syncBlackHoleLoop === "function") syncBlackHoleLoop();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -3401,6 +3864,7 @@
           </div>
           <div class="ex-actions">
             <a class="vid-btn ${vidClass}" target="_blank" rel="noopener" href="${ex.url}">${vidLabel}</a>
+            ${ex.arUrl ? `<a class="vid-btn vid-ar" target="_blank" rel="noopener" href="${ex.arUrl}">${ex.arLabel || "▶ شرح عربي"}</a>` : ""}
             ${hasAlts ? `<button type="button" class="btn btn-mini btn-accent" data-busy-toggle="${ex.id}">الجهاز مشغول</button>` : ""}
           </div>
         </div>
@@ -3408,7 +3872,9 @@
     }
 
     // Daily 3-Min Routine Helpers (Chin Tuck + Pelvic Floor / Kegels)
-    function renderDailyRoutineCard() {
+    function renderDailyRoutineModalBody() {
+      const bodyEl = document.getElementById("dailyModalBody");
+      if (!bodyEl) return;
       const todayKey = getLocalDateStr(0);
       const todayEntry = dailyRoutineLogs[todayKey] || { chinTuck: false, kegels: false };
 
@@ -3418,141 +3884,215 @@
         if (dailyRoutineLogs[k] && dailyRoutineLogs[k].kegels) kegelWeekCount += 1;
       }
 
-      return `
-        <div class="daily-routine-card">
-          <div class="daily-routine-head">
-            <div>
-              <strong style="font-size:0.96rem;">روتين الـ 3 دقائق اليومي</strong>
-              <span style="font-size:0.78rem; color:var(--muted); margin-inline-start:6px;">(<span class="ltr">${todayKey}</span>)</span>
+      const subEl = document.getElementById("dailyModalSub");
+      if (subEl) subEl.textContent = `${todayKey} · Kegels ${kegelWeekCount}/4`;
+
+      bodyEl.innerHTML = `
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+          <span style="font-size:0.84rem; color:var(--muted);">نفّذ الدقيقتين يوميًا لتحسين وضع الرقبة وقاع الحوض.</span>
+          <span class="wrist-tag tag-ok">Kegels آخر 7 أيام: <span class="ltr">${kegelWeekCount}/4</span></span>
+        </div>
+        <div class="daily-routine-grid">
+          <div class="daily-item-box ${todayEntry.chinTuck ? "done" : ""}">
+            <label class="daily-toggle-label">
+              <input type="checkbox" data-daily-key="chinTuck" ${todayEntry.chinTuck ? "checked" : ""}>
+              <div>
+                <div><strong class="ltr" style="font-size:0.9rem;">Chin Tuck (2×10, 5s hold)</strong></div>
+                <div style="font-size:0.78rem; color:var(--muted);">يوميًا — يعدّل وضع الرأس للأمام</div>
+              </div>
+            </label>
+            <div class="daily-item-vids">
+              <a class="vid-btn vid-yt" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=gIBoxQ6AlS0">▶ يوتيوب</a>
+              <a class="vid-btn vid-ar" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=-Iz57PoU4RI">▶ شرح عربي</a>
             </div>
-            <span class="wrist-tag ${kegelWeekCount >= 4 ? "tag-ok" : "tag-warn"}">Kegels آخر 7 أيام: <span class="ltr">${kegelWeekCount}/4</span></span>
           </div>
-          <div class="daily-routine-grid">
-            <div class="daily-item-box ${todayEntry.chinTuck ? "done" : ""}">
-              <label class="daily-toggle-label">
-                <input type="checkbox" data-daily-key="chinTuck" ${todayEntry.chinTuck ? "checked" : ""}>
-                <div>
-                  <div><strong class="ltr" style="font-size:0.86rem;">Chin Tuck (2×10, 5s hold)</strong></div>
-                  <div style="font-size:0.76rem; color:var(--muted);">يوميًا — يعدّل وضع الرأس للأمام</div>
-                </div>
-              </label>
-              <a class="vid-btn vid-yt" style="min-height:38px; padding:5px 10px; font-size:0.76rem;" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=gIBoxQ6AlS0">▶ يوتيوب</a>
-            </div>
-            <div class="daily-item-box ${todayEntry.kegels ? "done" : ""}">
-              <label class="daily-toggle-label">
-                <input type="checkbox" data-daily-key="kegels" ${todayEntry.kegels ? "checked" : ""}>
-                <div>
-                  <div><strong class="ltr" style="font-size:0.86rem;">Pelvic Floor / Kegels (3×10, 3–5s holds)</strong></div>
-                  <div style="font-size:0.76rem; color:var(--muted);">4 أيام/أسبوع — ثبات قاع الحوض</div>
-                </div>
-              </label>
-              <a class="vid-btn vid-yt" style="min-height:38px; padding:5px 10px; font-size:0.76rem;" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=U9ZBHDHbm74">▶ يوتيوب</a>
+          <div class="daily-item-box ${todayEntry.kegels ? "done" : ""}">
+            <label class="daily-toggle-label">
+              <input type="checkbox" data-daily-key="kegels" ${todayEntry.kegels ? "checked" : ""}>
+              <div>
+                <div><strong class="ltr" style="font-size:0.9rem;">Pelvic Floor / Kegels (3×10, 3–5s holds)</strong></div>
+                <div style="font-size:0.78rem; color:var(--muted);">4 أيام/أسبوع — ثبات قاع الحوض والتحكم في التنفس</div>
+              </div>
+            </label>
+            <div class="daily-item-vids">
+              <a class="vid-btn vid-yt" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=U9ZBHDHbm74">▶ يوتيوب</a>
             </div>
           </div>
         </div>
       `;
     }
 
-    // Step 0: Home / Launcher Screen
+    function openDailyRoutineModal() {
+      renderDailyRoutineModalBody();
+      document.getElementById("dailyRoutineModalBackdrop").classList.add("open");
+    }
+
+    function closeDailyRoutineModal() {
+      document.getElementById("dailyRoutineModalBackdrop").classList.remove("open");
+    }
+
+    // Step 0: Home / Launcher Screen (Monochrome White Interstellar Black Hole + 2-Col Grid)
     function renderLauncherScreen() {
       const todayPlan = getTodayPlan();
-      const restBanner = todayPlan.type === "rest" ? `
-        <div class="alert-banner callout-emerald">
-          <div>
-            <span class="alert-banner-title">النهاردة (${todayPlan.label}) يوم راحة واستشفاء</span>
-            <span>اهتم بالنوم والتغذية بالجرامات وروتين الـ 3 دقائق فوق — أو افتح أي يوم لو بتبدّل أيامك.</span>
-          </div>
-        </div>
-      ` : "";
+      const todayKey = getLocalDateStr(0);
+      const todayEntry = dailyRoutineLogs[todayKey] || { chinTuck: false, kegels: false };
+      const dailyDoneCount = (todayEntry.chinTuck ? 1 : 0) + (todayEntry.kegels ? 1 : 0);
+      const dailyPct = Math.round((dailyDoneCount / 2) * 100);
 
-      const cardsHtml = [1, 2, 3, 4, 5].map(dayNum => {
+      let kegelWeekCount = 0;
+      for (let i = 0; i < 7; i++) {
+        const k = getLocalDateStr(-i);
+        if (dailyRoutineLogs[k] && dailyRoutineLogs[k].kegels) kegelWeekCount += 1;
+      }
+
+      let weeklyTotalEx = 0;
+      let weeklyDoneEx = 0;
+      [1, 2, 3, 4, 5].forEach(dNum => {
+        const prog = getDayProgress(dNum);
+        weeklyTotalEx += prog.total;
+        weeklyDoneEx += prog.doneCount;
+      });
+      const weeklyPct = weeklyTotalEx ? Math.round((weeklyDoneEx / weeklyTotalEx) * 100) : 0;
+
+      const todayHeroAction = todayPlan.type === "day"
+        ? (() => {
+            const td = WORKOUT_DAYS[todayPlan.dayNum];
+            return `
+              <button type="button" class="hero-today-btn" data-select-day="${todayPlan.dayNum}">
+                <div>
+                  <span class="hero-today-title">جلسة النهاردة: <span class="ltr">${td.shortEn}</span> <span style="font-size:0.82rem; font-weight:700; color:var(--muted);">(${todayPlan.label})</span></span>
+                  <span class="hero-today-sub">${td.shortFocusAr}</span>
+                </div>
+                <span class="hero-jump-pill">ابدأ التسخين ←</span>
+              </button>
+            `;
+          })()
+        : `
+          <div class="hero-rest-line">
+            <strong>النهاردة (${todayPlan.label}) يوم راحة واستشفاء</strong> — اهتم بالتغذية بالجرامات والنوم 6–7 ساعات وروتين 3 د.
+          </div>
+        `;
+
+      const radius = 29;
+      const circ = 2 * Math.PI * radius;
+
+      const dayCardsHtml = [1, 2, 3, 4, 5].map(dayNum => {
         const d = WORKOUT_DAYS[dayNum];
         const { total, doneCount, pct } = getDayProgress(dayNum);
         const isToday = todayPlan.type === "day" && todayPlan.dayNum === dayNum;
-        const radius = 11;
-        const circ = 2 * Math.PI * radius;
         const offset = circ - (pct / 100) * circ;
         const tagClass = d.wristSafeType === "warn" ? "tag-warn" : "tag-ok";
         const loggedWristObj = wristCheckin.byDay && wristCheckin.byDay[dayNum];
         const wristStatus = typeof loggedWristObj === "string" ? loggedWristObj : (loggedWristObj ? loggedWristObj.status : null);
-        const wristScale = typeof loggedWristObj === "object" && loggedWristObj ? loggedWristObj.scale : null;
+        const dayShortBadge = isToday ? `اليوم · ${d.dayNameAr.split(" · ")[0]}` : d.dayNameAr;
 
         return `
           <button type="button" class="day-launch-card ${isToday ? "is-today" : ""} ${pct === 100 ? "is-complete" : ""}" data-select-day="${dayNum}">
             <div class="launch-card-top">
-              <span style="display:inline-flex; align-items:center; gap:5px; flex-wrap:wrap;">
-                <span class="launch-day-num">${d.dayNameAr}</span>
-                ${isToday ? `<span class="today-pill">جلسة النهاردة</span>` : ""}
-              </span>
-              <span class="wrist-tag ${tagClass}">${d.wristTag}</span>
+              <span class="launch-day-num">${dayShortBadge}</span>
+              <span class="corner-pill ${(isToday || pct === 100) ? "is-lit" : ""}" aria-hidden="true"></span>
+            </div>
+            <div class="card-ring-box" aria-hidden="true">
+              <svg class="card-ring-svg" viewBox="0 0 72 72">
+                <circle class="mini-ring-bg" cx="36" cy="36" r="${radius}"></circle>
+                <circle class="mini-ring-fill" cx="36" cy="36" r="${radius}" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"></circle>
+              </svg>
+              <span class="card-ring-pct ltr">${pct}%</span>
             </div>
             <div>
-              <div class="launch-title-ar">${d.titleAr}</div>
-              <div class="launch-title-en"><span class="ltr">${d.shortEn} · ${total} exercises</span></div>
+              <div class="launch-title-ar"><span class="ltr">${d.shortEn}</span></div>
+              <div class="launch-title-en"><span class="ltr">${doneCount}/${total}</span> تمرين</div>
             </div>
-            <div class="launch-muscles">${d.musclesAr}</div>
-            <div class="launch-footer">
-              <div class="launch-progress-meta">
-                <svg class="mini-ring" viewBox="0 0 28 28" aria-hidden="true">
-                  <circle class="mini-ring-bg" cx="14" cy="14" r="${radius}"></circle>
-                  <circle class="mini-ring-fill" cx="14" cy="14" r="${radius}" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"></circle>
-                </svg>
-                <span><span class="ltr">${doneCount} / ${total}</span> <span class="ltr">(${pct}%)</span></span>
-                ${wristStatus ? `<span class="wrist-tag ${WRIST_LABELS[wristStatus].cls}">${WRIST_LABELS[wristStatus].text}${wristScale ? ` (${wristScale}/10)` : ""}</span>` : ""}
-              </div>
-              <span class="launch-go">ابدأ التسخين ←</span>
+            <div class="launch-muscles">${d.shortFocusAr}</div>
+            <div class="card-tags-foot">
+              <span class="wrist-tag ${tagClass}">${d.wristTag}</span>
+              ${wristStatus ? `<span class="wrist-tag ${WRIST_LABELS[wristStatus].cls}">${WRIST_LABELS[wristStatus].text}</span>` : ""}
             </div>
           </button>
         `;
       }).join("");
 
+      const dailyOffset = circ - (dailyPct / 100) * circ;
+      const dailyCardHtml = `
+        <button type="button" class="day-launch-card ${dailyPct === 100 ? "is-complete" : ""}" id="openDailyRoutineBtn">
+          <div class="launch-card-top">
+            <span class="launch-day-num">يومي · 3 د</span>
+            <span class="corner-pill ${dailyPct === 100 ? "is-lit" : ""}" aria-hidden="true"></span>
+          </div>
+          <div class="card-ring-box" aria-hidden="true">
+            <svg class="card-ring-svg" viewBox="0 0 72 72">
+              <circle class="mini-ring-bg" cx="36" cy="36" r="${radius}"></circle>
+              <circle class="mini-ring-fill" cx="36" cy="36" r="${radius}" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dailyOffset.toFixed(1)}"></circle>
+            </svg>
+            <span class="card-ring-pct ltr">${dailyPct}%</span>
+          </div>
+          <div>
+            <div class="launch-title-ar">روتين 3 د</div>
+            <div class="launch-title-en ltr">Chin Tuck + Kegels</div>
+          </div>
+          <div class="launch-muscles">تعديل الرقبة وثبات قاع الحوض</div>
+          <div class="card-tags-foot">
+            <span class="wrist-tag tag-ok"><span class="ltr">Kegels ${kegelWeekCount}/4</span> · أسبوع</span>
+          </div>
+        </button>
+      `;
+
       return `
         <div class="flow-step">
-          <section class="launcher-hero">
-            <div class="launcher-hero-top">
-              <div>
-                <h1>أنت النهاردة هتلعب إيه؟</h1>
-                <div class="launcher-sub">اختار يوم التمرين عشان نبدأ بالتسخين المخصص ليه ثم متابعة كل مجموعة بالوزن والتكرار</div>
-              </div>
-              <span class="hero-pill ltr">Personal Hypertrophy · v6</span>
+          <section class="bh-hero-section">
+            <div class="bh-stage" id="bhStage">
+              <canvas id="blackHoleCanvas" class="bh-canvas" aria-hidden="true"></canvas>
+              <div class="bh-corona" aria-hidden="true"></div>
+              <div class="bh-accretion-belt" aria-hidden="true"></div>
+              <div class="bh-shadow-core" aria-hidden="true"></div>
             </div>
-            <div class="pill-row">
-              <span class="hero-pill">22 سنة</span>
-              <span class="hero-pill">185 سم · 75 كجم</span>
-              <span class="hero-pill">~سنة خبرة</span>
-              <span class="hero-pill">5 أيام / أسبوع</span>
-              <span class="hero-pill">نوم 6–7 ساعات (RIR 1–2 مركب)</span>
-              <span class="hero-pill">~8,000 خطوة / يوم</span>
+
+            <div class="hero-glass-card">
+              <div class="hero-glass-top">
+                <div>
+                  <div class="hero-eyebrow">أنت النهاردة هتلعب إيه؟</div>
+                  <h1 class="hero-kpi-line"><span class="ltr">${weeklyPct}%</span> إنجاز الأسبوع</h1>
+                </div>
+                <div class="hero-side-stat">
+                  <strong class="ltr" dir="ltr">${weeklyDoneEx}/${weeklyTotalEx}</strong>
+                  <span>تمارين مكتملة</span>
+                  <span>أسبوع <span class="ltr" dir="ltr">${cycleWeek}/6</span></span>
+                </div>
+              </div>
+              ${todayHeroAction}
+              <div class="hero-profile-meta">
+                <span>22 سنة · 185 سم · 75 كجم</span>
+                <span>5 أيام · أسبوع <span class="ltr">${cycleWeek}/6</span></span>
+              </div>
             </div>
           </section>
 
           ${renderAlertBanners("launcher")}
-          ${restBanner}
-          ${renderDailyRoutineCard()}
 
-          <div class="launcher-grid">${cardsHtml}</div>
-
-          <div class="launcher-secondary-bar">
-            <span style="font-size:0.86rem; color:var(--muted);">عايز تستعرض الجدول الكامل أو تطبع كل الأيام؟</span>
-            <button type="button" class="btn btn-mini" id="viewAllDaysBtn">عرض كل الأيام (1–5)</button>
+          <div class="section-head-row">
+            <h2 class="section-heading">أيام التمرين</h2>
+            <button type="button" class="section-text-link" id="viewAllDaysBtn">عرض كل الأيام ←</button>
           </div>
+
+          <div class="launcher-grid">${dayCardsHtml}${dailyCardHtml}</div>
         </div>
       `;
     }
 
-    // Step 1: Day-Specific Warm-Up Screen
+    // Step 1: Day-Specific Warm-Up Screen (Strict Day Filtering + Expandable Optional Toggle)
     function renderWarmupScreen(dayNum) {
       const day = WORKOUT_DAYS[dayNum];
       const wkWarmups = getWeekWarmupChecked();
       const routines = day.warmups.map(k => WARMUP_ROUTINES[k]);
+      const extraKeys = Object.keys(WARMUP_ROUTINES).filter(k => !day.warmups.includes(k));
       const totalSteps = routines.reduce((acc, r) => acc + r.steps.length, 0);
       let doneSteps = 0;
 
-      const blocksHtml = routines.map(r => {
+      const buildRoutineCard = (r, isExtra = false) => {
         const stepsHtml = r.steps.map((text, i) => {
           const stepId = `wu_d${dayNum}_${r.id}_${i}`;
           const isChecked = !!wkWarmups[stepId];
-          if (isChecked) doneSteps += 1;
+          if (isChecked && !isExtra) doneSteps += 1;
           return `
             <li>
               <label class="wu-step-label ${isChecked ? "done" : ""}">
@@ -3564,7 +4104,7 @@
         }).join("");
 
         const vidsHtml = r.videos.map(v => `
-          <a class="vid-btn vid-yt" target="_blank" rel="noopener" href="${v.url}">${v.label}</a>
+          <a class="vid-btn ${v.ar ? "vid-ar" : "vid-yt"}" target="_blank" rel="noopener" href="${v.url}">${v.label}</a>
         `).join("");
 
         return `
@@ -3575,7 +4115,15 @@
             <div style="display:flex; gap:8px; flex-wrap:wrap;">${vidsHtml}</div>
           </div>
         `;
-      }).join("");
+      };
+
+      const blocksHtml = routines.map(r => buildRoutineCard(r, false)).join("");
+      const extraBlocksHtml = (showAllWarmups && extraKeys.length > 0)
+        ? `
+          <div style="margin:14px 0 8px; font-size:0.84rem; font-weight:800; color:var(--muted);">بروتوكولات تسخين إضافية (اختيارية لليوم):</div>
+          ${extraKeys.map(k => buildRoutineCard(WARMUP_ROUTINES[k], true)).join("")}
+        `
+        : "";
 
       const pct = totalSteps ? Math.round((doneSteps / totalSteps) * 100) : 0;
 
@@ -3602,12 +4150,22 @@
             </div>
             <p style="font-size:0.9rem; color:var(--muted); margin-top:0;">التسخين الصح يحمي وتر الرسغ والكتف والركبة ويرفع أوزانك من أول مجموعة. تجنب الإطالات الثابتة الطويلة قبل الحديد.</p>
             <div class="progress-wrap" style="margin-bottom:0;">
-              <span class="progress-text"><span class="ltr">${doneSteps} / ${totalSteps}</span> خطوات تسخين <span class="ltr">(${pct}%)</span></span>
+              <span class="progress-text"><span class="ltr" dir="ltr">${doneSteps}/${totalSteps}</span> خطوات تسخين <span class="ltr" dir="ltr">(${pct}%)</span></span>
               <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
             </div>
           </div>
 
           ${blocksHtml}
+
+          ${extraKeys.length > 0 ? `
+            <div style="text-align:center; margin:8px 0;">
+              <button type="button" class="btn btn-link-subtle" id="toggleAllWarmupsBtn">
+                ${showAllWarmups ? "إخفاء البروتوكولات الإضافية ▲" : "عرض كل بروتوكولات التسخين ▼"}
+              </button>
+            </div>
+          ` : ""}
+
+          ${extraBlocksHtml}
 
           <div class="wu-cta-box">
             <button type="button" class="btn btn-cta-hero" id="startWorkoutBtn">خلّصت التسخين — ابدأ التمرين</button>
@@ -3636,7 +4194,7 @@
         <div class="neck-embedded-box">
           <div class="neck-embedded-head">
             <div>
-              <h3 class="card-title" style="font-size:1.02rem; color:var(--accent);">ختام اليوم: جلسة الرقبة (${dayNum === 2 ? "1" : "2"})</h3>
+              <h3 class="card-title" style="font-size:1.02rem; color:var(--text);">ختام اليوم: جلسة الرقبة (${dayNum === 2 ? "1" : "2"})</h3>
               <div style="font-size:0.82rem; color:var(--muted);">مقاومة خفيفة جدًا وتدريج بطيء — وقّف فورًا لو حسيت بدوخة أو تنميل.</div>
             </div>
             <span class="wrist-tag tag-ok ltr">Neck Finisher</span>
@@ -3674,7 +4232,7 @@
               </svg>
               <span class="progress-ring-pct ltr">${pct}%</span>
             </div>
-            <span class="progress-text"><span class="ltr">${doneCount} / ${total}</span> تمارين مكتملة</span>
+            <span class="progress-text"><span class="ltr" dir="ltr">${doneCount}/${total}</span> تمارين مكتملة</span>
             <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
           </div>
 
@@ -3758,17 +4316,251 @@
       `;
     }
 
+    // Monochrome Interstellar Black Hole <canvas> Animator
+    const BH_STARS = Array.from({ length: 78 }, (_, i) => ({
+      rx: ((i * 73 + 19) % 100) / 100,
+      ry: ((i * 41 + 7) % 100) / 100,
+      size: 0.65 + (i % 4) * 0.38,
+      baseAlpha: 0.22 + (i % 5) * 0.14,
+      speed: 0.00018 + (i % 6) * 0.00009,
+      phase: i * 1.17
+    }));
+
+    const BH_DISK_POINTS = Array.from({ length: 140 }, (_, i) => ({
+      angle: (i / 140) * Math.PI * 2,
+      radiusMult: 1.45 + ((i * 29) % 100) / 52,
+      speed: 0.0045 + ((i % 7) * 0.0007),
+      size: 0.8 + (i % 3) * 0.55,
+      alpha: 0.28 + ((i % 5) * 0.14)
+    }));
+
+    function drawBlackHoleFrame(phase = bhPhase) {
+      const canvas = document.getElementById("blackHoleCanvas");
+      if (!canvas) return;
+      const stage = canvas.parentElement;
+      if (!stage) return;
+
+      const w = stage.clientWidth || 390;
+      const h = stage.clientHeight || 218;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+      }
+
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+
+      const isLight = htmlEl.getAttribute("data-theme") === "light";
+      const rgb = isLight ? "15, 23, 42" : "255, 255, 255";
+      const cx = w * 0.5;
+      const cy = h * 0.43;
+      const bhR = w >= 768 ? 45 : 39;
+      const tilt = -0.26;
+      const cosT = Math.cos(tilt);
+      const sinT = Math.sin(tilt);
+
+      // 1. Cosmic Stars / Stardust
+      for (let i = 0; i < BH_STARS.length; i++) {
+        const s = BH_STARS[i];
+        const x = ((s.rx + phase * s.speed) % 1) * w;
+        const y = s.ry * h * 0.92;
+        const twinkle = 0.6 + 0.4 * Math.sin(phase * 0.03 + s.phase);
+        ctx.fillStyle = `rgba(${rgb}, ${(s.baseAlpha * twinkle).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(x, y, s.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 2. Outer Diffuse Corona
+      if (!isLight) ctx.globalCompositeOperation = "lighter";
+      const haloGrad = ctx.createRadialGradient(cx, cy, bhR * 0.85, cx, cy, bhR * 3.1);
+      haloGrad.addColorStop(0, `rgba(${rgb}, ${isLight ? 0.16 : 0.36})`);
+      haloGrad.addColorStop(0.45, `rgba(${rgb}, ${isLight ? 0.06 : 0.12})`);
+      haloGrad.addColorStop(1, `rgba(${rgb}, 0)`);
+      ctx.fillStyle = haloGrad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, bhR * 3.1, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalCompositeOperation = "source-over";
+
+      // Helper for back/front disk particles
+      const drawDiskHalf = (frontHalf) => {
+        for (let i = 0; i < BH_DISK_POINTS.length; i++) {
+          const p = BH_DISK_POINTS[i];
+          const a = p.angle + phase * p.speed;
+          const depth = Math.sin(a);
+          if (frontHalf ? depth < 0 : depth >= 0) continue;
+
+          const rx = bhR * p.radiusMult * 1.45;
+          const ry = bhR * 0.25 * (1 + (p.radiusMult - 1.45) * 0.45);
+          const lx = Math.cos(a) * rx;
+          const ly = depth * ry;
+          const px = cx + lx * cosT - ly * sinT;
+          const py = cy + lx * sinT + ly * cosT;
+
+          ctx.fillStyle = `rgba(${rgb}, ${(p.alpha * (frontHalf ? 0.98 : 0.50)).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(px, py, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      };
+
+      // 3. Back Accretion Disk + Gravitational Lensing Upper Arc
+      drawDiskHalf(false);
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(tilt);
+      ctx.strokeStyle = `rgba(${rgb}, ${isLight ? 0.48 : 0.85})`;
+      ctx.lineWidth = 3;
+      if (!isLight) {
+        ctx.shadowColor = "rgba(255, 255, 255, 0.85)";
+        ctx.shadowBlur = 14;
+      }
+      ctx.beginPath();
+      ctx.arc(0, 0, bhR * 1.18, Math.PI * 1.02, Math.PI * 1.98);
+      ctx.stroke();
+      ctx.strokeStyle = `rgba(${rgb}, ${isLight ? 0.22 : 0.42})`;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(0, 0, bhR * 1.38, Math.PI * 1.08, Math.PI * 1.92);
+      ctx.stroke();
+      ctx.restore();
+
+      // 4. Event Horizon Pitch-Black Sphere Mask
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, bhR, 0, Math.PI * 2);
+      ctx.fillStyle = isLight ? "#0f172a" : "#020306";
+      ctx.fill();
+      ctx.lineWidth = 2.2;
+      ctx.strokeStyle = isLight ? "rgba(255, 255, 255, 0.95)" : "rgba(255, 255, 255, 0.96)";
+      if (!isLight) {
+        ctx.shadowColor = "rgba(255, 255, 255, 0.9)";
+        ctx.shadowBlur = 18;
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // 5. Front Forward Sweeping Accretion Beam + Right Rim Specular Flare
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(tilt);
+      if (!isLight) ctx.globalCompositeOperation = "lighter";
+      const beamGrad = ctx.createLinearGradient(-bhR * 3.1, 0, bhR * 3.1, 0);
+      beamGrad.addColorStop(0, `rgba(${rgb}, 0)`);
+      beamGrad.addColorStop(0.22, `rgba(${rgb}, ${isLight ? 0.36 : 0.56})`);
+      beamGrad.addColorStop(0.5, `rgba(${rgb}, ${isLight ? 0.82 : 0.98})`);
+      beamGrad.addColorStop(0.76, `rgba(${rgb}, ${isLight ? 0.46 : 0.85})`);
+      beamGrad.addColorStop(1, `rgba(${rgb}, 0)`);
+      ctx.strokeStyle = beamGrad;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.ellipse(0, 2, bhR * 2.85, bhR * 0.27, 0, 0.05, Math.PI - 0.05);
+      ctx.stroke();
+
+      // Specular photon flare on right horizon edge (matches Interstellar mockup)
+      const flareX = bhR * 0.96;
+      const flareGrad = ctx.createRadialGradient(flareX, -2, 0, flareX, -2, bhR * 0.85);
+      flareGrad.addColorStop(0, `rgba(${rgb}, ${isLight ? 0.42 : 0.86})`);
+      flareGrad.addColorStop(0.45, `rgba(${rgb}, ${isLight ? 0.14 : 0.28})`);
+      flareGrad.addColorStop(1, `rgba(${rgb}, 0)`);
+      ctx.fillStyle = flareGrad;
+      ctx.beginPath();
+      ctx.arc(flareX, -2, bhR * 0.85, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      drawDiskHalf(true);
+    }
+
+    function stopBlackHoleLoop() {
+      if (bhRafId) {
+        cancelAnimationFrame(bhRafId);
+        bhRafId = null;
+      }
+    }
+
+    function syncBlackHoleLoop() {
+      const canvas = document.getElementById("blackHoleCanvas");
+      const shouldRun = Boolean(
+        canvas &&
+        document.contains(canvas) &&
+        bhVisible &&
+        !prefersReducedMotion.matches &&
+        document.visibilityState === "visible" &&
+        activePanel === "panel-home" &&
+        homeStep === "launcher"
+      );
+
+      if (!shouldRun) {
+        stopBlackHoleLoop();
+        if (canvas && document.contains(canvas)) drawBlackHoleFrame();
+        return;
+      }
+
+      if (!bhRafId) {
+        const tick = () => {
+          bhPhase += 1;
+          drawBlackHoleFrame(bhPhase);
+          if (document.contains(canvas) && bhVisible && document.visibilityState === "visible" && activePanel === "panel-home" && homeStep === "launcher" && !prefersReducedMotion.matches) {
+            bhRafId = requestAnimationFrame(tick);
+          } else {
+            bhRafId = null;
+          }
+        };
+        bhRafId = requestAnimationFrame(tick);
+      }
+    }
+
+    function initBlackHoleOnHome() {
+      if (bhObserver) {
+        bhObserver.disconnect();
+        bhObserver = null;
+      }
+      const stage = document.getElementById("bhStage");
+      if (!stage) {
+        stopBlackHoleLoop();
+        return;
+      }
+      bhVisible = true;
+      drawBlackHoleFrame(bhPhase);
+      if ("IntersectionObserver" in window) {
+        bhObserver = new IntersectionObserver((entries) => {
+          bhVisible = entries.some(en => en.isIntersecting);
+          syncBlackHoleLoop();
+        }, { threshold: 0.04 });
+        bhObserver.observe(stage);
+      }
+      syncBlackHoleLoop();
+    }
+
+    window.addEventListener("resize", () => {
+      if (activePanel === "panel-home" && homeStep === "launcher") drawBlackHoleFrame(bhPhase);
+    });
+    if (prefersReducedMotion.addEventListener) {
+      prefersReducedMotion.addEventListener("change", syncBlackHoleLoop);
+    }
+    document.addEventListener("visibilitychange", syncBlackHoleLoop);
+
     function renderHomeFlow() {
       const root = document.getElementById("homeFlowRoot");
       if (homeStep === "launcher") {
         root.innerHTML = renderLauncherScreen();
+        initBlackHoleOnHome();
       } else if (homeStep === "warmup") {
+        stopBlackHoleLoop();
         root.innerHTML = renderWarmupScreen(selectedDay);
       } else if (homeStep === "workout") {
+        stopBlackHoleLoop();
         root.innerHTML = renderWorkoutScreen(selectedDay);
       } else if (homeStep === "all") {
+        stopBlackHoleLoop();
         root.innerHTML = renderAllDaysScreen();
       }
+      syncTopbarUI();
       syncWakeLock();
     }
 
@@ -3916,7 +4708,7 @@
           const barFill = progWrap.querySelector(".progress-fill");
           if (ringFill) ringFill.setAttribute("stroke-dashoffset", offset.toFixed(1));
           if (ringPct) ringPct.textContent = `${pct}%`;
-          if (progText) progText.innerHTML = `<span class="ltr">${doneCount} / ${total}</span> تمارين مكتملة`;
+          if (progText) progText.innerHTML = `<span class="ltr" dir="ltr">${doneCount}/${total}</span> تمارين مكتملة`;
           if (barFill) barFill.style.width = `${pct}%`;
         }
         const celSlot = document.querySelector(`[data-celebrate-slot="${dayNum}"]`);
@@ -4024,10 +4816,22 @@
       const dayCard = e.target.closest("[data-select-day]");
       if (dayCard) {
         selectedDay = Number(dayCard.dataset.selectDay);
+        showAllWarmups = false;
         ensureSessionStart(selectedDay);
         homeStep = "warmup";
         renderHomeFlow();
         window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      if (e.target.closest("#openDailyRoutineBtn")) {
+        openDailyRoutineModal();
+        return;
+      }
+
+      if (e.target.closest("#toggleAllWarmupsBtn")) {
+        showAllWarmups = !showAllWarmups;
+        renderHomeFlow();
         return;
       }
 
@@ -4054,6 +4858,7 @@
       }
 
       if (e.target.closest("#reviewWarmupBtn")) {
+        showAllWarmups = false;
         homeStep = "warmup";
         renderHomeFlow();
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -4149,6 +4954,23 @@
         saveStore("hp_v6_wrist_log", wristCheckin);
         renderHomeFlow();
         showToast(`تم تسجيل شدة الإحساس: ${scaleVal} / 10`);
+      }
+    });
+
+    // Daily 3-Min Routine Modal Events
+    document.getElementById("closeDailyModalBtn").addEventListener("click", closeDailyRoutineModal);
+    document.getElementById("dismissDailyModalBtn").addEventListener("click", closeDailyRoutineModal);
+    document.getElementById("dailyRoutineModalBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "dailyRoutineModalBackdrop") closeDailyRoutineModal();
+    });
+    document.getElementById("dailyModalBody").addEventListener("change", (e) => {
+      if (e.target.matches("[data-daily-key]")) {
+        const todayKey = getLocalDateStr(0);
+        if (!dailyRoutineLogs[todayKey]) dailyRoutineLogs[todayKey] = { chinTuck: false, kegels: false };
+        dailyRoutineLogs[todayKey][e.target.dataset.dailyKey] = e.target.checked;
+        saveStore("hp_v6_daily_routine", dailyRoutineLogs);
+        renderDailyRoutineModalBody();
+        renderHomeFlow();
       }
     });
 
@@ -4285,7 +5107,7 @@
       const dotsHtml = coords.map(c => {
         const txt = `${Number(c.val.toFixed(1))} ${unit}`;
         return `
-          <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="5" fill="var(--surface)" stroke="${color}" stroke-width="3"/>
+          <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="5" fill="var(--surface-solid)" stroke="${color}" stroke-width="3"/>
           <text x="${c.x.toFixed(1)}" y="${Math.max(14, c.y - 10).toFixed(1)}" text-anchor="middle" direction="ltr" fill="var(--text)" font-size="11" font-weight="800" font-family="Inter, sans-serif">${txt}</text>
         `;
       }).join("");
@@ -4656,7 +5478,7 @@
           <div class="meal-card ${isEaten ? "eaten" : ""}" data-meal-card="${m.key}">
             <div class="meal-card-head">
               <div>
-                <div style="font-size:1.02rem; font-weight:800; color:var(--accent);">${m.title}</div>
+                <div style="font-size:1.02rem; font-weight:800; color:var(--text);">${m.title}</div>
                 <span class="macro-chip ltr" style="margin-top:4px;">${m.p}g P · ${m.kcal} kcal</span>
               </div>
               <div class="meal-card-actions">
@@ -4693,7 +5515,7 @@
             <div class="meter-box">
               <div class="meter-head">
                 <span>السعرات المستهلكة</span>
-                <span class="ltr" style="color:var(--accent);">${eatenKcal} / 2,850–2,950 kcal</span>
+                <span class="ltr" style="color:var(--text-secondary);">${eatenKcal} / 2,850–2,950 kcal</span>
               </div>
               <div class="meter-bar"><div class="meter-fill kcal" style="width:${kPct}%"></div></div>
             </div>

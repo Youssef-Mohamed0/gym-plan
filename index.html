@@ -327,6 +327,11 @@
       padding: 6px 12px;
     }
 
+    [data-theme="light"] .floating-rest-bar.is-active .floating-rest-inner {
+      border-color: var(--primary);
+      box-shadow: var(--glow-strong), 0 14px 30px rgba(120, 75, 20, 0.20);
+    }
+
     .floating-rest-bar.is-active .floating-rest-inner {
       border-color: var(--primary);
       box-shadow: var(--glow-strong), 0 14px 36px rgba(0, 0, 0, 0.58);
@@ -1328,7 +1333,7 @@
       color: var(--primary);
     }
 
-    .wu-card-title.is-wrist { color: var(--accent); }
+    .wu-card-title.is-wrist { color: var(--primary); }
     .wu-when { font-size: 0.85rem; color: var(--muted); margin: 0 0 12px; }
 
     .wu-checklist {
@@ -1588,7 +1593,7 @@
     .badge-deload {
       background: var(--accent-soft);
       border-color: var(--accent-border);
-      color: var(--accent);
+      color: var(--badge-ink);
     }
 
     .badge-rest {
@@ -1626,7 +1631,7 @@
     .busy-drawer-title {
       font-size: 0.8rem;
       font-weight: 800;
-      color: var(--accent);
+      color: var(--badge-ink);
       margin-bottom: 7px;
     }
 
@@ -1988,6 +1993,10 @@
       padding: 16px;
     }
 
+    [data-theme="light"] .modal-backdrop {
+      background: rgba(24, 24, 27, 0.44);
+    }
+
     .modal-backdrop.open {
       display: flex;
       animation: viewEnter 0.2s ease;
@@ -2003,6 +2012,11 @@
       box-shadow: var(--shadow), var(--glow);
       max-height: 90vh;
       overflow-y: auto;
+    }
+
+    .modal-card .card-header {
+      flex-wrap: nowrap;
+      align-items: flex-start;
     }
 
     .modal-actions {
@@ -2185,7 +2199,7 @@
     }
 
     .swap-drawer.open { display: block; }
-    .swap-group-title { font-size: 0.8rem; font-weight: 800; color: var(--accent); margin: 6px 0; }
+    .swap-group-title { font-size: 0.8rem; font-weight: 800; color: var(--badge-ink); margin: 6px 0; }
     .swap-options { display: flex; flex-direction: column; gap: 6px; }
 
     .swap-opt-btn {
@@ -2305,6 +2319,492 @@
 
     a.inline-link { color: var(--primary); font-weight: 700; }
 
+    /* Interactive Workout HUD Card */
+    .workout-hud-card {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    [data-theme="light"] .workout-hud-card {
+      box-shadow: 0 10px 28px rgba(120, 75, 20, 0.08);
+    }
+
+    .hud-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .hud-greeting {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .hud-title {
+      margin: 0;
+      font-size: 1.24rem;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .hud-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 3px;
+    }
+
+    .hud-ring-box {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hud-ring-svg {
+      width: 64px;
+      height: 64px;
+      transform: rotate(-90deg);
+    }
+
+    .hud-ring-bg {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.14);
+      stroke-width: 5;
+    }
+
+    [data-theme="light"] .hud-ring-bg {
+      stroke: rgba(180, 130, 45, 0.18);
+    }
+
+    .hud-ring-fill {
+      fill: none;
+      stroke: var(--ring-stroke);
+      stroke-width: 5;
+      stroke-linecap: round;
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.55));
+      transition: stroke-dashoffset 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="light"] .hud-ring-fill {
+      filter: drop-shadow(0 0 6px rgba(217, 119, 6, 0.35));
+    }
+
+    .hud-ring-pct {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: var(--text);
+      direction: ltr;
+    }
+
+    .hud-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    .hud-streak-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--badge-ink);
+      font-size: 0.78rem;
+      font-weight: 800;
+      box-shadow: var(--glow);
+    }
+
+    .hud-progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .hud-warmup-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 32px;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .hud-warmup-btn:hover,
+    .hud-warmup-btn.open {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--badge-ink);
+    }
+
+    .hud-warmup-drawer {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-strong);
+    }
+
+    .hud-warmup-drawer.open {
+      display: block;
+      animation: viewEnter 0.18s ease;
+    }
+
+    /* Vertical Glowing Timeline Command Rail */
+    .timeline-rail {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      padding-inline-start: 28px;
+      margin-bottom: 16px;
+    }
+
+    .timeline-rail::before {
+      content: "";
+      position: absolute;
+      top: 18px;
+      bottom: 18px;
+      inset-inline-start: 9px;
+      width: 2px;
+      border-radius: 999px;
+      background: var(--border);
+      pointer-events: none;
+    }
+
+    .tl-node {
+      position: relative;
+    }
+
+    .tl-node::before {
+      content: "";
+      position: absolute;
+      top: 16px;
+      inset-inline-start: -24px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--surface-solid);
+      border: 2px solid var(--border-strong);
+      z-index: 2;
+      transition: all 0.2s ease;
+    }
+
+    .tl-node.is-done::before {
+      background: var(--primary);
+      border-color: var(--primary);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.55);
+    }
+
+    [data-theme="light"] .tl-node.is-done::before {
+      box-shadow: 0 0 8px rgba(217, 119, 6, 0.45);
+    }
+
+    .tl-node.is-active::before {
+      top: 22px;
+      inset-inline-start: -25px;
+      width: 14px;
+      height: 14px;
+      background: var(--ring-stroke);
+      border-color: var(--bg);
+      box-shadow: 0 0 0 3px var(--primary-border), 0 0 16px rgba(255, 255, 255, 0.8);
+    }
+
+    [data-theme="light"] .tl-node.is-active::before {
+      box-shadow: 0 0 0 3px var(--primary-soft), 0 0 14px rgba(217, 119, 6, 0.65);
+    }
+
+    .tl-node.is-active::after {
+      content: "";
+      position: absolute;
+      top: 38px;
+      bottom: 6px;
+      inset-inline-start: -19px;
+      width: 3px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--ring-stroke) 0%, transparent 100%);
+      box-shadow: 0 0 10px var(--ring-stroke);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .tl-pill {
+      width: 100%;
+      text-align: start;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 14px;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 52px;
+      transition: border-color 0.16s ease, transform 0.16s ease, background-color 0.16s ease, opacity 0.16s ease;
+    }
+
+    .tl-pill:hover {
+      border-color: var(--primary-border);
+      transform: translateY(-1px);
+    }
+
+    .tl-pill.is-done {
+      border-color: var(--primary-border);
+      background: color-mix(in srgb, var(--primary-soft) 45%, var(--surface));
+    }
+
+    .tl-pill.is-upcoming {
+      opacity: 0.68;
+      background: var(--surface-2);
+    }
+
+    .tl-pill.is-upcoming:hover {
+      opacity: 1;
+    }
+
+    .tl-pill-main {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .tl-pill-status {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .tl-pill.is-done .tl-pill-status {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--glow);
+    }
+
+    .tl-pill.is-upcoming .tl-pill-status {
+      border: 1px solid var(--border-strong);
+      color: var(--muted);
+      font-family: 'Inter', sans-serif;
+    }
+
+    .tl-pill-titles {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .tl-pill-en {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.28;
+      white-space: normal;
+    }
+
+    .tl-pill-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tl-pill-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .tl-pr-badge {
+      font-size: 0.7rem;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--glow);
+      direction: ltr;
+    }
+
+    .tl-active-card {
+      background: var(--surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1.5px solid var(--primary);
+      border-radius: 18px;
+      padding: 15px;
+      box-shadow: var(--glow-strong), var(--shadow);
+      animation: viewEnter 0.22s ease;
+    }
+
+    [data-theme="light"] .tl-active-card {
+      background: var(--surface-solid);
+      border-color: var(--primary);
+      box-shadow: 0 12px 30px rgba(180, 83, 9, 0.14);
+    }
+
+    .tl-active-eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .tl-active-chip {
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .tl-motiv-bar {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--badge-ink);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-radius: 10px;
+      padding: 7px 11px;
+      margin: 0 0 10px;
+    }
+
+    .tl-section-divider {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px dashed var(--border-strong);
+      margin-top: 4px;
+    }
+
+    /* Finish Workout CTA + Streak Flame Modal */
+    .finish-workout-wrap {
+      margin: 14px 0 4px;
+    }
+
+    .btn-finish-fire {
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 20px;
+      border-radius: 16px;
+      font-family: inherit;
+      font-size: 1.04rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1.5px solid var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--glow-strong);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    }
+
+    .btn-finish-fire:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .streak-flame-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 12px 0 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .streak-flame-orb {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      background: var(--primary-soft);
+      border: 1.5px solid var(--primary);
+      box-shadow: var(--glow-strong);
+      margin-bottom: 10px;
+      animation: flamePulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes flamePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .streak-count-big {
+      font-size: 1.48rem;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
     /* Mobile Adjustments & >= 40-44px Touch Targets */
     @media (max-width: 767px) {
       html { scroll-padding-top: 90px; }
@@ -2362,6 +2862,14 @@
       .meas-form { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .meas-form button { grid-column: 1 / -1; min-height: 44px; }
       .eaten-toggle-label { min-height: 42px; }
+      .workout-hud-card { padding: 13px 14px; }
+      .hud-title { font-size: 1.12rem; }
+      .timeline-rail { padding-inline-start: 22px; }
+      .timeline-rail::before { inset-inline-start: 7px; }
+      .tl-node::before { inset-inline-start: -20px; width: 11px; height: 11px; }
+      .tl-node.is-active::before { inset-inline-start: -21px; width: 13px; height: 13px; }
+      .tl-node.is-active::after { inset-inline-start: -16px; }
+      .tl-active-card { padding: 13px 12px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -2373,7 +2881,7 @@
     }
 
     @media print {
-      .topbar, .desktop-nav, .bottom-nav, .floating-rest-bar, .toast, .step-topbar, .wu-cta-box, .meal-toggle, .btn, .checkin-card, .launcher-secondary-bar, .swap-drawer, .eaten-summary, .backup-card, .busy-drawer, .modal-backdrop {
+      .topbar, .desktop-nav, .bottom-nav, .floating-rest-bar, .toast, .step-topbar, .wu-cta-box, .meal-toggle, .btn, .checkin-card, .launcher-secondary-bar, .swap-drawer, .eaten-summary, .backup-card, .busy-drawer, .modal-backdrop, .finish-workout-wrap {
         display: none !important;
       }
       .panel { display: block !important; }
@@ -2642,7 +3150,8 @@
       <div id="summaryModalBody"></div>
       <div class="modal-actions">
         <button type="button" class="btn btn-cta-hero" id="jumpWristCheckinBtn">تسجيل فحص وتر الرسغ ↓</button>
-        <button type="button" class="btn" id="dismissSummaryBtn">إغلاق</button>
+        <button type="button" class="btn" id="streakGoHomeBtn">الرجوع للرئيسية</button>
+        <button type="button" class="btn btn-link-subtle" id="dismissSummaryBtn">إغلاق</button>
       </div>
     </div>
   </div>
@@ -3424,7 +3933,8 @@
       "hp_v6_daily_routine",
       "hp_v6_measurements",
       "hp_v6_session_start",
-      "hp_v6_summary_shown"
+      "hp_v6_summary_shown",
+      "hp_v6_streak"
     ];
 
     function loadStore(key, fallback) {
@@ -3458,6 +3968,14 @@
       return { week1: raw };
     }
 
+    function normalizeStreak(raw) {
+      if (!raw || typeof raw !== "object") return { count: 0, finishedSessions: {} };
+      return {
+        count: Math.max(0, Number(raw.count) || 0),
+        finishedSessions: raw.finishedSessions && typeof raw.finishedSessions === "object" ? raw.finishedSessions : {}
+      };
+    }
+
     let exerciseLogs = normalizeLogs(loadStore("hp_v6_logs", {}));
     let checkedMap = normalizeWeekMap(loadStore("hp_v6_checked", {}));
     let slotDoneMap = normalizeWeekMap(loadStore("hp_v6_slot_done", {}));
@@ -3474,11 +3992,14 @@
     let bodyMeasurements = loadStore("hp_v6_measurements", []);
     let sessionStarts = loadStore("hp_v6_session_start", {});
     let summaryShown = loadStore("hp_v6_summary_shown", {});
+    let streakData = normalizeStreak(loadStore("hp_v6_streak", { count: 0, finishedSessions: {} }));
 
     let activePanel = "panel-home";
     let homeStep = "launcher"; // "launcher" | "warmup" | "workout" | "all"
     let selectedDay = 1;
     let showAllWarmups = false;
+    let activeTimelineFocus = {};
+    let workoutWarmupDrawerOpen = {};
     let timerBarExpanded = false;
     let openSwapDrawers = {};
     let openBusyDrawers = {};
@@ -3865,11 +4386,13 @@
       document.body.classList.toggle("has-floating-timer", showBar);
 
       if (timerToggleBtn) {
+        // Avoid crowding the mobile topbar with duplicate timer text while floating bar is already visible
+        timerToggleBtn.hidden = inWorkout && showBar;
         timerToggleBtn.classList.toggle("is-active", showBar || running);
         timerToggleBtn.setAttribute("aria-expanded", showBar ? "true" : "false");
       }
       if (timerToggleBadge) {
-        if (running) {
+        if (running && !inWorkout) {
           const left = Math.max(0, Math.ceil((targetEndTime - Date.now()) / 1000));
           timerToggleBadge.textContent = formatSec(left);
         } else {
@@ -4374,21 +4897,104 @@
       return html;
     }
 
-    function renderExerciseCard(rawEx, idx, options = {}) {
+    function getPreviousWeeksBestWeight(ex) {
+      let prevBestW = 0;
+      const logKey = getVariantLogKey(ex);
+      for (let wIdx = 1; wIdx < cycleWeek; wIdx++) {
+        const pWk = exerciseLogs[getWeekKey(wIdx)] || {};
+        const pArr = Array.isArray(pWk[logKey])
+          ? pWk[logKey]
+          : (!ex.isSwapped && Array.isArray(pWk[ex.id]) ? pWk[ex.id] : null);
+        if (Array.isArray(pArr)) {
+          pArr.forEach(ps => {
+            const pw = parseFloat((ps.weight || "").replace(",", "."));
+            if (!Number.isNaN(pw) && pw > prevBestW) prevBestW = pw;
+          });
+        }
+      }
+      return prevBestW;
+    }
+
+    function computeExerciseLivePR(ex, sets) {
+      let currBestW = 0;
+      let anyDoneWeighted = false;
+      sets.forEach(s => {
+        const w = parseFloat((s.weight || "").replace(",", "."));
+        if (!Number.isNaN(w) && w > 0) {
+          if (w > currBestW) currBestW = w;
+          if (s.done) anyDoneWeighted = true;
+        }
+      });
+      if (currBestW <= 0) return false;
+      const prevBest = getPreviousWeeksBestWeight(ex);
+      if (prevBest > 0) return currBestW > prevBest;
+      return cycleWeek === 1 && anyDoneWeighted;
+    }
+
+    function getTopSetSummary(sets, targetSets) {
+      let bestSet = null;
+      let bestWeight = -1;
+      sets.forEach(s => {
+        const w = parseFloat((s.weight || "").replace(",", "."));
+        if (!Number.isNaN(w) && w > bestWeight && (s.weight || "").trim()) {
+          bestWeight = w;
+          bestSet = s;
+        }
+      });
+      if (bestSet && bestWeight > 0) {
+        const r = (bestSet.reps || "").trim();
+        return r ? `${bestWeight} kg × ${r}` : `${bestWeight} kg`;
+      }
+      const doneCount = sets.filter(s => s.done).length;
+      return `${doneCount}/${targetSets} مجموعات`;
+    }
+
+    function getDynamicMotivationalCue(ex, sets, hitTop, isPR) {
+      if (hitTop) return "وصلت للحد الأعلى في كل المجموعات — جاهز تزوّد الوزن الجلسة الجاية!";
+      if (isPR) return "رقم قياسي جديد (+PR) النهاردة — كمل بنفس الأداء والتركيز!";
+      const doneCount = sets.filter(s => s.done).length;
+      const leftCount = Math.max(0, sets.length - doneCount);
+      if (doneCount > 0 && leftCount > 0) {
+        return `عاش! متبقي ${leftCount} ${leftCount === 1 ? "مجموعة" : "مجموعات"} — حافظ على نفس الـ ${ex.rir || "RIR"} وجودة العدة.`;
+      }
+      return ex.cue;
+    }
+
+    function resolveActiveTimelineId(dayNum, orderedList) {
+      if (!Array.isArray(orderedList) || orderedList.length === 0) return null;
+      const manualId = activeTimelineFocus[dayNum];
+      if (manualId && orderedList.some(item => item.ex.id === manualId)) {
+        return manualId;
+      }
+      const wkChecked = getWeekChecked();
+      const firstIncomplete = orderedList.find(item => !wkChecked[item.ex.id]);
+      return firstIncomplete ? firstIncomplete.ex.id : null;
+    }
+
+    function buildExerciseCoreData(rawEx, options = {}) {
       const { showDeloadHint = true, allowDeload = true } = options;
       const ex = getEffectiveExercise(rawEx, cycleWeek);
       const wkChecked = getWeekChecked();
       const isDone = !!wkChecked[ex.id];
       const vidClass = ex.type === "coach" ? "vid-coach" : "vid-yt";
       const vidLabel = ex.type === "coach" ? "▶ فيديو الكوتش" : "▶ يوتيوب";
-
       const targetSets = getTargetSetCount(ex, cycleWeek, allowDeload);
       const sets = getExerciseSets(ex, targetSets);
       const prevWeekSummary = getPrevWeekSummary(ex);
       const hitTop = hasHitDoubleProgression(ex, sets);
+      const livePR = computeExerciseLivePR(ex, sets);
       const isBusyOpen = !!openBusyDrawers[ex.id];
       const hasAlts = Array.isArray(ex.alts) && ex.alts.length > 0;
+      const motivCue = getDynamicMotivationalCue(ex, sets, hitTop, livePR);
+      return {
+        ex, isDone, vidClass, vidLabel, targetSets, sets,
+        prevWeekSummary, hitTop, livePR, isBusyOpen, hasAlts, motivCue,
+        showDeloadHint, allowDeload
+      };
+    }
 
+    function buildSetRowsAndBusyHtml(d) {
+      const { ex, sets, isBusyOpen, hasAlts } = d;
       const setsHtml = sets.map((s, sIdx) => {
         const safeW = s.weight.replace(/"/g, "&quot;");
         const safeR = s.reps.replace(/"/g, "&quot;");
@@ -4431,6 +5037,14 @@
         </div>
       ` : "";
 
+      return { setsHtml, busyHtml };
+    }
+
+    function renderExerciseCard(rawEx, idx, options = {}) {
+      const d = buildExerciseCoreData(rawEx, options);
+      const { ex, isDone, vidClass, vidLabel, targetSets, prevWeekSummary, hitTop, livePR, hasAlts, showDeloadHint, allowDeload } = d;
+      const { setsHtml, busyHtml } = buildSetRowsAndBusyHtml(d);
+
       return `
         <div class="ex-item ${isDone ? "done" : ""}" data-ex-id="${ex.id}">
           <label class="ex-check-wrap" aria-label="إتمام ${ex.en}">
@@ -4440,6 +5054,7 @@
             <div class="ex-title-line">
               <span class="ex-name-en ltr">${idx + 1}. ${ex.en}</span>
               <span class="ex-muscle-tag">${ex.muscle}</span>
+              ${livePR ? `<span class="tl-pr-badge" data-pr-badge="${ex.id}">+PR</span>` : `<span class="tl-pr-badge" data-pr-badge="${ex.id}" hidden>+PR</span>`}
               ${ex.isSwapped ? `<span class="swapped-pill">تم التبديل · بدلاً من <span class="ltr">${ex.originalEn}</span></span>` : ""}
             </div>
             ${prevWeekSummary ? `<div class="prev-week-line">الأسبوع اللي فات: <strong class="ltr">${prevWeekSummary}</strong></div>` : ""}
@@ -4462,6 +5077,89 @@
             <a class="vid-btn ${vidClass}" target="_blank" rel="noopener" href="${ex.url}">${vidLabel}</a>
             ${ex.arUrl ? `<a class="vid-btn vid-ar" target="_blank" rel="noopener" href="${ex.arUrl}">${ex.arLabel || "▶ شرح عربي"}</a>` : ""}
             ${hasAlts ? `<button type="button" class="btn btn-mini btn-accent" data-busy-toggle="${ex.id}">الجهاز مشغول؟ (بدائل)</button>` : ""}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTimelineNode(rawEx, idx, opts = {}) {
+      const { dayNum, isActive = false, showDeloadHint = true, allowDeload = true } = opts;
+      const d = buildExerciseCoreData(rawEx, { showDeloadHint, allowDeload });
+      const { ex, isDone, vidClass, vidLabel, targetSets, sets, prevWeekSummary, hitTop, livePR, hasAlts, motivCue } = d;
+
+      if (!isActive) {
+        const stateCls = isDone ? "is-done" : "is-upcoming";
+        const topSummary = isDone
+          ? getTopSetSummary(sets, targetSets)
+          : `${targetSets} × ${ex.reps || "8–12"} reps`;
+        const hintAction = isDone ? "تعديل" : "اضغط للبدء";
+
+        return `
+          <div class="tl-node ${stateCls}" data-ex-id="${ex.id}">
+            <button type="button" class="tl-pill ${stateCls}" data-focus-day="${dayNum}" data-focus-ex="${ex.id}">
+              <div class="tl-pill-main">
+                <span class="tl-pill-status" aria-hidden="true">${isDone ? "✓" : idx + 1}</span>
+                <div class="tl-pill-titles">
+                  <span class="tl-pill-en ltr">${ex.en}</span>
+                  <span class="tl-pill-meta">
+                    <span>${ex.muscle}</span>
+                    <span>·</span>
+                    <span class="ltr">${topSummary}</span>
+                  </span>
+                </div>
+              </div>
+              <div class="tl-pill-right">
+                ${livePR ? `<span class="tl-pr-badge">+PR</span>` : ""}
+                <span style="font-size:0.72rem; color:var(--muted); font-weight:700;">${hintAction}</span>
+              </div>
+            </button>
+          </div>
+        `;
+      }
+
+      const { setsHtml, busyHtml } = buildSetRowsAndBusyHtml(d);
+      return `
+        <div class="tl-node is-active" data-ex-id="${ex.id}">
+          <div class="tl-active-card">
+            <div class="tl-active-eyebrow">
+              <div style="display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <span class="tl-active-chip ltr">ACTIVE</span>
+                <span class="ex-muscle-tag">${ex.muscle}</span>
+                <span class="tl-pr-badge" data-pr-badge="${ex.id}" ${livePR ? "" : "hidden"}>+PR</span>
+                ${ex.isSwapped ? `<span class="swapped-pill">تم التبديل · بدلاً من <span class="ltr">${ex.originalEn}</span></span>` : ""}
+              </div>
+              <label class="ex-check-wrap" aria-label="إتمام ${ex.en}" style="min-height:32px;">
+                <input type="checkbox" class="ex-check" data-check="${ex.id}" ${isDone ? "checked" : ""}>
+              </label>
+            </div>
+
+            <div class="ex-title-line" style="margin-bottom:4px;">
+              <span class="ex-name-en ltr" style="font-size:1.08rem;">${idx + 1}. ${ex.en}</span>
+            </div>
+            ${prevWeekSummary ? `<div class="prev-week-line">الأسبوع اللي فات: <strong class="ltr">${prevWeekSummary}</strong></div>` : ""}
+
+            <div class="ex-badges">
+              <span class="badge badge-work">${allowDeload && cycleWeek === 6 ? `${targetSets} Work (Deload)` : ex.work}</span>
+              ${allowDeload && cycleWeek === 6 && showDeloadHint ? `<span class="badge badge-deload">-15–20% وزن</span>` : ""}
+              ${ex.wu && ex.wu !== "—" ? `<span class="badge">${ex.wu}</span>` : ""}
+              ${ex.reps ? `<span class="badge">${ex.reps} reps</span>` : ""}
+              ${ex.rir && ex.rir !== "—" ? `<span class="badge">${ex.rir}</span>` : ""}
+              <button type="button" class="badge badge-rest" data-rest-sec="${ex.restSec}" title="اضغط لتشغيل مؤقت الراحة">⏱ ${ex.rest}</button>
+            </div>
+
+            <div class="tl-motiv-bar" data-motiv-cue="${ex.id}">${motivCue}</div>
+
+            <div class="ex-actions" style="flex-direction:row; justify-content:flex-start; flex-wrap:wrap; margin-bottom:10px;">
+              <a class="vid-btn ${vidClass}" target="_blank" rel="noopener" href="${ex.url}">${vidLabel}</a>
+              ${ex.arUrl ? `<a class="vid-btn vid-ar" target="_blank" rel="noopener" href="${ex.arUrl}">${ex.arLabel || "▶ شرح عربي"}</a>` : ""}
+              ${hasAlts ? `<button type="button" class="btn btn-mini btn-accent" data-busy-toggle="${ex.id}">الجهاز مشغول؟ (بدائل)</button>` : ""}
+            </div>
+
+            <div class="sets-wrap">${setsHtml}</div>
+            <div data-prog-hint-wrap="${ex.id}">
+              ${hitTop ? `<div class="prog-hint">✓ وصلت للحد الأعلى في كل المجموعات — زوّد الوزن المرة الجاية!</div>` : ""}
+            </div>
+            ${busyHtml}
           </div>
         </div>
       `;
@@ -4771,11 +5469,56 @@
       `;
     }
 
-    // Step 2: Workout Tracker Card (with Embedded Neck on Day 2 & Day 4)
+    // Step 2: Interactive Timeline Command Center + Workout HUD
+    function getDayWarmupProgress(dayNum) {
+      const day = WORKOUT_DAYS[dayNum];
+      const wkWarmups = getWeekWarmupChecked();
+      let total = 0;
+      let done = 0;
+      day.warmups.forEach(wKey => {
+        const r = WARMUP_ROUTINES[wKey];
+        r.steps.forEach((_, i) => {
+          total += 1;
+          if (wkWarmups[`wu_d${dayNum}_${wKey}_${i}`]) done += 1;
+        });
+      });
+      return { total, done };
+    }
+
+    function renderHudWarmupHtml(dayNum) {
+      const day = WORKOUT_DAYS[dayNum];
+      const wkWarmups = getWeekWarmupChecked();
+      return day.warmups.map(wKey => {
+        const r = WARMUP_ROUTINES[wKey];
+        const stepsHtml = r.steps.map((text, i) => {
+          const stepId = `wu_d${dayNum}_${wKey}_${i}`;
+          const isChecked = !!wkWarmups[stepId];
+          return `
+            <li>
+              <label class="wu-step-label ${isChecked ? "done" : ""}" style="padding:8px 10px; min-height:38px;">
+                <input type="checkbox" class="wu-check" data-wu-check="${stepId}" ${isChecked ? "checked" : ""}>
+                <span>${text}</span>
+              </label>
+            </li>
+          `;
+        }).join("");
+        const vidsHtml = r.videos.map(v => `
+          <a class="vid-btn ${v.ar ? "vid-ar" : "vid-yt"}" style="min-height:34px; padding:4px 10px; font-size:0.75rem;" target="_blank" rel="noopener" href="${v.url}">${v.label}</a>
+        `).join("");
+        return `
+          <div style="margin-bottom:10px;">
+            <div style="font-size:0.86rem; font-weight:800; color:var(--primary); margin-bottom:6px;">${r.title}</div>
+            <ul class="wu-checklist" style="margin-bottom:8px;">${stepsHtml}</ul>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">${vidsHtml}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
     function renderDayWorkoutCard(dayNum, showControlsHeader = true) {
       const day = WORKOUT_DAYS[dayNum];
       const { total, doneCount, pct } = getDayProgress(dayNum);
-      const radius = 18;
+      const radius = 25;
       const circ = 2 * Math.PI * radius;
       const offset = circ - (pct / 100) * circ;
 
@@ -4783,69 +5526,104 @@
       const currentWrist = typeof rawWrist === "string" ? rawWrist : (rawWrist ? rawWrist.status : null);
       const currentScale = typeof rawWrist === "object" && rawWrist ? rawWrist.scale : null;
 
-      const itemsHtml = day.exercises.map((ex, idx) => renderExerciseCard(ex, idx, { allowDeload: true })).join("");
-
       const embeddedNeck = getEmbeddedNeckExercises(dayNum);
+      const orderedItems = [
+        ...day.exercises.map((ex, idx) => ({ ex, idx, allowDeload: true, showDeloadHint: true })),
+        ...embeddedNeck.map((ex, nIdx) => ({ ex, idx: day.exercises.length + nIdx, allowDeload: false, showDeloadHint: false }))
+      ];
+      const activeExId = resolveActiveTimelineId(dayNum, orderedItems);
+
+      const mainTimelineHtml = day.exercises.map((ex, idx) =>
+        renderTimelineNode(ex, idx, {
+          dayNum,
+          isActive: ex.id === activeExId,
+          allowDeload: true,
+          showDeloadHint: true
+        })
+      ).join("");
+
       const embeddedNeckHtml = embeddedNeck.length ? `
-        <div class="neck-embedded-box">
-          <div class="neck-embedded-head">
-            <div>
-              <h3 class="card-title" style="font-size:1.02rem; color:var(--text);">ختام اليوم: جلسة الرقبة (${dayNum === 2 ? "1" : "2"})</h3>
-              <div style="font-size:0.82rem; color:var(--muted);">مقاومة خفيفة جدًا وتدريج بطيء — وقّف فورًا لو حسيت بدوخة أو تنميل.</div>
-            </div>
-            <span class="wrist-tag tag-ok ltr">Neck Finisher</span>
+        <div class="tl-section-divider">
+          <div>
+            <strong style="font-size:0.9rem; color:var(--text);">ختام اليوم: جلسة الرقبة (${dayNum === 2 ? "1" : "2"})</strong>
+            <div style="font-size:0.75rem; color:var(--muted);">مقاومة خفيفة جدًا — وقّف فورًا مع أي دوخة أو تنميل</div>
           </div>
-          <div class="ex-list">
-            ${embeddedNeck.map((nx, nIdx) => renderExerciseCard(nx, nIdx, { showDeloadHint: false, allowDeload: false })).join("")}
-          </div>
+          <span class="wrist-tag tag-ok ltr">Neck Finisher</span>
         </div>
+        ${embeddedNeck.map((nx, nIdx) => renderTimelineNode(nx, day.exercises.length + nIdx, {
+          dayNum,
+          isActive: nx.id === activeExId,
+          showDeloadHint: false,
+          allowDeload: false
+        })).join("")}
       ` : "";
+
+      const wuProg = getDayWarmupProgress(dayNum);
+      const isWuOpen = !!workoutWarmupDrawerOpen[dayNum];
 
       const scaleButtonsHtml = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `
         <button type="button" class="scale-btn ${currentScale === n ? "selected" : ""}" data-scale-day="${dayNum}" data-scale-val="${n}">${n}</button>
       `).join("");
 
       return `
-        <div class="card" data-day-card="${dayNum}">
-          <div class="card-header">
+        <div class="workout-hud-card" data-day-card="${dayNum}">
+          <div class="hud-top-row">
             <div>
-              <h2 class="card-title">${day.titleAr}</h2>
-              <div class="card-sub ltr">${day.titleEn} · الأسبوع ${cycleWeek}</div>
+              <div class="hud-greeting">أهلاً يا يوسف</div>
+              <h2 class="hud-title">${day.dayNameAr} · <span class="ltr">${day.shortEn}</span></h2>
+              <div class="hud-sub">${day.shortFocusAr} · الأسبوع <span class="ltr">${cycleWeek}/6</span></div>
             </div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              ${showControlsHeader ? `<button type="button" class="btn btn-mini" id="reviewWarmupBtn">مراجعة التسخين</button>` : ""}
-              <button type="button" class="btn btn-mini" data-reset-day="${dayNum}">إعادة ضبط اليوم</button>
-            </div>
-          </div>
-
-          <div class="callout callout-emerald" style="margin-top:0; padding:10px 13px; font-size:0.86rem;">${day.note}</div>
-
-          <div class="progress-wrap" data-day-progress="${dayNum}">
-            <div class="progress-ring-wrap" aria-hidden="true">
-              <svg class="progress-ring-svg" viewBox="0 0 44 44">
-                <circle class="progress-ring-bg" cx="22" cy="22" r="${radius}"></circle>
-                <circle class="progress-ring-fill" cx="22" cy="22" r="${radius}" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"></circle>
+            <div class="hud-ring-box" data-day-progress="${dayNum}" aria-label="التقدم اليومي">
+              <svg class="hud-ring-svg" viewBox="0 0 64 64">
+                <circle class="hud-ring-bg" cx="32" cy="32" r="${radius}"></circle>
+                <circle class="hud-ring-fill" cx="32" cy="32" r="${radius}" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"></circle>
               </svg>
-              <span class="progress-ring-pct ltr">${pct}%</span>
+              <span class="hud-ring-pct ltr">${pct}%</span>
             </div>
-            <span class="progress-text"><span class="ltr" dir="ltr">${doneCount}/${total}</span> تمارين مكتملة</span>
-            <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
           </div>
 
-          <div data-celebrate-slot="${dayNum}">
-            ${pct === 100 ? `
-              <div class="celebrate-banner" role="status">
-                <div>
-                  <strong style="display:block; color:var(--primary);">عاش يا بطل! خلّصت 100% من تمرين اليوم</strong>
-                  <span style="font-size:0.85rem; color:var(--muted);">سجّل إحساس وتر الرسغ تحت قبل ما تخرج عشان الجلسة الجاية تبقى أأمن.</span>
-                </div>
-                <button type="button" class="btn btn-mini btn-primary" data-open-summary="${dayNum}">عرض ملخص الجلسة</button>
-              </div>
+          <div class="hud-pills-row">
+            <span class="hud-streak-pill" data-streak-pill>🔥 ستريك: <span class="ltr">${streakData.count}</span></span>
+            <span class="hud-progress-pill" data-hud-ex-count="${dayNum}"><span class="ltr" dir="ltr">${doneCount}/${total}</span> تمارين</span>
+            ${showControlsHeader ? `
+              <button type="button" class="hud-warmup-btn ${isWuOpen ? "open" : ""}" data-toggle-hud-warmup="${dayNum}" aria-expanded="${isWuOpen ? "true" : "false"}">
+                تسخين اليوم (<span class="ltr" dir="ltr">${wuProg.done}/${wuProg.total}</span>) ${isWuOpen ? "▴" : "▾"}
+              </button>
             ` : ""}
+            <button type="button" class="btn btn-mini" data-reset-day="${dayNum}">إعادة ضبط</button>
           </div>
 
-          <div class="ex-list">${itemsHtml}</div>
+          ${isWuOpen ? `
+            <div class="hud-warmup-drawer open" data-hud-warmup-drawer="${dayNum}">
+              ${renderHudWarmupHtml(dayNum)}
+              ${showControlsHeader ? `<button type="button" class="btn btn-mini" id="reviewWarmupBtn">فتح شاشة التسخين الكاملة ←</button>` : ""}
+            </div>
+          ` : ""}
+
+          <div class="callout callout-emerald" style="margin:12px 0 0; padding:9px 12px; font-size:0.84rem;">${day.note}</div>
+        </div>
+
+        <div data-celebrate-slot="${dayNum}">
+          ${pct === 100 ? `
+            <div class="celebrate-banner" role="status">
+              <div>
+                <strong style="display:block; color:var(--primary);">عاش يا يوسف! خلّصت 100% من تمرين اليوم</strong>
+                <span style="font-size:0.85rem; color:var(--muted);">اضغط "إنهاء التمرين 🔥" لتسجيل الستريك وحساب أرقامك القياسية.</span>
+              </div>
+              <button type="button" class="btn btn-mini btn-primary" data-finish-day="${dayNum}">إنهاء التمرين 🔥</button>
+            </div>
+          ` : ""}
+        </div>
+
+        <div class="timeline-rail" data-timeline-rail="${dayNum}">
+          ${mainTimelineHtml}
           ${embeddedNeckHtml}
+        </div>
+
+        <div class="finish-workout-wrap">
+          <button type="button" class="btn-finish-fire" data-finish-day="${dayNum}">
+            <span>إنهاء التمرين 🔥</span>
+          </button>
         </div>
 
         <div class="checkin-card" id="wrist-checkin-${dayNum}">
@@ -5544,13 +6322,18 @@
       };
     }
 
-    function openSummaryModal(dayNum) {
+    function openSummaryModal(dayNum, isStreakCelebration = false) {
       summaryTargetDay = dayNum;
       const d = WORKOUT_DAYS[dayNum];
       const stats = computeSessionSummary(dayNum);
       const durationText = stats.elapsedMin >= 60
         ? `${Math.floor(stats.elapsedMin / 60)} س ${stats.elapsedMin % 60} د`
         : `${stats.elapsedMin} دقيقة`;
+
+      const titleEl = document.getElementById("summaryModalTitle");
+      if (titleEl) {
+        titleEl.textContent = isStreakCelebration ? "عاش يا يوسف! احتفال إنجاز التمرين" : "عاش يا بطل! ملخص جلسة النهاردة";
+      }
 
       const prHtml = stats.newPRs.length > 0
         ? `<div class="callout callout-emerald" style="margin-bottom:0;">
@@ -5561,8 +6344,14 @@
           </div>`
         : `<div class="callout callout-ember" style="margin-bottom:0;">استمر على التدرج المزدوج — سجّل الأوزان في كل مجموعة عشان نحسب الـ PRs والفوليوم بدقة.</div>`;
 
+      const streakLabel = streakData.count === 1 ? "جلسة في الستريك" : "جلسات في الستريك";
       document.getElementById("summaryModalSub").textContent = `${d.shortEn} · الأسبوع ${cycleWeek}`;
       document.getElementById("summaryModalBody").innerHTML = `
+        <div class="streak-flame-hero">
+          <div class="streak-flame-orb" aria-hidden="true">🔥</div>
+          <div class="streak-count-big">ستريك: <span class="ltr">${streakData.count}</span></div>
+          <div style="font-size:0.84rem; color:var(--muted); font-weight:700; margin-top:3px;">${streakLabel} · بطل يا يوسف!</div>
+        </div>
         <div class="kpi-grid" style="margin-top:0;">
           <div class="kpi-box">
             <div class="kpi-label">مدة التمرين</div>
@@ -5582,6 +6371,31 @@
       document.getElementById("summaryModalBackdrop").classList.add("open");
     }
 
+    function finishWorkoutAndCelebrate(dayNum) {
+      ensureSessionStart(dayNum);
+      const sessionKey = `${getWeekKey()}_d${dayNum}`;
+      if (!streakData.finishedSessions) streakData.finishedSessions = {};
+      let incremented = false;
+      if (!streakData.finishedSessions[sessionKey]) {
+        streakData.count = (Number(streakData.count) || 0) + 1;
+        streakData.finishedSessions[sessionKey] = Date.now();
+        saveStore("hp_v6_streak", streakData);
+        incremented = true;
+      }
+
+      try {
+        if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+          navigator.vibrate([160, 80, 260]);
+        }
+      } catch (e) {}
+
+      renderHomeFlow();
+      openSummaryModal(dayNum, true);
+      if (incremented) {
+        showToast(`🔥 مبروك! الستريك بقى ${streakData.count}`);
+      }
+    }
+
     function closeSummaryModal() {
       document.getElementById("summaryModalBackdrop").classList.remove("open");
     }
@@ -5598,6 +6412,12 @@
         if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
       }
     });
+    document.getElementById("streakGoHomeBtn").addEventListener("click", () => {
+      closeSummaryModal();
+      homeStep = "launcher";
+      renderHomeFlow();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
 
     function updateExerciseVisualState(exId, allowDeload = true) {
       const found = findExerciseById(exId);
@@ -5606,6 +6426,8 @@
       const targetSets = getTargetSetCount(ex, cycleWeek, allowDeload);
       const sets = getExerciseSets(ex, targetSets);
       const hitTop = hasHitDoubleProgression(ex, sets);
+      const livePR = computeExerciseLivePR(ex, sets);
+      const motivCue = getDynamicMotivationalCue(ex, sets, hitTop, livePR);
 
       const hintWrap = document.querySelector(`[data-prog-hint-wrap="${exId}"]`);
       if (hintWrap) {
@@ -5613,6 +6435,12 @@
           ? `<div class="prog-hint">✓ وصلت للحد الأعلى في كل المجموعات — زوّد الوزن المرة الجاية!</div>`
           : "";
       }
+
+      const prBadge = document.querySelector(`[data-pr-badge="${exId}"]`);
+      if (prBadge) prBadge.hidden = !livePR;
+
+      const motivEl = document.querySelector(`[data-motiv-cue="${exId}"]`);
+      if (motivEl) motivEl.textContent = motivCue;
 
       const wkChecked = getWeekChecked();
       const exCard = document.querySelector(`[data-ex-id="${exId}"]`);
@@ -5626,11 +6454,12 @@
         const { total, doneCount, pct } = getDayProgress(dayNum);
         const progWrap = document.querySelector(`[data-day-progress="${dayNum}"]`);
         if (progWrap) {
-          const radius = 18;
+          const isHudRing = progWrap.classList.contains("hud-ring-box");
+          const radius = isHudRing ? 25 : 18;
           const circ = 2 * Math.PI * radius;
           const offset = circ - (pct / 100) * circ;
-          const ringFill = progWrap.querySelector(".progress-ring-fill");
-          const ringPct = progWrap.querySelector(".progress-ring-pct");
+          const ringFill = progWrap.querySelector(isHudRing ? ".hud-ring-fill" : ".progress-ring-fill");
+          const ringPct = progWrap.querySelector(isHudRing ? ".hud-ring-pct" : ".progress-ring-pct");
           const progText = progWrap.querySelector(".progress-text");
           const barFill = progWrap.querySelector(".progress-fill");
           if (ringFill) ringFill.setAttribute("stroke-dashoffset", offset.toFixed(1));
@@ -5638,24 +6467,20 @@
           if (progText) progText.innerHTML = `<span class="ltr" dir="ltr">${doneCount}/${total}</span> تمارين مكتملة`;
           if (barFill) barFill.style.width = `${pct}%`;
         }
+        const hudExCount = document.querySelector(`[data-hud-ex-count="${dayNum}"]`);
+        if (hudExCount) hudExCount.innerHTML = `<span class="ltr" dir="ltr">${doneCount}/${total}</span> تمارين`;
+
         const celSlot = document.querySelector(`[data-celebrate-slot="${dayNum}"]`);
         if (celSlot) {
           celSlot.innerHTML = pct === 100 ? `
             <div class="celebrate-banner" role="status">
               <div>
-                <strong style="display:block; color:var(--primary);">عاش يا بطل! خلّصت 100% من تمرين اليوم</strong>
-                <span style="font-size:0.85rem; color:var(--muted);">سجّل إحساس وتر الرسغ تحت قبل ما تخرج عشان الجلسة الجاية تبقى أأمن.</span>
+                <strong style="display:block; color:var(--primary);">عاش يا يوسف! خلّصت 100% من تمرين اليوم</strong>
+                <span style="font-size:0.85rem; color:var(--muted);">اضغط "إنهاء التمرين 🔥" لتسجيل الستريك وحساب أرقامك القياسية.</span>
               </div>
-              <button type="button" class="btn btn-mini btn-primary" data-open-summary="${dayNum}">عرض ملخص الجلسة</button>
+              <button type="button" class="btn btn-mini btn-primary" data-finish-day="${dayNum}">إنهاء التمرين 🔥</button>
             </div>
           ` : "";
-        }
-
-        const sumKey = `${getWeekKey()}_d${dayNum}`;
-        if (isAllDaySetsCompleted(dayNum) && !summaryShown[sumKey]) {
-          summaryShown[sumKey] = true;
-          saveStore("hp_v6_summary_shown", summaryShown);
-          openSummaryModal(dayNum);
         }
       }
     }
@@ -5705,13 +6530,22 @@
       if (row) row.classList.toggle("set-done", target.checked);
 
       const wkChecked = getWeekChecked();
-      wkChecked[exId] = sets.every(s => s.done);
+      const prevDone = !!wkChecked[exId];
+      const nowDone = sets.every(s => s.done);
+      wkChecked[exId] = nowDone;
       saveStore("hp_v6_checked", checkedMap);
-
-      updateExerciseVisualState(exId, found.allowDeload);
 
       if (target.checked && autoTimerEnabled && restSec > 0) {
         startTimer(restSec);
+      }
+
+      if (found.dayNum && !prevDone && nowDone) {
+        const allDayEx = getDayAllExercises(found.dayNum);
+        const nextIncomplete = allDayEx.find(e => e.id !== exId && !wkChecked[e.id]);
+        activeTimelineFocus[found.dayNum] = nextIncomplete ? nextIncomplete.id : null;
+        renderHomeFlow();
+      } else {
+        updateExerciseVisualState(exId, found.allowDeload);
       }
     }
 
@@ -5735,6 +6569,7 @@
       saveStore("hp_v6_slot_done", slotDoneMap);
 
       const wkChecked = getWeekChecked();
+      const prevDone = !!wkChecked[exId];
       wkChecked[exId] = target.checked;
       saveStore("hp_v6_checked", checkedMap);
 
@@ -5746,7 +6581,15 @@
           if (row) row.classList.toggle("set-done", target.checked);
         });
       }
-      updateExerciseVisualState(exId, found.allowDeload);
+
+      if (found.dayNum && !prevDone && target.checked) {
+        const allDayEx = getDayAllExercises(found.dayNum);
+        const nextIncomplete = allDayEx.find(e => e.id !== exId && !wkChecked[e.id]);
+        activeTimelineFocus[found.dayNum] = nextIncomplete ? nextIncomplete.id : null;
+        renderHomeFlow();
+      } else {
+        updateExerciseVisualState(exId, found.allowDeload);
+      }
     }
 
     // Home Flow Event Delegation
@@ -5814,6 +6657,31 @@
         return;
       }
 
+      const focusBtn = e.target.closest("[data-focus-ex]");
+      if (focusBtn) {
+        const dNum = Number(focusBtn.dataset.focusDay);
+        const fExId = focusBtn.dataset.focusEx;
+        activeTimelineFocus[dNum] = fExId;
+        renderHomeFlow();
+        const expandedEl = homeFlowRoot.querySelector(`[data-ex-id="${fExId}"]`);
+        if (expandedEl) expandedEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        return;
+      }
+
+      const wuToggleBtn = e.target.closest("[data-toggle-hud-warmup]");
+      if (wuToggleBtn) {
+        const dNum = Number(wuToggleBtn.dataset.toggleHudWarmup);
+        workoutWarmupDrawerOpen[dNum] = !workoutWarmupDrawerOpen[dNum];
+        renderHomeFlow();
+        return;
+      }
+
+      const finishBtn = e.target.closest("[data-finish-day]");
+      if (finishBtn) {
+        finishWorkoutAndCelebrate(Number(finishBtn.dataset.finishDay));
+        return;
+      }
+
       const swapBtn = e.target.closest("[data-swap-ex]");
       if (swapBtn) {
         swapExerciseVariant(swapBtn.dataset.swapEx, Number(swapBtn.dataset.swapAltIdx));
@@ -5831,7 +6699,7 @@
 
       const sumBtn = e.target.closest("[data-open-summary]");
       if (sumBtn) {
-        openSummaryModal(Number(sumBtn.dataset.openSummary));
+        openSummaryModal(Number(sumBtn.dataset.openSummary), true);
         return;
       }
 
@@ -5862,6 +6730,7 @@
           });
         });
         delete summaryShown[`${wkKey}_d${dayNum}`];
+        delete activeTimelineFocus[dayNum];
         saveStore("hp_v6_checked", checkedMap);
         saveStore("hp_v6_slot_done", slotDoneMap);
         saveStore("hp_v6_logs", exerciseLogs);
@@ -6734,6 +7603,7 @@
           bodyMeasurements = loadStore("hp_v6_measurements", []);
           sessionStarts = loadStore("hp_v6_session_start", {});
           summaryShown = loadStore("hp_v6_summary_shown", {});
+          streakData = normalizeStreak(loadStore("hp_v6_streak", { count: 0, finishedSessions: {} }));
 
           renderWeekStepper();
           renderAutoTimerBtn();

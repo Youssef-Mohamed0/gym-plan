@@ -1,4 +1,4 @@
-const CACHE_NAME = "hypertrophy-plan-v6-gold-v5";
+const CACHE_NAME = "hypertrophy-plan-v6-timeline-v6";
 const ASSETS = ["./", "./index.html", "./manifest.json"];
 
 self.addEventListener("install", (event) => {

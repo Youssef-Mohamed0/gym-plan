@@ -31,6 +31,8 @@
       --primary-hover: #e2e8f0;
       --primary-soft: rgba(255, 255, 255, 0.10);
       --primary-border: rgba(255, 255, 255, 0.28);
+      --badge-ink: #ffffff;
+      --ring-stroke: #ffffff;
       --accent: #e2e8f0;
       --on-accent: #05070b;
       --accent-hover: #cbd5e1;
@@ -51,33 +53,35 @@
 
     [data-theme="light"] {
       color-scheme: light;
-      --bg: #f8fafc;
-      --surface: #ffffff;
+      --bg: #f8f5ef;
+      --surface: rgba(255, 255, 255, 0.90);
       --surface-solid: #ffffff;
-      --surface-2: #f1f5f9;
-      --surface-3: #e2e8f0;
-      --border: #cbd5e1;
-      --border-strong: #94a3b8;
-      --text: #0f172a;
-      --text-secondary: #1e293b;
-      --muted: #475569;
-      --primary: #0f172a;
+      --surface-2: #f5efe4;
+      --surface-3: #ebe1cf;
+      --border: rgba(180, 130, 45, 0.22);
+      --border-strong: rgba(180, 130, 45, 0.42);
+      --text: #18181b;
+      --text-secondary: #57534e;
+      --muted: #57534e;
+      --primary: #b45309;
       --on-primary: #ffffff;
-      --primary-hover: #1e293b;
-      --primary-soft: rgba(15, 23, 42, 0.06);
-      --primary-border: rgba(15, 23, 42, 0.22);
-      --accent: #334155;
+      --primary-hover: #92400e;
+      --primary-soft: #fef3c7;
+      --primary-border: rgba(180, 130, 45, 0.36);
+      --badge-ink: #92400e;
+      --ring-stroke: #d97706;
+      --accent: #d97706;
       --on-accent: #ffffff;
-      --accent-hover: #1e293b;
-      --accent-soft: rgba(51, 65, 85, 0.07);
-      --accent-border: rgba(51, 65, 85, 0.24);
-      --glow: 0 4px 16px rgba(15, 23, 42, 0.10);
-      --glow-strong: 0 8px 24px rgba(15, 23, 42, 0.16);
+      --accent-hover: #b45309;
+      --accent-soft: #fef3c7;
+      --accent-border: rgba(217, 119, 6, 0.38);
+      --glow: 0 4px 16px rgba(180, 83, 9, 0.16);
+      --glow-strong: 0 8px 24px rgba(180, 83, 9, 0.24);
       --danger: #dc2626;
       --danger-soft: #fef2f2;
       --danger-border: #fca5a5;
-      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
-      --shadow-sm: 0 3px 12px rgba(15, 23, 42, 0.05);
+      --shadow: 0 12px 30px rgba(120, 75, 20, 0.10);
+      --shadow-sm: 0 4px 14px rgba(120, 75, 20, 0.06);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -103,7 +107,7 @@
 
     [data-theme="light"] body {
       background:
-        radial-gradient(ellipse 85% 38% at 50% -4%, rgba(15, 23, 42, 0.04), transparent 62%),
+        radial-gradient(ellipse 85% 38% at 50% -4%, rgba(217, 119, 6, 0.09), transparent 62%),
         var(--bg);
     }
 
@@ -133,7 +137,7 @@
     }
 
     [data-theme="light"] .topbar {
-      background: rgba(248, 250, 252, 0.86);
+      background: rgba(248, 245, 239, 0.90);
     }
 
     .topbar.is-home-minimal {
@@ -142,8 +146,8 @@
     }
 
     [data-theme="light"] .topbar.is-home-minimal {
-      background: rgba(248, 250, 252, 0.76);
-      border-bottom-color: rgba(15, 23, 42, 0.08);
+      background: rgba(248, 245, 239, 0.84);
+      border-bottom-color: rgba(180, 130, 45, 0.16);
     }
 
     .topbar-inner {
@@ -280,60 +284,117 @@
       direction: ltr;
     }
 
-    .top-actions {
-      display: none;
+    /* Pinned Floating Rest Timer Bar */
+    .floating-rest-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 68;
+      width: min(calc(100vw - 24px), 660px);
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .floating-rest-bar[hidden] {
+      display: none !important;
+    }
+
+    .floating-rest-inner {
+      pointer-events: auto;
+      width: 100%;
+      background: rgba(12, 15, 22, 0.90);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 8px 12px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: width 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    [data-theme="light"] .floating-rest-inner {
+      background: rgba(255, 255, 255, 0.95);
+      border-color: var(--primary-border);
+      box-shadow: 0 12px 30px rgba(120, 75, 20, 0.16);
+    }
+
+    .floating-rest-bar.is-idle.is-collapsed .floating-rest-inner {
+      width: auto;
+      min-width: 248px;
+      border-radius: 999px;
+      padding: 6px 12px;
+    }
+
+    .floating-rest-bar.is-active .floating-rest-inner {
+      border-color: var(--primary);
+      box-shadow: var(--glow-strong), 0 14px 36px rgba(0, 0, 0, 0.58);
+    }
+
+    .floating-rest-top {
+      display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .floating-rest-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    [hidden], .btn[hidden] {
+      display: none !important;
+    }
+
+    .floating-rest-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .floating-rest-drawer {
+      display: none;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .floating-rest-bar:not(.is-collapsed) .floating-rest-drawer {
+      display: flex;
+    }
+
+    .floating-presets-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .floating-toggles-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 6px;
       flex-wrap: wrap;
     }
 
-    .topbar.timer-visible .top-actions {
-      display: flex;
-      width: 100%;
-    }
-
-    .timer-box {
-      width: 100%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 6px 10px;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .timer-box.active {
-      border-color: var(--primary);
-      box-shadow: var(--glow);
-    }
-
-    .timer-status-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .timer-presets-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
     .timer-pulse {
-      width: 8px;
-      height: 8px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: var(--muted);
       flex-shrink: 0;
     }
 
-    .timer-box.active .timer-pulse {
-      background: var(--primary);
-      box-shadow: 0 0 10px var(--primary);
+    .floating-rest-bar.is-active .timer-pulse {
+      background: var(--ring-stroke);
+      box-shadow: 0 0 10px var(--ring-stroke);
       animation: timerPulse 1.2s ease-in-out infinite;
     }
 
@@ -345,18 +406,27 @@
     .timer-display {
       font-family: 'Inter', monospace;
       font-variant-numeric: tabular-nums;
-      font-weight: 800;
-      font-size: 0.92rem;
+      font-weight: 900;
+      font-size: 1.05rem;
       color: var(--text);
-      min-width: 48px;
+      min-width: 52px;
       text-align: center;
       direction: ltr;
+    }
+
+    .floating-rest-bar.is-active .timer-display {
+      font-size: 1.32rem;
+      color: var(--ring-stroke);
     }
 
     .auto-timer-btn.is-on {
       background: var(--primary-soft);
       border-color: var(--primary-border);
-      color: var(--text);
+      color: var(--badge-ink);
+    }
+
+    body.has-floating-timer .container {
+      padding-bottom: 112px;
     }
 
     .btn {
@@ -511,7 +581,7 @@
     }
 
     [data-theme="light"] .bottom-nav {
-      background: rgba(255, 255, 255, 0.90);
+      background: rgba(255, 255, 255, 0.94);
     }
 
     .bottom-tab {
@@ -543,17 +613,18 @@
     }
 
     .bottom-tab.active {
-      color: var(--primary);
+      color: var(--badge-ink);
       background: var(--primary-soft);
     }
 
     .bottom-tab.active svg {
+      color: var(--ring-stroke);
       filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.6));
       transform: translateY(-1px);
     }
 
     [data-theme="light"] .bottom-tab.active svg {
-      filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.25));
+      filter: drop-shadow(0 2px 6px rgba(217, 119, 6, 0.35));
     }
 
     /* Main Container */
@@ -635,20 +706,28 @@
 
     .bh-stage {
       position: relative;
-      height: 194px;
-      margin: -6px -16px 0;
+      height: 204px;
+      margin: -10px -16px 0;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       pointer-events: none;
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 84%, transparent 100%);
-      mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 84%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 84%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 84%, transparent 100%);
+    }
+
+    [data-theme="light"] .bh-stage {
+      background: radial-gradient(ellipse 52% 66% at 50% 42%, rgba(20, 12, 5, 0.80) 0%, rgba(74, 41, 12, 0.28) 38%, rgba(248, 245, 239, 0) 64%);
+    }
+
+    .bh-stage.is-webgl2 .bh-fallback-fx {
+      display: none;
     }
 
     .bh-canvas {
-      position: absolute;
-      inset: 0;
+      position: relative;
+      z-index: 1;
       width: 100%;
       height: 100%;
       display: block;
@@ -667,7 +746,7 @@
     }
 
     [data-theme="light"] .bh-corona {
-      background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.16) 0%, rgba(51, 65, 85, 0.06) 44%, transparent 74%);
+      background: radial-gradient(ellipse at center, rgba(245, 158, 11, 0.36) 0%, rgba(217, 119, 6, 0.14) 44%, transparent 74%);
     }
 
     .bh-accretion-belt {
@@ -684,8 +763,8 @@
     }
 
     [data-theme="light"] .bh-accretion-belt {
-      border-color: rgba(15, 23, 42, 0.35);
-      box-shadow: 0 0 18px rgba(15, 23, 42, 0.16), inset 0 0 10px rgba(15, 23, 42, 0.10);
+      border-color: rgba(245, 158, 11, 0.72);
+      box-shadow: 0 0 22px rgba(217, 119, 6, 0.55), inset 0 0 12px rgba(254, 243, 199, 0.45);
     }
 
     .bh-shadow-core {
@@ -704,12 +783,12 @@
     }
 
     [data-theme="light"] .bh-shadow-core {
-      background: radial-gradient(circle at 38% 36%, #1e293b 0%, #0f172a 66%, #020617 100%);
+      background: radial-gradient(circle at 38% 36%, #1c1005 0%, #090502 68%, #000000 100%);
       box-shadow:
-        inset 0 0 12px #020617,
-        0 0 0 2px rgba(255, 255, 255, 0.96),
-        0 0 16px 3px rgba(15, 23, 42, 0.24),
-        0 0 36px 8px rgba(51, 65, 85, 0.12);
+        inset 0 0 12px #000000,
+        0 0 0 2px rgba(254, 243, 199, 0.96),
+        0 0 20px 5px rgba(245, 158, 11, 0.65),
+        0 0 44px 12px rgba(146, 64, 14, 0.35);
     }
 
     .hero-glass-card {
@@ -726,8 +805,8 @@
     }
 
     [data-theme="light"] .hero-glass-card {
-      border-color: rgba(15, 23, 42, 0.14);
-      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.09);
+      border-color: var(--border);
+      box-shadow: 0 14px 32px rgba(120, 75, 20, 0.10);
     }
 
     .hero-glass-top {
@@ -985,7 +1064,8 @@
     }
 
     [data-theme="light"] .day-launch-card.is-today {
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.05) 0%, #ffffff 48%);
+      background: linear-gradient(180deg, rgba(254, 243, 199, 0.55) 0%, #ffffff 50%);
+      border-color: var(--primary-border);
     }
 
     .day-launch-card.is-complete {
@@ -1026,16 +1106,16 @@
     }
 
     [data-theme="light"] .corner-pill {
-      background: rgba(15, 23, 42, 0.20);
+      background: rgba(180, 130, 45, 0.24);
     }
 
     .corner-pill.is-lit {
-      background: var(--primary);
+      background: var(--ring-stroke);
       box-shadow: 0 0 10px rgba(255, 255, 255, 0.72);
     }
 
     [data-theme="light"] .corner-pill.is-lit {
-      box-shadow: 0 0 6px rgba(15, 23, 42, 0.35);
+      box-shadow: 0 0 8px rgba(217, 119, 6, 0.45);
     }
 
     .card-ring-box {
@@ -1062,12 +1142,12 @@
     }
 
     [data-theme="light"] .mini-ring-bg {
-      stroke: rgba(15, 23, 42, 0.10);
+      stroke: rgba(180, 130, 45, 0.16);
     }
 
     .mini-ring-fill {
       fill: none;
-      stroke: var(--primary);
+      stroke: var(--ring-stroke);
       stroke-width: 5;
       stroke-linecap: round;
       filter: drop-shadow(0 0 7px rgba(255, 255, 255, 0.48));
@@ -1075,7 +1155,7 @@
     }
 
     [data-theme="light"] .mini-ring-fill {
-      filter: none;
+      filter: drop-shadow(0 0 6px rgba(217, 119, 6, 0.30));
     }
 
     .card-ring-pct {
@@ -1143,7 +1223,7 @@
 
     .tag-ok {
       background: var(--primary-soft);
-      color: var(--text);
+      color: var(--badge-ink);
       border: 1px solid var(--primary-border);
     }
 
@@ -1323,7 +1403,7 @@
     .progress-ring-bg { fill: none; stroke: var(--border); stroke-width: 4; }
     .progress-ring-fill {
       fill: none;
-      stroke: var(--primary);
+      stroke: var(--ring-stroke);
       stroke-width: 4;
       stroke-linecap: round;
       transition: stroke-dashoffset 0.35s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1438,9 +1518,19 @@
     .ex-muscle-tag {
       font-size: 0.75rem;
       font-weight: 700;
-      color: var(--primary);
+      color: var(--badge-ink);
       background: var(--primary-soft);
       border: 1px solid var(--primary-border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .swapped-pill {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--badge-ink);
+      background: var(--primary-soft);
+      border: 1px dashed var(--primary-border);
       padding: 2px 8px;
       border-radius: 999px;
     }
@@ -1460,9 +1550,9 @@
       margin-top: 6px;
       font-size: 0.8rem;
       font-weight: 800;
-      color: var(--primary);
+      color: var(--badge-ink);
       background: var(--primary-soft);
-      border: 1px solid var(--primary);
+      border: 1px solid var(--primary-border);
       padding: 5px 10px;
       border-radius: 8px;
     }
@@ -1492,7 +1582,7 @@
     .badge-work {
       background: var(--primary-soft);
       border-color: var(--primary-border);
-      color: var(--text);
+      color: var(--badge-ink);
     }
 
     .badge-deload {
@@ -1554,9 +1644,29 @@
       flex-wrap: wrap;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 10px;
+      border-radius: 10px;
+      padding: 9px 10px;
       font-size: 0.82rem;
+    }
+
+    .busy-alt-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-swap-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+    }
+
+    .btn-swap-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: var(--on-primary);
     }
 
     /* Per-Set Double Progression Rows */
@@ -2057,7 +2167,7 @@
     .food-macro {
       font-size: 0.78rem;
       font-weight: 700;
-      color: var(--primary);
+      color: var(--badge-ink);
       background: var(--primary-soft);
       border: 1px solid var(--primary-border);
       padding: 2px 8px;
@@ -2143,7 +2253,7 @@
       margin-top: 6px;
       font-size: 0.8rem;
       font-weight: 700;
-      color: var(--primary);
+      color: var(--badge-ink);
       background: var(--primary-soft);
       border: 1px solid var(--primary-border);
       padding: 2px 9px;
@@ -2159,7 +2269,7 @@
       background: var(--surface-solid);
       color: var(--text);
       border: 1px solid var(--primary-border);
-      padding: 10px 18px;
+      padding: 10px 16px;
       border-radius: 999px;
       font-weight: 700;
       font-size: 0.86rem;
@@ -2168,46 +2278,61 @@
       pointer-events: none;
       transition: all 0.22s ease;
       z-index: 120;
-      max-width: calc(100vw - 32px);
+      max-width: calc(100vw - 24px);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
       text-align: center;
     }
 
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.has-action.show { pointer-events: auto; }
+    body.has-floating-timer .toast { bottom: 92px; }
+
+    .toast-undo-btn {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: none;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
 
     a.inline-link { color: var(--primary); font-weight: 700; }
 
     /* Mobile Adjustments & >= 40-44px Touch Targets */
     @media (max-width: 767px) {
-      html { scroll-padding-top: 142px; }
+      html { scroll-padding-top: 90px; }
       .desktop-nav { display: none; }
       .bottom-nav { display: grid; }
       .container {
         padding: 12px 12px calc(var(--nav-height) + 26px + env(safe-area-inset-bottom));
       }
+      body.has-floating-timer .container {
+        padding-bottom: calc(var(--nav-height) + 114px + env(safe-area-inset-bottom));
+      }
+      .floating-rest-bar {
+        bottom: calc(var(--nav-height) + 8px + env(safe-area-inset-bottom));
+        width: calc(100vw - 18px);
+      }
+      .floating-rest-bar.is-idle.is-collapsed .floating-rest-inner {
+        width: auto;
+        max-width: calc(100vw - 24px);
+      }
       .toast { bottom: calc(var(--nav-height) + 14px + env(safe-area-inset-bottom)); }
+      body.has-floating-timer .toast { bottom: calc(var(--nav-height) + 92px + env(safe-area-inset-bottom)); }
       .topbar-inner { padding: 7px 10px; gap: 6px; }
       .topbar-row-main { width: 100%; justify-content: space-between; gap: 6px; }
       .brand-btn { font-size: 0.8rem; min-height: 40px; gap: 5px; }
       .week-stepper { font-size: 0.72rem; padding: 2px 4px; gap: 3px; }
       .week-step-btn { width: 34px; height: 34px; }
       .btn-label-hide-xs { display: none; }
-      .top-actions { width: 100%; }
-      .timer-box {
-        width: 100%;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 6px;
-        padding: 7px 8px;
-      }
-      .timer-status-group { justify-content: space-between; width: 100%; }
-      .timer-presets-group {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 6px;
-        width: 100%;
-      }
-      .btn-mini { min-height: 40px; padding: 6px 8px; font-size: 0.8rem; }
-      .timer-box .btn-mini { min-height: 42px; }
+      .btn-mini { min-height: 38px; padding: 5px 8px; font-size: 0.78rem; }
       .top-utility-btns { gap: 5px; }
       .top-utility-btns .btn { padding: 6px 10px; min-height: 40px; min-width: 40px; }
       .badge-rest { min-height: 40px; padding: 6px 12px; font-size: 0.82rem; }
@@ -2248,7 +2373,7 @@
     }
 
     @media print {
-      .topbar, .desktop-nav, .bottom-nav, .toast, .step-topbar, .wu-cta-box, .meal-toggle, .btn, .checkin-card, .launcher-secondary-bar, .swap-drawer, .eaten-summary, .backup-card, .busy-drawer, .modal-backdrop {
+      .topbar, .desktop-nav, .bottom-nav, .floating-rest-bar, .toast, .step-topbar, .wu-cta-box, .meal-toggle, .btn, .checkin-card, .launcher-secondary-bar, .swap-drawer, .eaten-summary, .backup-card, .busy-drawer, .modal-backdrop {
         display: none !important;
       }
       .panel { display: block !important; }
@@ -2281,7 +2406,7 @@
         </div>
 
         <div class="top-utility-btns">
-          <button type="button" class="btn timer-toggle-btn" id="timerToggleBtn" aria-expanded="false" aria-controls="timerActionsBar" aria-label="إظهار أو إخفاء مؤقت الراحة" title="مؤقت الراحة">
+          <button type="button" class="btn timer-toggle-btn" id="timerToggleBtn" aria-expanded="false" aria-controls="floatingRestBar" aria-label="إظهار أو إخفاء مؤقت الراحة" title="مؤقت الراحة">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="13" r="8"></circle>
               <path d="M12 9v4l2.5 2.5"></path>
@@ -2303,27 +2428,6 @@
             </svg>
             <span id="printLabel" class="btn-label-hide-xs">طباعة / PDF</span>
           </button>
-        </div>
-      </div>
-
-      <div class="top-actions" id="timerActionsBar">
-        <div class="timer-box" id="timerBox" title="مؤقت الراحة بين المجموعات">
-          <div class="timer-status-group">
-            <span style="display:inline-flex; align-items:center; gap:6px;">
-              <span class="timer-pulse" aria-hidden="true"></span>
-              <span id="timerDisplay" class="timer-display">00:00</span>
-            </span>
-            <span style="display:inline-flex; align-items:center; gap:5px;">
-              <button type="button" class="btn btn-mini auto-timer-btn is-on" id="autoTimerBtn" title="تشغيل تلقائي للمؤقت عند إتمام كل مجموعة">تلقائي: شغّال</button>
-              <button type="button" class="btn btn-mini btn-accent" id="timerResetBtn">إيقاف</button>
-            </span>
-          </div>
-          <div class="timer-presets-group">
-            <button type="button" class="btn btn-mini" data-sec="60">60s</button>
-            <button type="button" class="btn btn-mini" data-sec="90">90s</button>
-            <button type="button" class="btn btn-mini" data-sec="120">2m</button>
-            <button type="button" class="btn btn-mini" data-sec="180">3m</button>
-          </div>
         </div>
       </div>
     </div>
@@ -2442,7 +2546,7 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td><strong>الصدر · <span class="ltr">Chest</span> (أولوية)</strong></td><td><span class="ltr">12</span> <span class="vol-bar-bg"><span class="vol-bar-fill" style="width:100%"></span></span></td><td class="ltr">7 (D1) + 5 (D4)</td></tr>
+              <tr><td><strong>الصدر · <span class="ltr">Chest</span> (أولوية)</strong></td><td><span class="ltr">10</span> <span class="vol-bar-bg"><span class="vol-bar-fill" style="width:83%"></span></span></td><td class="ltr">5 (D1) + 5 (D4)</td></tr>
               <tr><td><strong>الضهر · <span class="ltr">Back</span> (أولوية)</strong></td><td><span class="ltr">12</span> <span class="vol-bar-bg"><span class="vol-bar-fill" style="width:100%"></span></span></td><td class="ltr">8 (D2) + 4 (D4)</td></tr>
               <tr><td><strong>السواعد · <span class="ltr">Forearms</span> (أولوية)</strong></td><td><span class="ltr">8 + 2 Grip</span> <span class="vol-bar-bg"><span class="vol-bar-fill" style="width:85%"></span></span></td><td>ثني رسغ (<span class="ltr">D1, D5</span>) + قبضة محايدة (<span class="ltr">D2, D4</span>) + <span class="ltr">Farmer's Walk (D5)</span></td></tr>
               <tr><td>الكوادز · <span class="ltr">Quads</span></td><td><span class="ltr">10</span> <span class="vol-bar-bg"><span class="vol-bar-fill" style="width:83%"></span></span></td><td class="ltr">7 (D3) + 3 (D5)</td></tr>
@@ -2456,7 +2560,7 @@
               <tr><td><strong>الكتف الأمامي · <span class="ltr">Front Delts</span></strong></td><td><span class="ltr">2 مباشر + ضغط الصدر</span> <span class="vol-bar-bg"><span class="vol-bar-fill" style="width:55%"></span></span></td><td><span class="ltr">Seated DB Shoulder Press (D4)</span> + تحفيز كل ضغط الصدر المائل والمستوي</td></tr>
               <tr><td>الكتف الخلفي والترابيس السفلية · <span class="ltr">Rear Delts &amp; Lower Traps</span></td><td><span class="ltr">4</span> <span class="vol-bar-bg"><span class="vol-bar-fill" style="width:35%"></span></span></td><td><span class="ltr">2 Cable Y-Raise + 2 Reverse Pec Deck (D2)</span></td></tr>
               <tr><td><strong>السيرتس وثبات الكتف · <span class="ltr">Serratus Anterior</span></strong></td><td><span class="ltr">2 مباشر</span> <span class="vol-bar-bg"><span class="vol-bar-fill" style="width:28%"></span></span></td><td><span class="ltr">2 Cable Serratus Punch (D1)</span></td></tr>
-              <tr><td><strong>الترابيس العلوية · <span class="ltr">Upper Traps</span></strong></td><td><span class="ltr">2 مباشر + غير مباشر</span> <span class="vol-bar-bg"><span class="vol-bar-fill" style="width:30%"></span></span></td><td><span class="ltr">2 Dumbbell Shrugs (D2)</span> + سحب وتجديف غير مباشر</td></tr>
+              <tr><td><strong>الترابيس العلوية · <span class="ltr">Upper Traps</span></strong></td><td><span class="ltr">2 مباشر + غير مباشر</span> <span class="vol-bar-bg"><span class="vol-bar-fill" style="width:30%"></span></span></td><td><span class="ltr">2 Smith Shrugs (D2)</span> + سحب وتجديف غير مباشر</td></tr>
             </tbody>
           </table>
         </div>
@@ -2493,7 +2597,7 @@
           <strong>قاعدة الـ 24 ساعة لوتر الرسغ (أهم قاعدة):</strong> لو حسيت بشد خفيف في الرسغ واختفى خلال 24 ساعة فده طبيعي. لو الألم فضِل موجود تاني يوم أو زاد في التسخين ← <strong>نزّل وزن السواعد 20–30% لأسبوع فورًا</strong> عشان ما تقعدش شهر تاني.
         </div>
         <div class="callout callout-emerald">
-          <strong>استخدم <span class="ltr">Lifting Straps</span> بذكاء:</strong> البس <span class="ltr">Straps</span> في السحب التقيل (<span class="ltr">Lat Pulldown</span>، <span class="ltr">T-Bar Row</span>، <span class="ltr">Dumbbell Shrugs</span>، <span class="ltr">RDL</span>) لما تحس إن قبضتك أو رسغك تعبوا؛ كده الضهر والترابيس والهامسترنج ياخدوا حقهم والسواعد تاخد شغلها المباشر بأمان.
+          <strong>استخدم <span class="ltr">Lifting Straps</span> بذكاء:</strong> البس <span class="ltr">Straps</span> في السحب التقيل (<span class="ltr">Lat Pulldown</span>، <span class="ltr">T-Bar Row</span>، <span class="ltr">Smith Shrugs</span>، <span class="ltr">RDL</span>) لما تحس إن قبضتك أو رسغك تعبوا؛ كده الضهر والترابيس والهامسترنج ياخدوا حقهم والسواعد تاخد شغلها المباشر بأمان.
         </div>
         <ul style="padding-inline-start:20px; font-size:0.93rem;">
           <li><strong>التدرج المزدوج (<span class="ltr">Double Progression</span>):</strong> ابقَ على نفس الوزن لحد ما توصل لأعلى تكرار في كل المجموعات، بعدها زوّد أصغر وزن ممكن (وفي السواعد زوّد الوزن ببطء جدًا كل 2–3 أسابيع).</li>
@@ -2560,6 +2664,37 @@
     </div>
   </div>
 
+  <!-- PINNED FLOATING REST TIMER BAR -->
+  <div id="floatingRestBar" class="floating-rest-bar is-idle is-collapsed" hidden role="region" aria-label="مؤقت الراحة العائم">
+    <div class="floating-rest-inner" id="timerBox">
+      <div class="floating-rest-top">
+        <div class="floating-rest-left">
+          <span class="timer-pulse" aria-hidden="true"></span>
+          <span id="timerDisplay" class="timer-display ltr" dir="ltr">00:00</span>
+          <span id="floatingTimerStatus" style="font-size:0.78rem; font-weight:700; color:var(--muted);">مؤقت الراحة</span>
+        </div>
+        <div class="floating-rest-controls">
+          <button type="button" class="btn btn-mini ltr" dir="ltr" id="timerPlus15Btn" title="إضافة 15 ثانية">+15s</button>
+          <button type="button" class="btn btn-mini btn-accent" id="timerResetBtn" hidden>إيقاف</button>
+          <button type="button" class="btn btn-mini ltr" dir="ltr" id="timerQuick90Btn" data-sec="90">90s</button>
+          <button type="button" class="btn btn-mini" id="timerExpandBtn" aria-expanded="false" aria-label="توسيع أو تصغير مؤقت الراحة">▾</button>
+        </div>
+      </div>
+      <div class="floating-rest-drawer">
+        <div class="floating-presets-row">
+          <button type="button" class="btn btn-mini ltr" dir="ltr" data-sec="60">60s</button>
+          <button type="button" class="btn btn-mini ltr" dir="ltr" data-sec="90">90s</button>
+          <button type="button" class="btn btn-mini ltr" dir="ltr" data-sec="120">2m</button>
+          <button type="button" class="btn btn-mini ltr" dir="ltr" data-sec="180">3m</button>
+        </div>
+        <div class="floating-toggles-row">
+          <button type="button" class="btn btn-mini auto-timer-btn is-on" id="autoTimerBtn" title="تشغيل تلقائي للمؤقت عند إتمام كل مجموعة">تلقائي: شغّال</button>
+          <button type="button" class="btn btn-mini auto-timer-btn is-on" id="timerSoundBtn" title="صوت الجرس عند انتهاء الراحة">🔊 الصوت: شغّال</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- MOBILE BOTTOM NAVIGATION BAR (5 TABS) -->
   <nav class="bottom-nav" id="bottomNav" aria-label="التنقل السفلي للموبايل">
     <button type="button" class="bottom-tab active" data-panel="panel-home">
@@ -2598,7 +2733,10 @@
     </button>
   </nav>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button type="button" id="toastUndoBtn" class="toast-undo-btn" hidden>تراجع</button>
+  </div>
 
   <script>
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
@@ -2679,14 +2817,14 @@
       1: {
         dayNameAr: "السبت · يوم 1",
         shortEn: "Push A",
-        shortFocusAr: "صدر · كتف · سيرتس · سواعد",
-        musclesAr: "صدر · كتف جانبي · تراي · سيرتس · سواعد أ · كور",
+        shortFocusAr: "صدر (5 مج) · كتف · سيرتس · سواعد",
+        musclesAr: "صدر (5 مجموعات) · كتف جانبي · تراي · سيرتس · سواعد أ · كور",
         wristTag: "ثني رسغ أ",
         wristSafeType: "warn",
         warmups: ["wrist", "upper", "rampup"],
-        titleAr: "اليوم 1 — Push A (صدر + أكتاف + تراي + سواعد أ)",
-        titleEn: "Day 1 · Push A (Chest + Forearms A)",
-        note: "ابدأ بتسخين الرسغ (2–3 د) + تسخين الجزء العلوي (5 د).",
+        titleAr: "اليوم 1 — Push A (صدر 5 مجموعات + أكتاف + تراي + سواعد أ)",
+        titleEn: "Day 1 · Push A (Chest 5 Sets + Shoulders + Triceps + Forearms A)",
+        note: "ابدأ بتسخين الرسغ (2–3 د) + تسخين الجزء العلوي (5 د). حجم الصدر اليوم 5 مجموعات (بإجمالي 10 مجموعات أسبوعيًا للاستشفاء المثالي).",
         exercises: [
           {
             id: "d1e1", en: "Incline Dumbbell Press (30°)", muscle: "صدر علوي", type: "coach", url: "https://www.youtube.com/watch?v=ZT78Lf66NXw", work: "3 Work", workSets: 3, wu: "2 W.U", reps: "6–10", topReps: 10, rir: "RIR 1–2", rest: "2–3m", restSec: 150, cue: "صدر علوي؛ نزّل ببطء 3ث (RIR 1–2 عشان استشفاء النوم 6–7 ساعات).",
@@ -2696,17 +2834,11 @@
             ]
           },
           {
-            id: "d1e2", en: "Flat Dumbbell Press", muscle: "صدر مستوي", type: "coach", url: "https://www.youtube.com/watch?v=XSl_-gRMfbU", work: "2 Work", workSets: 2, wu: "1 W.U", reps: "8–12", topReps: 12, rir: "RIR 1–2", rest: "2m", restSec: 120, cue: "انزل لتمدد الصدر، والكتف للخلف وللأسفل.",
+            id: "d1e2", en: "Flat Dumbbell Press", muscle: "صدر مستوي", type: "coach", url: "https://www.youtube.com/watch?v=XSl_-gRMfbU", work: "2 Work", workSets: 2, wu: "1 W.U", reps: "8–12", topReps: 12, rir: "RIR 1–2", rest: "2m", restSec: 120, cue: "انزل لتمدد الصدر، والكتف للخلف وللأسفل (أو بدّل للفراشة/الكيبل لو تحب).",
             alts: [
-              { name: "Flat Chest Press Machine", note: "أأمن بديل لو الدامبل أو البنش مشغول", type: "coach", url: "https://www.youtube.com/watch?v=1BPUycDP-Vw" },
-              { name: "Flat Smith Press", note: "رسغ مستقيم وثبات عالي", type: "coach", url: "https://www.youtube.com/watch?v=6Fezh4VeaNs" }
-            ]
-          },
-          {
-            id: "d1e3", en: "Low-to-High Cable Fly", muscle: "صدر علوي", type: "coach", url: "https://www.youtube.com/watch?v=3dtdhKXW5aw", work: "2 Work", workSets: 2, wu: "1 W.U", reps: "10–15", topReps: 15, rir: "RIR 1–0", rest: "90s", restSec: 90, cue: "اضغط الإيدين قدام الصدر العلوي وامسك ثانية.",
-            alts: [
+              { name: "Low-to-High Cable Fly", note: "عزل علوي بالكيبل لو حابب عزل بدل الضغط التاني", type: "coach", url: "https://www.youtube.com/watch?v=3dtdhKXW5aw" },
               { name: "Chest Fly Machine (Pec Deck)", note: "أريح للكتف والرسغ بمرفق شبه مستقيم", type: "coach", url: "https://www.youtube.com/watch?v=GWq3xgNzRpk" },
-              { name: "Standing Cable Chest Fly", note: "من زاوية متوسطة/مرتفعة حسب الكابل المتاح", type: "coach", url: "https://www.youtube.com/watch?v=pXr8r_kufOo" }
+              { name: "Flat Chest Press Machine", note: "أأمن بديل ضغط مستوي لو الدامبل أو البنش مشغول", type: "coach", url: "https://www.youtube.com/watch?v=1BPUycDP-Vw" }
             ]
           },
           {
@@ -2794,18 +2926,18 @@
             ]
           },
           {
-            id: "d2e8", en: "Dumbbell Shrugs", muscle: "ترابيس علوية", type: "yt", url: "https://www.youtube.com/watch?v=aqaMPtuk4jk", work: "2 Work", workSets: 2, wu: "1 W.U", reps: "10–15", topReps: 15, rir: "RIR 1–2", rest: "90s", restSec: 90, cue: "ميل لقدام سنة بسيطة وارفع الكتف لفوق مباشرة بدون لف، واستعمل Straps لحماية وتر الرسغ.",
+            id: "d2e8", en: "Smith Shrugs", muscle: "ترابيس علوية", type: "coach", url: "https://www.youtube.com/watch?v=zuTk3lyYoMA", work: "2 Work", workSets: 2, wu: "1 W.U", reps: "10–15", topReps: 15, rir: "RIR 1–2", rest: "90s", restSec: 90, cue: "على جهاز السميث مع Straps لثبات عالي للرسغ؛ ارفع الكتف لفوق مباشرة بدون لف.",
             alts: [
-              { name: "Smith Shrugs", note: "بالسميث مع Straps لثبات عالي للرسغ", type: "coach", url: "https://www.youtube.com/watch?v=zuTk3lyYoMA" },
-              { name: "Smith Kelso Shrugs", note: "سحب لوحي الكتف للخلف والأعلى على بنش مائل", type: "coach", url: "https://www.youtube.com/watch?v=5Rp9zAnwaew" }
+              { name: "Smith Kelso Shrugs", note: "سحب لوحي الكتف للخلف والأعلى على بنش مائل", type: "coach", url: "https://www.youtube.com/watch?v=5Rp9zAnwaew" },
+              { name: "Dumbbell Shrugs", note: "بالدامبل لو السميث مشغول — استخدم Straps", type: "yt", url: "https://www.youtube.com/watch?v=aqaMPtuk4jk" }
             ]
           },
           {
             id: "d2e9", en: "Cable Y-Raise", muscle: "ترابيس سفلية وكتف خلفي", type: "coach", url: "https://www.youtube.com/watch?v=9zhh-aGUrcs", work: "2 Work", workSets: 2, wu: "1 W.U", reps: "12–15", topReps: 15, rir: "RIR 1–0", rest: "60–90s", restSec: 60, cue: "ارفع بزاوية Y (~30–45°) بذراع شبه مستقيم — استهداف مباشر للترابيس السفلية والكتف الخلفي.",
             alts: [
-              { name: "Face Pull", note: "البديل الكلاسيكي للكتف الخلفي وتحسين وضع الكتف", type: "yt", url: "https://www.youtube.com/watch?v=V8dZ3pyiCBo" },
               { name: "Seated Cable Y-Raises", note: "نفس حركة الـ Y جالسًا بثبات أعلى للجذع", type: "coach", url: "https://www.youtube.com/watch?v=1eK8CyQs9DM" },
-              { name: "Rear Delt Fly Machine", note: "ماكينة بقبضة محايدة ثابتة للرسغ", type: "coach", url: "https://www.youtube.com/watch?v=0838Or0PCR8" }
+              { name: "Cable Rear Delt Fly", note: "كابل متقاطع للكتف الخلفي بدون إجهاد الرسغ", type: "coach", url: "https://www.youtube.com/watch?v=2-FOMAlhuD0" },
+              { name: "Face Pull", note: "البديل الكلاسيكي للكتف الخلفي وتدوير الكتف", type: "yt", url: "https://www.youtube.com/watch?v=V8dZ3pyiCBo" }
             ]
           },
           {
@@ -2904,27 +3036,29 @@
       4: {
         dayNameAr: "الأربعاء · يوم 4",
         shortEn: "Upper B",
-        shortFocusAr: "صدر · ضهر · كتف · دراع · رقبة 2",
-        musclesAr: "صدر · ضهر · كتف أمامي وجانبي · دراعات · ساعد · رقبة 2",
+        shortFocusAr: "صدر (5 مج) · ضهر · كتف · دراع · رقبة 2",
+        musclesAr: "صدر (5 مجموعات) · ضهر · كتف أمامي وجانبي · دراعات · ساعد · رقبة 2",
         wristTag: "رسغ ثابت + رقبة 2",
         wristSafeType: "ok",
         warmups: ["wrist", "upper", "rampup"],
-        titleAr: "اليوم 4 — Upper B (صدر + ضهر + دراعات · رسغ ثابت)",
-        titleEn: "Day 4 · Upper B (Chest #2 + Back #2 + Arms + Neck 2)",
-        note: "تسخين الرسغ + العلوي. حافظ على استقامة الرسغ في البنش. في ختام اليوم نفّذ جلسة الرقبة 2 تحت.",
+        titleAr: "اليوم 4 — Upper B (صدر 5 مجموعات + ضهر + دراعات · رسغ ثابت)",
+        titleEn: "Day 4 · Upper B (Chest #2 5 Sets + Back #2 + Arms + Neck 2)",
+        note: "تسخين الرسغ + العلوي. حجم الصدر اليوم 5 مجموعات (10 أسبوعيًا). في ختام اليوم نفّذ جلسة الرقبة 2 تحت.",
         exercises: [
           {
-            id: "d4e1", en: "Flat Barbell Bench Press", muscle: "صدر", type: "yt", url: "https://www.youtube.com/watch?v=hWbUlkb5Ms4", work: "3 Work", workSets: 3, wu: "2 W.U", reps: "5–8", topReps: 8, rir: "RIR 1–2", rest: "2–3m", restSec: 150, cue: "ثقل أساسي؛ حافظ على رسغ مستقيم فوق الساعد (مش مثني لورا).",
+            id: "d4e1", en: "Flat Smith Press", muscle: "صدر", type: "coach", url: "https://www.youtube.com/watch?v=6Fezh4VeaNs", work: "3 Work", workSets: 3, wu: "2 W.U", reps: "6–10", topReps: 10, rir: "RIR 1–2", rest: "2–3m", restSec: 150, cue: "مسار ثابت يسهل ضبط استقامة الرسغ فوق الساعد (مش مثني لورا).",
             alts: [
-              { name: "Flat Smith Press", note: "مسار ثابت يسهل ضبط استقامة الرسغ", type: "coach", url: "https://www.youtube.com/watch?v=6Fezh4VeaNs" },
-              { name: "Flat Chest Press Machine", note: "خيار آمن لو الراك مشغول", type: "coach", url: "https://www.youtube.com/watch?v=1BPUycDP-Vw" }
+              { name: "Flat Chest Press Machine", note: "خيار آمن للرسغ لو السميث مشغول", type: "coach", url: "https://www.youtube.com/watch?v=1BPUycDP-Vw" },
+              { name: "Cable Seated Chest Press", note: "ضغط بالكيبل بمقاومة ناعمة على الكتف والرسغ", type: "coach", url: "https://www.youtube.com/watch?v=p4bDUwbJKxM" },
+              { name: "Flat Barbell Bench Press", note: "بار حر — حافظ على رسغ عمودي تمامًا", type: "yt", url: "https://www.youtube.com/watch?v=hWbUlkb5Ms4" }
             ]
           },
           {
-            id: "d4e2", en: "Pull-Up (assisted / weighted)", muscle: "ضهر (عرض)", type: "yt", url: "https://www.youtube.com/watch?v=l6-aIZTbAR0", work: "2 Work", workSets: 2, wu: "1 W.U", reps: "6–10", topReps: 10, rir: "RIR 1–2", rest: "2–3m", restSec: 150, cue: "نزول كامل، ابدأ بمساعدة لو لزم.",
+            id: "d4e2", en: "Close-Grip Lat Pulldown", muscle: "ضهر (عرض)", type: "coach", url: "https://www.youtube.com/watch?v=3q_LVUTCPYg", work: "2 Work", workSets: 2, wu: "1 W.U", reps: "6–10", topReps: 10, rir: "RIR 1–2", rest: "2–3m", restSec: 150, cue: "أخف على الرسغ مع Straps لو لزم، اسحب الكوع للجنب بتحكم كامل.",
             alts: [
-              { name: "Close Grip Lat Pulldown", note: "أخف على الرسغ مع Straps لو لزم", type: "coach", url: "https://www.youtube.com/watch?v=3q_LVUTCPYg" },
-              { name: "Reversed Lat Pulldown", note: "تمدد عميق للاتس بأوزان متحكم فيها", type: "coach", url: "https://www.youtube.com/watch?v=__aaxG0-vDU" }
+              { name: "Reversed Lat Pulldown", note: "تمدد عميق للاتس بأوزان متحكم فيها", type: "coach", url: "https://www.youtube.com/watch?v=__aaxG0-vDU" },
+              { name: "SA Lat Pulldown (Single-Arm)", note: "ذراع واحدة بحرية كاملة للرسغ", type: "coach", url: "https://www.youtube.com/watch?v=2HX8CvlNB2k" },
+              { name: "Pull-Up (assisted / weighted)", note: "عقلة بوزن الجسم لو متاح وبدون ألم رسغ", type: "yt", url: "https://www.youtube.com/watch?v=l6-aIZTbAR0" }
             ]
           },
           {
@@ -2963,10 +3097,11 @@
             ]
           },
           {
-            id: "d4e7", en: "Skull Crusher", muscle: "ترايسبس", type: "yt", url: "https://www.youtube.com/watch?v=K3mFeNz4e3w", work: "2 Work", workSets: 2, wu: "1 W.U", reps: "8–12", topReps: 12, rir: "RIR 1–0", rest: "90s", restSec: 90, cue: "كوعك ثابت؛ ميّل الذراع لورا شوية لتمدد أفضل.",
+            id: "d4e7", en: "JM Press", muscle: "ترايسبس", type: "coach", url: "https://www.youtube.com/watch?v=yvUgwSeb1dY", work: "2 Work", workSets: 2, wu: "1 W.U", reps: "8–12", topReps: 12, rir: "RIR 1–0", rest: "90s", restSec: 90, cue: "تمرين ممتاز للترايسبس برسغ مستقيم وثابت فوق الساعد بدون ضغط زائد على الكوع.",
             alts: [
-              { name: "JM Press", note: "بديل ممتاز للتراي برسغ مستقيم", type: "coach", url: "https://www.youtube.com/watch?v=yvUgwSeb1dY" },
-              { name: "Rope Overhead Extension", note: "تمدد كامل للرأس الطويلة بزاوية رسغ طبيعية", type: "coach", url: "https://www.youtube.com/watch?v=OKoLcDpJGrM" }
+              { name: "Rope Overhead Extension", note: "تمدد كامل للرأس الطويلة بزاوية رسغ طبيعية", type: "coach", url: "https://www.youtube.com/watch?v=OKoLcDpJGrM" },
+              { name: "SA Triceps Overhead (Single-Arm)", note: "ذراع واحدة بمدى مريح", type: "coach", url: "https://www.youtube.com/watch?v=4GxnrbtqiHs" },
+              { name: "Skull Crusher", note: "بالبار EZ لو متاح — ميّل الذراع لورا شوية", type: "yt", url: "https://www.youtube.com/watch?v=K3mFeNz4e3w" }
             ]
           },
           {
@@ -2977,10 +3112,11 @@
             ]
           },
           {
-            id: "d4e9", en: "Plank", muscle: "كور", type: "yt", url: "https://www.youtube.com/watch?v=812NLKhe6Nk", work: "2 Work", workSets: 2, wu: "—", reps: "30–60s", topReps: 60, rir: "—", rest: "60s", restSec: 60, cue: "أضلاعك لتحت وضهرك مستقيم (ارتكز على الساعدين عشان راحة الرسغ).",
+            id: "d4e9", en: "Deadbug", muscle: "كور", type: "coach", url: "https://www.youtube.com/watch?v=ySzFpMvnCKU", work: "2 Work", workSets: 2, wu: "—", reps: "10–12 / side", topReps: 12, rir: "—", rest: "60s", restSec: 60, cue: "ثبات عميق للكور وأضلاعك لتحت بدون أي ضغط على الساعد أو الرسغ.",
             alts: [
-              { name: "Deadbug", note: "بدون أي ضغط على الساعد أو الكتف", type: "coach", url: "https://www.youtube.com/watch?v=ySzFpMvnCKU" },
-              { name: "Side Plank", note: "على الساعد لتقوية الجوانب", type: "coach", url: "https://www.youtube.com/watch?v=vJ3tWxwZMv8" }
+              { name: "Side Plank", note: "على الساعد لتقوية الجوانب", type: "coach", url: "https://www.youtube.com/watch?v=vJ3tWxwZMv8" },
+              { name: "Cable Torso Rotation", note: "عزل دوران الكور على الكابل", type: "coach", url: "https://www.youtube.com/watch?v=-FWq-UK9FQ8" },
+              { name: "Plank", note: "ارتكز على الساعدين عشان راحة الرسغ", type: "yt", url: "https://www.youtube.com/watch?v=812NLKhe6Nk" }
             ]
           }
         ]
@@ -3061,10 +3197,10 @@
             ]
           },
           {
-            id: "d5e9", en: "Hanging Leg Raise", muscle: "كور", type: "yt", url: "https://www.youtube.com/watch?v=Pr1ieGZ5atk", work: "2 Work", workSets: 2, wu: "—", reps: "8–15", topReps: 15, rir: "RIR 1–0", rest: "60–90s", restSec: 60, cue: "ارفع بالبطن وبلاش تأرجح.",
+            id: "d5e9", en: "Garhammer Raises", muscle: "كور", type: "coach", url: "https://www.youtube.com/watch?v=k63JLiV--b0", work: "2 Work", workSets: 2, wu: "—", reps: "10–15", topReps: 15, rir: "RIR 1–0", rest: "60–90s", restSec: 60, cue: "ارفع بالبطن على الدكة المائلة بدون تأرجح أو تحميل على الرسغ.",
             alts: [
-              { name: "Captain's Chair Knee Raise", note: "ارتكاز على الساعدين بدون تحميل على الرسغ", type: "coach", url: "https://www.youtube.com/watch?v=k63JLiV--b0" },
-              { name: "Lying Leg Raises", note: "على المرتبة مباشرة لو العقلة مشغولة", type: "coach", url: "https://www.youtube.com/watch?v=T-YDVnWNmFI" }
+              { name: "Lying Leg Raises", note: "على المرتبة مباشرة بتحكم كامل", type: "coach", url: "https://www.youtube.com/watch?v=T-YDVnWNmFI" },
+              { name: "Hanging Leg Raise", note: "بالعقلة لو حابب تحميل أعلى بدون ألم رسغ", type: "yt", url: "https://www.youtube.com/watch?v=Pr1ieGZ5atk" }
             ]
           }
         ]
@@ -3276,9 +3412,12 @@
       "hp_v6_week",
       "hp_v6_logs",
       "hp_v6_checked",
+      "hp_v6_slot_done",
+      "hp_v6_swaps",
       "hp_v6_warmup_checked",
       "hp_v6_wrist_log",
       "hp_v6_auto_timer",
+      "hp_v6_timer_sound",
       "hp_v6_meal_state",
       "hp_v6_eaten_meals",
       "hp_v6_bodyweight",
@@ -3321,10 +3460,13 @@
 
     let exerciseLogs = normalizeLogs(loadStore("hp_v6_logs", {}));
     let checkedMap = normalizeWeekMap(loadStore("hp_v6_checked", {}));
+    let slotDoneMap = normalizeWeekMap(loadStore("hp_v6_slot_done", {}));
+    let exerciseSwaps = normalizeWeekMap(loadStore("hp_v6_swaps", {}));
     let warmupCheckedMap = normalizeWeekMap(loadStore("hp_v6_warmup_checked", {}));
     let wristCheckin = loadStore("hp_v6_wrist_log", { lastStatus: null, lastDay: null, lastScale: null, byDay: {} });
     let cycleWeek = Math.min(6, Math.max(1, Number(loadStore("hp_v6_week", 1)) || 1));
     let autoTimerEnabled = loadStore("hp_v6_auto_timer", true) !== false;
+    let timerSoundEnabled = loadStore("hp_v6_timer_sound", true) !== false;
     let mealState = loadStore("hp_v6_meal_state", { preset: "A", overrides: {} });
     let eatenMeals = loadStore("hp_v6_eaten_meals", {});
     let bodyWeightLogs = loadStore("hp_v6_bodyweight", {});
@@ -3337,21 +3479,65 @@
     let homeStep = "launcher"; // "launcher" | "warmup" | "workout" | "all"
     let selectedDay = 1;
     let showAllWarmups = false;
-    let timerManualOpen = false;
+    let timerBarExpanded = false;
     let openSwapDrawers = {};
     let openBusyDrawers = {};
-    let progressSelectedEx = "d1e1";
+    let progressSelectedEx = "var:incline dumbbell press";
     let progressMetric = "weight"; // "weight" | "e1rm"
     let timerInterval = null;
     let targetEndTime = Number(loadStore("hp_v6_timer_end", 0)) || 0;
     let wakeLockSentinel = null;
     let toastTimeout = null;
+    let activeToastUndo = null;
+    let lastSwapUndo = null;
     let summaryTargetDay = null;
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let bhRafId = null;
     let bhObserver = null;
     let bhVisible = true;
     let bhPhase = 0;
+
+    // Variant Normalization & Cross-Day Swap Helpers
+    const CANONICAL_ALIASES = {
+      "flat db press": "flat dumbbell press",
+      "incline db press": "incline dumbbell press",
+      "db lateral raise": "dumbbell lateral raise",
+      "db lateral raises": "dumbbell lateral raise",
+      "dumbbell lateral raises": "dumbbell lateral raise",
+      "lateral raises machine": "machine lateral raise",
+      "machine lateral raises": "machine lateral raise",
+      "db shoulder press": "dumbbell shoulder press",
+      "sa lat pulldown": "single arm lat pulldown",
+      "single arm lat pulldown": "single arm lat pulldown",
+      "ez bar triceps pushdown": "ez bar triceps pushdown",
+      "sa cable triceps overhead": "single arm triceps overhead extension",
+      "sa triceps overhead": "single arm triceps overhead extension",
+      "single arm triceps overhead": "single arm triceps overhead extension",
+      "sa triceps pushdown": "single arm triceps pushdown",
+      "cable y raises": "cable y raise",
+      "light cable reverse curl": "cable reverse curl",
+      "lying leg raises": "lying leg raise",
+      "hanging leg raises": "hanging leg raise",
+      "seated calf raises": "seated calf raise"
+    };
+
+    function getExDisplayName(exOrName) {
+      if (typeof exOrName === "string") return exOrName;
+      return (exOrName && (exOrName.en || exOrName.name)) || "";
+    }
+
+    function canonicalExName(name) {
+      const raw = String(name || "").toLowerCase()
+        .replace(/\(.*?\)/g, " ")
+        .replace(/[–—-]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+      return CANONICAL_ALIASES[raw] || raw;
+    }
+
+    function getVariantLogKey(exOrName) {
+      return "var:" + canonicalExName(getExDisplayName(exOrName));
+    }
 
     function getLocalDateStr(offsetDays = 0) {
       const d = new Date();
@@ -3378,10 +3564,80 @@
 
     function getWeekKey(w = cycleWeek) { return "week" + w; }
 
-    function getDayAllExercises(dayNum) {
+    function getWeekSwaps(w = cycleWeek) {
+      const k = getWeekKey(w);
+      if (!exerciseSwaps[k]) exerciseSwaps[k] = {};
+      return exerciseSwaps[k];
+    }
+
+    function getWeekSlotDone(w = cycleWeek) {
+      const k = getWeekKey(w);
+      if (!slotDoneMap[k]) slotDoneMap[k] = {};
+      return slotDoneMap[k];
+    }
+
+    function getEffectiveExercise(baseEx, w = cycleWeek) {
+      const wkSwaps = exerciseSwaps[getWeekKey(w)] || {};
+      const swap = wkSwaps[baseEx.id];
+      const baseCanon = canonicalExName(baseEx.en);
+      if (!swap || canonicalExName(swap.name) === baseCanon) {
+        return {
+          ...baseEx,
+          isSwapped: false,
+          originalEn: baseEx.en,
+          swapNote: ""
+        };
+      }
+
+      const origAsAlt = {
+        name: baseEx.en,
+        url: baseEx.url || "",
+        type: baseEx.type || "yt",
+        note: "التمرين الأساسي المخطط في هذا اليوم"
+      };
+
+      const pool = [origAsAlt, ...(Array.isArray(baseEx.alts) ? baseEx.alts : [])];
+      if (!pool.some(item => canonicalExName(item.name) === canonicalExName(swap.name))) {
+        pool.push({
+          name: swap.name,
+          url: swap.url || "",
+          type: swap.type || "yt",
+          note: swap.note || ""
+        });
+      }
+
+      const swapCanon = canonicalExName(swap.name);
+      const activeVariant = pool.find(item => canonicalExName(item.name) === swapCanon) || swap;
+      const seen = new Set([swapCanon]);
+      const remainingAlts = [];
+      pool.forEach(item => {
+        const c = canonicalExName(item.name);
+        if (!c || seen.has(c)) return;
+        seen.add(c);
+        remainingAlts.push(item);
+      });
+
+      return {
+        ...baseEx,
+        en: activeVariant.name,
+        name: activeVariant.name,
+        url: activeVariant.url || baseEx.url,
+        type: activeVariant.type || baseEx.type || "yt",
+        alts: remainingAlts,
+        isSwapped: true,
+        originalEn: baseEx.en,
+        swapNote: activeVariant.note || swap.note || ""
+      };
+    }
+
+    function getDayBaseExercises(dayNum) {
       const base = WORKOUT_DAYS[dayNum].exercises;
       const neck = getEmbeddedNeckExercises(dayNum);
       return [...base, ...neck];
+    }
+
+    function getDayAllExercises(dayNum, w = cycleWeek) {
+      return getDayBaseExercises(dayNum).map(ex => getEffectiveExercise(ex, w));
     }
 
     function getTargetSetCount(ex, w = cycleWeek, allowDeload = true) {
@@ -3402,14 +3658,34 @@
       return warmupCheckedMap[k];
     }
 
-    function getExerciseSets(exId, count, w = cycleWeek) {
+    function getExerciseSets(exOrId, count, w = cycleWeek) {
       const k = getWeekKey(w);
       if (!exerciseLogs[k]) exerciseLogs[k] = {};
-      const arr = Array.isArray(exerciseLogs[k][exId]) ? exerciseLogs[k][exId] : [];
+      const wkLogs = exerciseLogs[k];
+
+      let exObj = typeof exOrId === "object" && exOrId ? exOrId : null;
+      if (!exObj && typeof exOrId === "string") {
+        const resolved = findExerciseById(exOrId, w);
+        exObj = resolved ? resolved.ex : { id: exOrId, en: exOrId, isSwapped: false };
+      }
+
+      const logKey = getVariantLogKey(exObj);
+      const variantArr = Array.isArray(wkLogs[logKey]) ? wkLogs[logKey] : null;
+      const legacyArr = (exObj && exObj.id && !exObj.isSwapped && Array.isArray(wkLogs[exObj.id]))
+        ? wkLogs[exObj.id]
+        : null;
+      const arr = variantArr || legacyArr || [];
+
+      const wkSlotDone = getWeekSlotDone(w);
+      const slotDoneArr = exObj && exObj.id && Array.isArray(wkSlotDone[exObj.id]) ? wkSlotDone[exObj.id] : null;
+
       const out = [];
       for (let i = 0; i < count; i++) {
         const s = arr[i] || {};
-        out.push({ weight: s.weight || "", reps: s.reps || "", done: !!s.done });
+        const done = slotDoneArr
+          ? !!slotDoneArr[i]
+          : Boolean(!exObj.isSwapped && legacyArr && legacyArr[i] && legacyArr[i].done);
+        out.push({ weight: s.weight || "", reps: s.reps || "", done });
       }
       return out;
     }
@@ -3422,12 +3698,37 @@
       }
     }
 
-    function showToast(msg) {
+    function hideToast() {
       const el = document.getElementById("toast");
-      el.textContent = msg;
+      el.classList.remove("show", "has-action");
+      activeToastUndo = null;
+      clearTimeout(toastTimeout);
+    }
+
+    function showToast(msg, onUndo = null) {
+      const el = document.getElementById("toast");
+      const textEl = document.getElementById("toastText");
+      const undoBtn = document.getElementById("toastUndoBtn");
+      if (textEl) textEl.textContent = msg;
+      else el.textContent = msg;
+
+      activeToastUndo = typeof onUndo === "function" ? onUndo : null;
+      if (undoBtn) {
+        undoBtn.hidden = !activeToastUndo;
+      }
+      el.classList.toggle("has-action", Boolean(activeToastUndo));
       el.classList.add("show");
       clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => el.classList.remove("show"), 2600);
+      toastTimeout = setTimeout(() => hideToast(), activeToastUndo ? 5500 : 2800);
+    }
+
+    const toastUndoBtnEl = document.getElementById("toastUndoBtn");
+    if (toastUndoBtnEl) {
+      toastUndoBtnEl.addEventListener("click", () => {
+        const fn = activeToastUndo;
+        hideToast();
+        if (typeof fn === "function") fn();
+      });
     }
 
     async function syncWakeLock() {
@@ -3463,9 +3764,10 @@
       } else {
         themeIcon.innerHTML = THEME_MOON_SVG;
         themeLabel.textContent = "وضع ليلي";
-        metaThemeColor.setAttribute("content", "#f8fafc");
+        metaThemeColor.setAttribute("content", "#f8f5ef");
       }
       saveStore("hp_v6_theme", clean);
+      if (typeof updateBlackHoleTheme === "function") updateBlackHoleTheme();
       if (typeof drawBlackHoleFrame === "function") drawBlackHoleFrame();
     }
 
@@ -3517,50 +3819,138 @@
     document.getElementById("weekNextBtn").addEventListener("click", () => setCycleWeek(cycleWeek + 1));
     renderWeekStepper();
 
-    // Drift-Free Rest Timer & Minimal Home Drawer Sync
+    // Drift-Free Floating Rest Timer + Loud Web Audio Chime & Haptic Alerts
     const appTopbar = document.getElementById("appTopbar");
+    const floatingRestBar = document.getElementById("floatingRestBar");
     const timerBox = document.getElementById("timerBox");
     const timerDisplay = document.getElementById("timerDisplay");
+    const floatingTimerStatus = document.getElementById("floatingTimerStatus");
+    const timerPlus15Btn = document.getElementById("timerPlus15Btn");
+    const timerResetBtn = document.getElementById("timerResetBtn");
+    const timerQuick90Btn = document.getElementById("timerQuick90Btn");
+    const timerExpandBtn = document.getElementById("timerExpandBtn");
     const autoTimerBtn = document.getElementById("autoTimerBtn");
+    const timerSoundBtn = document.getElementById("timerSoundBtn");
     const timerToggleBtn = document.getElementById("timerToggleBtn");
     const timerToggleBadge = document.getElementById("timerToggleBadge");
+    let timerManualOpen = false;
 
-    function syncTopbarUI() {
-      const isHomeLauncher = (activePanel === "panel-home" && homeStep === "launcher");
-      const inWorkout = (activePanel === "panel-home" && (homeStep === "workout" || homeStep === "all"));
-      const running = Boolean(timerInterval && targetEndTime > Date.now());
-      const showTimer = timerManualOpen || inWorkout || running;
+    let sharedAudioCtx = null;
 
-      appTopbar.classList.toggle("is-home-minimal", isHomeLauncher);
-      appTopbar.classList.toggle("timer-visible", showTimer);
-      timerToggleBtn.classList.toggle("is-active", showTimer);
-      timerToggleBtn.setAttribute("aria-expanded", showTimer ? "true" : "false");
-
-      if (running) {
-        const left = Math.max(0, Math.ceil((targetEndTime - Date.now()) / 1000));
-        timerToggleBadge.textContent = formatSec(left);
-      } else {
-        timerToggleBadge.textContent = "";
+    function unlockAudioContext() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!sharedAudioCtx) sharedAudioCtx = new AudioCtx();
+        if (sharedAudioCtx.state === "suspended") {
+          sharedAudioCtx.resume().catch(() => {});
+        }
+        return sharedAudioCtx;
+      } catch (e) {
+        return null;
       }
     }
 
-    timerToggleBtn.addEventListener("click", () => {
-      timerManualOpen = !appTopbar.classList.contains("timer-visible");
-      syncTopbarUI();
+    ["pointerdown", "keydown", "touchstart"].forEach(ev => {
+      window.addEventListener(ev, () => unlockAudioContext(), { passive: true });
     });
+
+    function syncFloatingTimerUI() {
+      const isHomeLauncher = (activePanel === "panel-home" && homeStep === "launcher");
+      const inWorkout = (activePanel === "panel-home" && (homeStep === "workout" || homeStep === "all")) || activePanel === "panel-rules";
+      const running = Boolean(timerInterval && targetEndTime > Date.now());
+      const showBar = running || inWorkout || timerManualOpen;
+
+      appTopbar.classList.toggle("is-home-minimal", isHomeLauncher);
+      document.body.classList.toggle("has-floating-timer", showBar);
+
+      if (timerToggleBtn) {
+        timerToggleBtn.classList.toggle("is-active", showBar || running);
+        timerToggleBtn.setAttribute("aria-expanded", showBar ? "true" : "false");
+      }
+      if (timerToggleBadge) {
+        if (running) {
+          const left = Math.max(0, Math.ceil((targetEndTime - Date.now()) / 1000));
+          timerToggleBadge.textContent = formatSec(left);
+        } else {
+          timerToggleBadge.textContent = "";
+        }
+      }
+
+      if (floatingRestBar) {
+        floatingRestBar.hidden = !showBar;
+        floatingRestBar.classList.toggle("is-active", running);
+        floatingRestBar.classList.toggle("is-idle", !running);
+        floatingRestBar.classList.toggle("is-collapsed", !timerBarExpanded);
+      }
+
+      if (timerExpandBtn) {
+        timerExpandBtn.textContent = timerBarExpanded ? "▴" : "▾";
+        timerExpandBtn.setAttribute("aria-expanded", timerBarExpanded ? "true" : "false");
+      }
+
+      if (timerPlus15Btn) timerPlus15Btn.hidden = !running;
+      if (timerResetBtn) timerResetBtn.hidden = !running;
+      if (timerQuick90Btn) timerQuick90Btn.hidden = running;
+
+      if (floatingTimerStatus) {
+        floatingTimerStatus.textContent = running ? "جاري الراحة..." : "مؤقت الراحة";
+      }
+    }
+
+    // Backward-compatible alias for all callers
+    function syncTopbarUI() {
+      syncFloatingTimerUI();
+    }
+
+    if (timerToggleBtn) {
+      timerToggleBtn.addEventListener("click", () => {
+        unlockAudioContext();
+        timerManualOpen = !timerManualOpen;
+        if (timerManualOpen) timerBarExpanded = true;
+        syncFloatingTimerUI();
+      });
+    }
+
+    if (timerExpandBtn) {
+      timerExpandBtn.addEventListener("click", () => {
+        unlockAudioContext();
+        timerBarExpanded = !timerBarExpanded;
+        syncFloatingTimerUI();
+      });
+    }
 
     function renderAutoTimerBtn() {
       autoTimerBtn.textContent = autoTimerEnabled ? "تلقائي: شغّال" : "تلقائي: مقفول";
       autoTimerBtn.classList.toggle("is-on", autoTimerEnabled);
     }
 
+    function renderTimerSoundBtn() {
+      if (!timerSoundBtn) return;
+      timerSoundBtn.textContent = timerSoundEnabled ? "🔊 الصوت: شغّال" : "🔇 الصوت: مكتوم";
+      timerSoundBtn.classList.toggle("is-on", timerSoundEnabled);
+    }
+
     renderAutoTimerBtn();
+    renderTimerSoundBtn();
+
     autoTimerBtn.addEventListener("click", () => {
+      unlockAudioContext();
       autoTimerEnabled = !autoTimerEnabled;
       saveStore("hp_v6_auto_timer", autoTimerEnabled);
       renderAutoTimerBtn();
       showToast(autoTimerEnabled ? "تم تشغيل المؤقت التلقائي بعد كل مجموعة" : "تم إيقاف المؤقت التلقائي");
     });
+
+    if (timerSoundBtn) {
+      timerSoundBtn.addEventListener("click", () => {
+        unlockAudioContext();
+        timerSoundEnabled = !timerSoundEnabled;
+        saveStore("hp_v6_timer_sound", timerSoundEnabled);
+        renderTimerSoundBtn();
+        showToast(timerSoundEnabled ? "تم تفعيل جرس انتهاء الراحة" : "تم كتم صوت الجرس");
+      });
+    }
 
     function formatSec(s) {
       const m = Math.floor(s / 60);
@@ -3571,20 +3961,68 @@
     function playBeepAndVibrate() {
       try {
         if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
-          navigator.vibrate([200, 100, 200]);
+          navigator.vibrate([350, 120, 350, 120, 500]);
         }
       } catch (e) {}
+
+      if (!timerSoundEnabled) return;
+
       try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.value = 880;
-        gain.gain.value = 0.14;
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        setTimeout(() => { osc.stop(); ctx.close(); }, 280);
+        const ctx = unlockAudioContext();
+        if (!ctx) return;
+
+        const playChime = () => {
+          const compressor = ctx.createDynamicsCompressor();
+          compressor.threshold.setValueAtTime(-12, ctx.currentTime);
+          compressor.knee.setValueAtTime(12, ctx.currentTime);
+          compressor.ratio.setValueAtTime(6, ctx.currentTime);
+          compressor.attack.setValueAtTime(0.003, ctx.currentTime);
+          compressor.release.setValueAtTime(0.15, ctx.currentTime);
+          compressor.connect(ctx.destination);
+
+          // Crisp 3-tone gym chime (A5 -> D6 -> G6) with harmonic reinforcement
+          const tones = [
+            { freq: 880, offset: 0.0, dur: 0.24 },
+            { freq: 1174.66, offset: 0.22, dur: 0.26 },
+            { freq: 1567.98, offset: 0.46, dur: 0.44 }
+          ];
+          const baseT = ctx.currentTime + 0.02;
+
+          tones.forEach(t => {
+            const oscMain = ctx.createOscillator();
+            const oscHarm = ctx.createOscillator();
+            const gain = ctx.createGain();
+
+            oscMain.type = "triangle";
+            oscMain.frequency.setValueAtTime(t.freq, baseT + t.offset);
+
+            oscHarm.type = "sine";
+            oscHarm.frequency.setValueAtTime(t.freq * 1.5, baseT + t.offset);
+
+            gain.gain.setValueAtTime(0.001, baseT + t.offset);
+            gain.gain.linearRampToValueAtTime(0.9, baseT + t.offset + 0.014);
+            gain.gain.exponentialRampToValueAtTime(0.001, baseT + t.offset + t.dur);
+
+            const harmGain = ctx.createGain();
+            harmGain.gain.value = 0.32;
+
+            oscMain.connect(gain);
+            oscHarm.connect(harmGain);
+            harmGain.connect(gain);
+            gain.connect(compressor);
+
+            oscMain.start(baseT + t.offset);
+            oscHarm.start(baseT + t.offset);
+            oscMain.stop(baseT + t.offset + t.dur + 0.02);
+            oscHarm.stop(baseT + t.offset + t.dur + 0.02);
+          });
+        };
+
+        if (ctx.state === "suspended") {
+          ctx.resume().then(playChime).catch(() => {});
+        } else {
+          playChime();
+        }
       } catch (e) {}
     }
 
@@ -3597,28 +4035,29 @@
         targetEndTime = 0;
         saveStore("hp_v6_timer_end", 0);
         timerDisplay.textContent = "00:00";
-        timerBox.classList.remove("active");
+        if (timerBox) timerBox.classList.remove("active");
         playBeepAndVibrate();
         showToast("انتهت الراحة — يلا المجموعة اللي بعدها!");
         syncWakeLock();
-        syncTopbarUI();
+        syncFloatingTimerUI();
       } else {
         const formatted = formatSec(left);
         timerDisplay.textContent = formatted;
-        timerToggleBadge.textContent = formatted;
+        if (timerToggleBadge) timerToggleBadge.textContent = formatted;
       }
     }
 
     function startTimer(sec) {
+      unlockAudioContext();
       clearInterval(timerInterval);
       targetEndTime = Date.now() + sec * 1000;
       saveStore("hp_v6_timer_end", targetEndTime);
       timerDisplay.textContent = formatSec(sec);
-      timerBox.classList.add("active");
+      if (timerBox) timerBox.classList.add("active");
       showToast("بدأ مؤقت الراحة: " + formatSec(sec));
       timerInterval = setInterval(tickTimer, 250);
       syncWakeLock();
-      syncTopbarUI();
+      syncFloatingTimerUI();
     }
 
     function stopTimer() {
@@ -3627,13 +4066,13 @@
       targetEndTime = 0;
       saveStore("hp_v6_timer_end", 0);
       timerDisplay.textContent = "00:00";
-      timerBox.classList.remove("active");
+      if (timerBox) timerBox.classList.remove("active");
       syncWakeLock();
-      syncTopbarUI();
+      syncFloatingTimerUI();
     }
 
     if (targetEndTime > Date.now()) {
-      timerBox.classList.add("active");
+      if (timerBox) timerBox.classList.add("active");
       tickTimer();
       timerInterval = setInterval(tickTimer, 250);
     } else if (targetEndTime) {
@@ -3648,10 +4087,25 @@
       }
     });
 
-    document.querySelectorAll(".timer-box [data-sec]").forEach(btn => {
-      btn.addEventListener("click", () => startTimer(Number(btn.dataset.sec)));
-    });
-    document.getElementById("timerResetBtn").addEventListener("click", stopTimer);
+    if (floatingRestBar) {
+      floatingRestBar.querySelectorAll("[data-sec]").forEach(btn => {
+        btn.addEventListener("click", () => startTimer(Number(btn.dataset.sec)));
+      });
+    }
+    if (timerResetBtn) timerResetBtn.addEventListener("click", stopTimer);
+    if (timerPlus15Btn) {
+      timerPlus15Btn.addEventListener("click", () => {
+        unlockAudioContext();
+        if (targetEndTime > Date.now()) {
+          targetEndTime += 15000;
+          saveStore("hp_v6_timer_end", targetEndTime);
+          tickTimer();
+          showToast("تمت إضافة +15 ثانية للراحة");
+        } else {
+          startTimer(15);
+        }
+      });
+    }
 
     // Panel Navigation
     function switchPanel(panelId) {
@@ -3692,10 +4146,15 @@
       switchPanel("panel-home");
     });
 
-    function getPrevWeekSummary(ex) {
+    function getPrevWeekSummary(exOrRaw) {
       if (cycleWeek <= 1) return "";
+      const ex = exOrRaw && exOrRaw.originalEn !== undefined ? exOrRaw : getEffectiveExercise(exOrRaw, cycleWeek);
       const prevKey = getWeekKey(cycleWeek - 1);
-      const prevArr = exerciseLogs[prevKey] && exerciseLogs[prevKey][ex.id];
+      const prevLogs = exerciseLogs[prevKey] || {};
+      const logKey = getVariantLogKey(ex);
+      const prevArr = Array.isArray(prevLogs[logKey])
+        ? prevLogs[logKey]
+        : (!ex.isSwapped && Array.isArray(prevLogs[ex.id]) ? prevLogs[ex.id] : null);
       if (!Array.isArray(prevArr) || prevArr.length === 0) return "";
       const logged = prevArr.filter(s => (s.weight && s.weight.trim()) || (s.reps && s.reps.trim()));
       if (logged.length === 0) return "";
@@ -3733,26 +4192,158 @@
     }
 
     function isAllDaySetsCompleted(dayNum) {
-      const mainEx = WORKOUT_DAYS[dayNum].exercises;
-      const neckEx = getEmbeddedNeckExercises(dayNum);
+      const mainEx = WORKOUT_DAYS[dayNum].exercises.map(ex => getEffectiveExercise(ex));
+      const neckEx = getEmbeddedNeckExercises(dayNum).map(ex => getEffectiveExercise(ex));
       const checkAll = (arr, allowDeload) => arr.every(ex => {
         const count = getTargetSetCount(ex, cycleWeek, allowDeload);
-        const sets = getExerciseSets(ex.id, count);
+        const sets = getExerciseSets(ex, count);
         return sets.length > 0 && sets.every(s => s.done);
       });
       return checkAll(mainEx, true) && checkAll(neckEx, false);
     }
 
-    function findExerciseById(exId) {
+    function findExerciseById(exId, w = cycleWeek) {
       for (const [dayStr, d] of Object.entries(WORKOUT_DAYS)) {
         const found = d.exercises.find(e => e.id === exId);
-        if (found) return { ex: found, allowDeload: true, dayNum: Number(dayStr) };
+        if (found) return { ex: getEffectiveExercise(found, w), baseEx: found, allowDeload: true, dayNum: Number(dayStr) };
         const neck = getEmbeddedNeckExercises(Number(dayStr)).find(e => e.id === exId);
-        if (neck) return { ex: neck, allowDeload: false, dayNum: Number(dayStr) };
+        if (neck) return { ex: getEffectiveExercise(neck, w), baseEx: neck, allowDeload: false, dayNum: Number(dayStr) };
       }
       const standaloneNeck = NECK_EXERCISES.find(e => e.id === exId);
-      if (standaloneNeck) return { ex: standaloneNeck, allowDeload: false, dayNum: null };
+      if (standaloneNeck) return { ex: getEffectiveExercise(standaloneNeck, w), baseEx: standaloneNeck, allowDeload: false, dayNum: null };
       return null;
+    }
+
+    function undoLastSwap() {
+      if (!lastSwapUndo) return;
+      const snap = lastSwapUndo;
+      lastSwapUndo = null;
+      const wkKey = snap.weekKey;
+      if (!exerciseSwaps[wkKey]) exerciseSwaps[wkKey] = {};
+      if (!slotDoneMap[wkKey]) slotDoneMap[wkKey] = {};
+      if (!checkedMap[wkKey]) checkedMap[wkKey] = {};
+
+      const restoreEntry = (item) => {
+        if (!item) return;
+        if (item.prevSwap) exerciseSwaps[wkKey][item.exId] = item.prevSwap;
+        else delete exerciseSwaps[wkKey][item.exId];
+
+        if (item.prevSlotDone !== undefined) slotDoneMap[wkKey][item.exId] = item.prevSlotDone;
+        else delete slotDoneMap[wkKey][item.exId];
+
+        if (item.prevChecked !== undefined) checkedMap[wkKey][item.exId] = item.prevChecked;
+        else delete checkedMap[wkKey][item.exId];
+      };
+
+      restoreEntry({ exId: snap.exId, prevSwap: snap.prevSwap, prevSlotDone: snap.prevSlotDone, prevChecked: snap.prevChecked });
+      if (snap.conflict) restoreEntry(snap.conflict);
+
+      saveStore("hp_v6_swaps", exerciseSwaps);
+      saveStore("hp_v6_slot_done", slotDoneMap);
+      saveStore("hp_v6_checked", checkedMap);
+
+      renderHomeFlow();
+      renderNeckSection();
+      renderProgressDashboard();
+      showToast("تم التراجع عن التبديل بنجاح");
+    }
+
+    function swapExerciseVariant(exId, altIdx) {
+      const found = findExerciseById(exId, cycleWeek);
+      if (!found) return;
+      const { ex: currentEffective, baseEx, dayNum } = found;
+      const chosenAlt = Array.isArray(currentEffective.alts) ? currentEffective.alts[altIdx] : null;
+      if (!chosenAlt) return;
+
+      const wkKey = getWeekKey(cycleWeek);
+      const wkSwaps = getWeekSwaps(cycleWeek);
+      const wkSlotDone = getWeekSlotDone(cycleWeek);
+      const wkChecked = getWeekChecked(cycleWeek);
+
+      const displaced = {
+        name: currentEffective.en,
+        url: currentEffective.url || "",
+        type: currentEffective.type || "yt",
+        note: currentEffective.isSwapped ? currentEffective.swapNote : "التمرين الأساسي المخطط في هذا اليوم"
+      };
+
+      const targetCanon = canonicalExName(chosenAlt.name);
+      let conflict = null;
+      if (dayNum) {
+        for (const otherDay of [1, 2, 3, 4, 5]) {
+          if (otherDay === dayNum) continue;
+          const otherList = getDayBaseExercises(otherDay);
+          for (const otherBase of otherList) {
+            const otherEff = getEffectiveExercise(otherBase, cycleWeek);
+            if (canonicalExName(otherEff.en) === targetCanon) {
+              conflict = { dayNum: otherDay, baseEx: otherBase, effEx: otherEff };
+              break;
+            }
+          }
+          if (conflict) break;
+        }
+      }
+
+      lastSwapUndo = {
+        weekKey: wkKey,
+        dayNum,
+        exId: baseEx.id,
+        prevSwap: wkSwaps[baseEx.id] ? JSON.parse(JSON.stringify(wkSwaps[baseEx.id])) : undefined,
+        prevSlotDone: Array.isArray(wkSlotDone[baseEx.id]) ? [...wkSlotDone[baseEx.id]] : undefined,
+        prevChecked: wkChecked[baseEx.id],
+        conflict: conflict ? {
+          dayNum: conflict.dayNum,
+          exId: conflict.baseEx.id,
+          prevSwap: wkSwaps[conflict.baseEx.id] ? JSON.parse(JSON.stringify(wkSwaps[conflict.baseEx.id])) : undefined,
+          prevSlotDone: Array.isArray(wkSlotDone[conflict.baseEx.id]) ? [...wkSlotDone[conflict.baseEx.id]] : undefined,
+          prevChecked: wkChecked[conflict.baseEx.id]
+        } : null
+      };
+
+      // Update current slot to promoted alt (or clear if restoring original base exercise)
+      if (canonicalExName(chosenAlt.name) === canonicalExName(baseEx.en)) {
+        delete wkSwaps[baseEx.id];
+      } else {
+        wkSwaps[baseEx.id] = {
+          name: chosenAlt.name,
+          url: chosenAlt.url || "",
+          type: chosenAlt.type || "yt",
+          note: chosenAlt.note || ""
+        };
+      }
+      delete wkSlotDone[baseEx.id];
+      delete wkChecked[baseEx.id];
+
+      // Auto-swap conflicting day slot in the same week so weekly programming never duplicates
+      if (conflict) {
+        const cId = conflict.baseEx.id;
+        if (canonicalExName(displaced.name) === canonicalExName(conflict.baseEx.en)) {
+          delete wkSwaps[cId];
+        } else {
+          wkSwaps[cId] = {
+            name: displaced.name,
+            url: displaced.url || "",
+            type: displaced.type || "yt",
+            note: displaced.note || `تبديل ذكي مع يوم ${dayNum}`
+          };
+        }
+        delete wkSlotDone[cId];
+        delete wkChecked[cId];
+      }
+
+      openBusyDrawers[exId] = false;
+      saveStore("hp_v6_swaps", exerciseSwaps);
+      saveStore("hp_v6_slot_done", slotDoneMap);
+      saveStore("hp_v6_checked", checkedMap);
+
+      renderHomeFlow();
+      renderNeckSection();
+      renderProgressDashboard();
+
+      const msg = conflict
+        ? `تم تبديل ${displaced.name} ← ${chosenAlt.name} · وتم تلقائيًا تبديل اليوم ${conflict.dayNum} إلى ${displaced.name}`
+        : `تم تبديل التمرين إلى ${chosenAlt.name}`;
+      showToast(msg, undoLastSwap);
     }
 
     // Global Alert Banners Helper
@@ -3783,15 +4374,16 @@
       return html;
     }
 
-    function renderExerciseCard(ex, idx, options = {}) {
+    function renderExerciseCard(rawEx, idx, options = {}) {
       const { showDeloadHint = true, allowDeload = true } = options;
+      const ex = getEffectiveExercise(rawEx, cycleWeek);
       const wkChecked = getWeekChecked();
       const isDone = !!wkChecked[ex.id];
       const vidClass = ex.type === "coach" ? "vid-coach" : "vid-yt";
-      const vidLabel = ex.type === "coach" ? "▶ الكوتش" : "▶ يوتيوب";
+      const vidLabel = ex.type === "coach" ? "▶ فيديو الكوتش" : "▶ يوتيوب";
 
       const targetSets = getTargetSetCount(ex, cycleWeek, allowDeload);
-      const sets = getExerciseSets(ex.id, targetSets);
+      const sets = getExerciseSets(ex, targetSets);
       const prevWeekSummary = getPrevWeekSummary(ex);
       const hitTop = hasHitDoubleProgression(ex, sets);
       const isBusyOpen = !!openBusyDrawers[ex.id];
@@ -3823,13 +4415,16 @@
         <div class="busy-drawer ${isBusyOpen ? "open" : ""}" data-busy-drawer="${ex.id}">
           <div class="busy-drawer-title">بدائل آمنة للرسغ لنفس العضلة (${ex.muscle}):</div>
           <div class="busy-alt-list">
-            ${ex.alts.map(alt => `
+            ${ex.alts.map((alt, altIdx) => `
               <div class="busy-alt-item">
                 <div>
                   <strong class="ltr" style="display:block;">${alt.name}</strong>
-                  <span style="color:var(--muted); font-size:0.78rem;">${alt.note}</span>
+                  <span style="color:var(--muted); font-size:0.78rem;">${alt.note || ""}</span>
                 </div>
-                ${alt.url ? `<a class="vid-btn ${alt.type === "coach" ? "vid-coach" : "vid-yt"}" style="min-height:34px; padding:4px 10px; font-size:0.76rem;" target="_blank" rel="noopener" href="${alt.url}">${alt.type === "coach" ? "▶ الكوتش" : "▶ يوتيوب"}</a>` : ""}
+                <div class="busy-alt-actions">
+                  <button type="button" class="btn btn-mini btn-swap-primary" data-swap-ex="${ex.id}" data-swap-alt-idx="${altIdx}">العب البديل ده (تبديل)</button>
+                  ${alt.url ? `<a class="vid-btn ${alt.type === "coach" ? "vid-coach" : "vid-yt"}" style="min-height:34px; padding:4px 10px; font-size:0.76rem;" target="_blank" rel="noopener" href="${alt.url}">${alt.type === "coach" ? "▶ فيديو الكوتش" : "▶ يوتيوب"}</a>` : ""}
+                </div>
               </div>
             `).join("")}
           </div>
@@ -3845,6 +4440,7 @@
             <div class="ex-title-line">
               <span class="ex-name-en ltr">${idx + 1}. ${ex.en}</span>
               <span class="ex-muscle-tag">${ex.muscle}</span>
+              ${ex.isSwapped ? `<span class="swapped-pill">تم التبديل · بدلاً من <span class="ltr">${ex.originalEn}</span></span>` : ""}
             </div>
             ${prevWeekSummary ? `<div class="prev-week-line">الأسبوع اللي فات: <strong class="ltr">${prevWeekSummary}</strong></div>` : ""}
             <div class="ex-badges">
@@ -3865,7 +4461,7 @@
           <div class="ex-actions">
             <a class="vid-btn ${vidClass}" target="_blank" rel="noopener" href="${ex.url}">${vidLabel}</a>
             ${ex.arUrl ? `<a class="vid-btn vid-ar" target="_blank" rel="noopener" href="${ex.arUrl}">${ex.arLabel || "▶ شرح عربي"}</a>` : ""}
-            ${hasAlts ? `<button type="button" class="btn btn-mini btn-accent" data-busy-toggle="${ex.id}">الجهاز مشغول</button>` : ""}
+            ${hasAlts ? `<button type="button" class="btn btn-mini btn-accent" data-busy-toggle="${ex.id}">الجهاز مشغول؟ (بدائل)</button>` : ""}
           </div>
         </div>
       `;
@@ -4042,9 +4638,9 @@
           <section class="bh-hero-section">
             <div class="bh-stage" id="bhStage">
               <canvas id="blackHoleCanvas" class="bh-canvas" aria-hidden="true"></canvas>
-              <div class="bh-corona" aria-hidden="true"></div>
-              <div class="bh-accretion-belt" aria-hidden="true"></div>
-              <div class="bh-shadow-core" aria-hidden="true"></div>
+              <div class="bh-corona bh-fallback-fx" aria-hidden="true"></div>
+              <div class="bh-accretion-belt bh-fallback-fx" aria-hidden="true"></div>
+              <div class="bh-shadow-core bh-fallback-fx" aria-hidden="true"></div>
             </div>
 
             <div class="hero-glass-card">
@@ -4316,7 +4912,7 @@
       `;
     }
 
-    // Monochrome Interstellar Black Hole <canvas> Animator
+    // Dual-Theme Interstellar Black Hole: WebGL2 Raymarched Shader + 2D Fallback
     const BH_STARS = Array.from({ length: 78 }, (_, i) => ({
       rx: ((i * 73 + 19) % 100) / 100,
       ry: ((i * 41 + 7) % 100) / 100,
@@ -4334,15 +4930,302 @@
       alpha: 0.28 + ((i % 5) * 0.14)
     }));
 
-    function drawBlackHoleFrame(phase = bhPhase) {
-      const canvas = document.getElementById("blackHoleCanvas");
-      if (!canvas) return;
-      const stage = canvas.parentElement;
-      if (!stage) return;
+    const BH_VERT_SRC = `#version 300 es
+      in vec2 aPos;
+      void main() {
+        gl_Position = vec4(aPos, 0.0, 1.0);
+      }
+    `;
 
+    const BH_FRAG_SRC = `#version 300 es
+      precision highp float;
+      uniform vec2 uRes;
+      uniform float uTime;
+      uniform float uThemeMode;
+      out vec4 fragColor;
+
+      float hash21(vec2 p) {
+        p = fract(p * vec2(123.34, 456.21));
+        p += dot(p, p + 45.32);
+        return fract(p.x * p.y);
+      }
+
+      float hash31(vec3 p) {
+        p = fract(p * 0.1031);
+        p += dot(p, p.yzx + 33.33);
+        return fract((p.x + p.y) * p.z);
+      }
+
+      float noise3D(vec3 p) {
+        vec3 i = floor(p);
+        vec3 f = fract(p);
+        f = f * f * (3.0 - 2.0 * f);
+        return mix(
+          mix(mix(hash31(i), hash31(i + vec3(1,0,0)), f.x),
+              mix(hash31(i + vec3(0,1,0)), hash31(i + vec3(1,1,0)), f.x), f.y),
+          mix(mix(hash31(i + vec3(0,0,1)), hash31(i + vec3(1,0,1)), f.x),
+              mix(hash31(i + vec3(0,1,1)), hash31(i + vec3(1,1,1)), f.x), f.y),
+          f.z
+        );
+      }
+
+      float fbm3(vec3 p) {
+        return 0.56 * noise3D(p) + 0.28 * noise3D(p * 2.03 + 7.1) + 0.16 * noise3D(p * 4.07 - 3.8);
+      }
+
+      float erfApprox(float x) {
+        float a = abs(x);
+        float t = 1.0 / (1.0 + 0.3275911 * a);
+        float poly = (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t;
+        return sign(x) * (1.0 - poly * exp(-a * a));
+      }
+
+      vec3 acceleration(vec3 p, float h2) {
+        float r2 = dot(p, p);
+        return -1.5 * h2 * p / (r2 * r2 * sqrt(r2) + 1e-4);
+      }
+
+      vec3 paletteDark(float t) {
+        vec3 shadowTone  = vec3(0.54, 0.63, 0.76);
+        vec3 platinum    = vec3(0.88, 0.92, 0.98);
+        vec3 coreWhite   = vec3(1.0, 1.0, 1.0);
+        vec3 tint = mix(shadowTone, platinum, smoothstep(0.05, 0.55, t));
+        return mix(tint, coreWhite, smoothstep(0.55, 0.98, t));
+      }
+
+      vec3 paletteGold(float t) {
+        vec3 deepAmber   = vec3(0.573, 0.251, 0.055); // #92400e
+        vec3 richAmber   = vec3(0.851, 0.467, 0.024); // #d97706
+        vec3 solarGold   = vec3(0.961, 0.620, 0.043); // #f59e0b
+        vec3 brightCream = vec3(0.996, 0.953, 0.780); // #fef3c7
+        vec3 tint = mix(deepAmber, richAmber, smoothstep(0.0, 0.38, t));
+        tint = mix(tint, solarGold, smoothstep(0.35, 0.72, t));
+        return mix(tint, brightCream, smoothstep(0.72, 1.0, t));
+      }
+
+      vec3 sampleTheme(float t) {
+        return mix(paletteDark(t), paletteGold(t), uThemeMode);
+      }
+
+      vec3 plasmaSample(vec3 p, vec3 direction, vec3 nAxis, vec3 basisAxis, out float density) {
+        vec3 tangentAxis = normalize(cross(nAxis, basisAxis));
+        float x = dot(p, basisAxis);
+        float y = dot(p, tangentAxis);
+        float r = length(vec2(x, y));
+        float window = smoothstep(2.75, 3.35, r) * (1.0 - smoothstep(7.8, 12.2, r));
+        if (window < 0.0005) {
+          density = 0.0;
+          return vec3(0.0);
+        }
+        float a = atan(y, x);
+        float omega = 0.42 * pow(3.4 / max(r, 1.2), 1.45);
+        float phase = a - uTime * omega;
+        float drift = r + uTime * 0.025;
+        vec3 q = vec3(cos(phase), sin(phase), drift * 0.24);
+        float flow = fbm3(q * vec3(3.2, 3.2, 4.0) + vec3(0.0, 0.0, uTime * 0.08));
+        float detail = fbm3(vec3(cos(phase) * 5.8, sin(phase) * 5.8, drift * 2.1) + flow * 1.9);
+        float filament = fbm3(vec3(cos(phase) * 3.2, sin(phase) * 3.2, drift * 2.8) + vec3(flow * 1.6));
+        float lanes = pow(smoothstep(0.18, 0.82, filament), 1.9);
+        float knots = pow(smoothstep(0.22, 0.86, detail), 1.7);
+        float energy = (0.24 + lanes * 1.65 + knots * 2.15) * (0.42 + 0.95 * flow);
+        float falloff = pow(3.6 / max(r, 2.0), 2.35);
+
+        density = window * (0.28 + energy * 0.55);
+        vec3 orbitalVel = normalize(cross(nAxis, p)) * sqrt(0.55 / max(r - 1.0, 1.0));
+        float doppler = clamp(1.0 / (1.0 + dot(orbitalVel, direction)), 0.52, 1.85);
+        float heat = clamp(0.84 - (r - 2.9) * 0.078 + knots * 0.26, 0.0, 1.0);
+        vec3 tint = sampleTheme(heat);
+        return tint * (2.65 * falloff * energy * window * pow(doppler, 2.05));
+      }
+
+      void main() {
+        vec2 uv = gl_FragCoord.xy / max(uRes, vec2(1.0));
+        vec2 centerPx = vec2(uRes.x * 0.5, uRes.y * 0.57);
+        float scale = uRes.y * 0.62;
+        vec2 pixel = (gl_FragCoord.xy - centerPx) / max(scale, 1.0);
+
+        float focal = 2.05;
+        vec3 incoming = normalize(vec3(pixel / focal, -1.0));
+        vec3 origin = vec3(0.0, 0.85, 20.5);
+        float closest = -dot(origin, incoming);
+        float b2 = max(0.0, dot(origin, origin) - closest * closest);
+        float b = sqrt(b2);
+
+        // Tilted accretion disk plane (-14 deg screen roll + slight grazing pitch)
+        float roll = -0.245;
+        vec3 diskNormal = normalize(vec3(sin(roll) * 0.98, cos(roll) * 0.98, 0.19));
+        vec3 diskBasis = normalize(cross(vec3(0.0, 0.0, 1.0), diskNormal));
+
+        // Start geodesic trace on ambient sphere around origin
+        vec3 p = origin + incoming * (closest - sqrt(max(0.0, 22.0 * 22.0 - b2)));
+        vec3 radial = normalize(p);
+        float vr = dot(incoming, radial);
+        vec3 velocity = incoming - radial * vr - radial * sqrt(max(0.0001, vr * vr + b2 / (22.0 * 22.0 * 22.0)));
+
+        vec3 emission = vec3(0.0);
+        float transmission = 1.0;
+        bool captured = false;
+        float minR = 100.0;
+
+        for (int i = 0; i < 64; i++) {
+          float r = length(p);
+          minR = min(minR, r);
+          if (r < 1.02) {
+            captured = true;
+            break;
+          }
+          if (r > 22.5 && dot(p, velocity) > 0.0) break;
+
+          float ds = clamp(r * 0.145, 0.075, 1.6);
+          vec3 a = acceleration(p, b2);
+          vec3 nextP = p + velocity * ds + 0.5 * a * ds * ds;
+          vec3 nextV = velocity + 0.5 * (a + acceleration(nextP, b2)) * ds;
+
+          float h0 = dot(p, diskNormal);
+          float h1 = dot(nextP, diskNormal);
+          float thickness = 0.085 + 0.012 * r;
+          if (min(abs(h0), abs(h1)) < thickness * 3.0 || h0 * h1 < 0.0) {
+            float across = clamp(h0 / (abs(h0 - h1) < 0.0001 ? 0.0001 : h0 - h1), 0.0, 1.0);
+            vec3 sampleP = mix(p, nextP, across);
+            float density;
+            vec3 light = plasmaSample(sampleP, normalize(velocity), diskNormal, diskBasis, density);
+            float dh = abs(h1 - h0);
+            float column = dh > 0.0001
+              ? abs(erfApprox(h1 / thickness) - erfApprox(h0 / thickness)) * 0.8862269 * length(nextP - p) / dh
+              : exp(-pow((h0 + h1) * 0.5 / thickness, 2.0)) * length(nextP - p) / thickness;
+            float optical = column * 0.25;
+            emission += transmission * light * optical;
+            transmission *= exp(-density * optical * 0.65);
+            if (transmission < 0.02) break;
+          }
+          p = nextP;
+          velocity = nextV;
+        }
+
+        // Photon sphere bright thin Einstein ring (around critical b = 2.60 -> minR ~ 1.50)
+        float photonRing = exp(-pow((b - 2.66) / 0.16, 2.0)) * (captured ? 0.35 : 0.92);
+        emission += sampleTheme(0.96) * photonRing * 0.65 * transmission;
+
+        // Sharp anti-aliased shadow orb (critical shadow radius ~2.60)
+        float shadowAlpha = captured ? 1.0 : smoothstep(2.65, 2.48, b);
+
+        // Background stardust for non-captured rays
+        vec2 starCell = floor((uv * vec2(126.0, 72.0)) + vec2(uTime * 0.32, 0.0));
+        vec2 starFrac = fract((uv * vec2(126.0, 72.0)) + vec2(uTime * 0.32, 0.0)) - 0.5;
+        float starRand = hash21(starCell);
+        float starDot = step(0.986, starRand) * smoothstep(0.28, 0.04, length(starFrac));
+        float starEnv = 1.0 - smoothstep(0.35, 1.15, length(pixel * vec2(0.55, 0.9)));
+        float starVis = starDot * (1.0 - shadowAlpha) * mix(0.75, starEnv * 0.65, uThemeMode);
+        vec3 starCol = mix(vec3(0.92, 0.95, 1.0), vec3(0.996, 0.953, 0.780), uThemeMode);
+
+        // Edge vignette so hero top & bottom blend seamlessly
+        float edgeMask = smoothstep(0.0, 0.14, uv.y) * smoothstep(1.0, 0.86, uv.y)
+                       * smoothstep(0.0, 0.05, uv.x) * smoothstep(1.0, 0.95, uv.x);
+
+        vec3 mapped = emission / (1.0 + emission * 0.40);
+        float lumGlow = clamp(dot(mapped, vec3(0.32, 0.48, 0.20)) * 1.55 + photonRing * 0.65, 0.0, 1.0);
+        float glowAlpha = max(lumGlow, clamp((1.0 - transmission) * 0.65, 0.0, 1.0));
+        vec3 shadowCol = mix(vec3(0.008, 0.012, 0.024), vec3(0.04, 0.02, 0.008), uThemeMode);
+
+        vec3 rgb = shadowCol * shadowAlpha * transmission + mapped + starCol * starVis * transmission;
+        float alpha = clamp(max(glowAlpha, max(shadowAlpha, starVis)), 0.0, 1.0) * edgeMask;
+
+        fragColor = vec4(rgb * alpha, alpha);
+      }
+    `;
+
+    let bhWebglState = null;
+
+    function destroyBlackHoleWebGL() {
+      if (!bhWebglState) return;
+      try {
+        const { gl, program, buf } = bhWebglState;
+        if (gl && !gl.isContextLost()) {
+          if (buf) gl.deleteBuffer(buf);
+          if (program) gl.deleteProgram(program);
+        }
+      } catch (e) {}
+      bhWebglState = null;
+    }
+
+    function initBlackHoleWebGL(canvas) {
+      if (bhWebglState && bhWebglState.canvas === canvas) return bhWebglState;
+      destroyBlackHoleWebGL();
+
+      let gl = null;
+      try {
+        gl = canvas.getContext("webgl2", {
+          alpha: true,
+          premultipliedAlpha: true,
+          antialias: false,
+          depth: false,
+          stencil: false,
+          powerPreference: "high-performance"
+        });
+      } catch (e) {
+        return null;
+      }
+      if (!gl) return null;
+
+      const compile = (type, src) => {
+        const sh = gl.createShader(type);
+        if (!sh) return null;
+        gl.shaderSource(sh, src);
+        gl.compileShader(sh);
+        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+          gl.deleteShader(sh);
+          return null;
+        }
+        return sh;
+      };
+
+      const vs = compile(gl.VERTEX_SHADER, BH_VERT_SRC);
+      const fs = compile(gl.FRAGMENT_SHADER, BH_FRAG_SRC);
+      if (!vs || !fs) {
+        if (vs) gl.deleteShader(vs);
+        if (fs) gl.deleteShader(fs);
+        return null;
+      }
+
+      const program = gl.createProgram();
+      gl.attachShader(program, vs);
+      gl.attachShader(program, fs);
+      gl.linkProgram(program);
+      gl.deleteShader(vs);
+      gl.deleteShader(fs);
+
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        gl.deleteProgram(program);
+        return null;
+      }
+
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+        -1, -1,  1, -1, -1,  1,
+        -1,  1,  1, -1,  1,  1
+      ]), gl.STATIC_DRAW);
+
+      const posLoc = gl.getAttribLocation(program, "aPos");
+      const uResLoc = gl.getUniformLocation(program, "uRes");
+      const uTimeLoc = gl.getUniformLocation(program, "uTime");
+      const uThemeLoc = gl.getUniformLocation(program, "uThemeMode");
+
+      bhWebglState = { canvas, gl, program, buf, posLoc, uResLoc, uTimeLoc, uThemeLoc, failed: false };
+      return bhWebglState;
+    }
+
+    function updateBlackHoleTheme() {
+      if (activePanel === "panel-home" && homeStep === "launcher") {
+        drawBlackHoleFrame(bhPhase);
+      }
+    }
+
+    function drawBlackHole2D(canvas, stage, phase) {
+      stage.classList.remove("is-webgl2");
       const w = stage.clientWidth || 390;
-      const h = stage.clientHeight || 218;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const h = stage.clientHeight || 194;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
         canvas.width = Math.round(w * dpr);
         canvas.height = Math.round(h * dpr);
@@ -4354,39 +5237,41 @@
       ctx.clearRect(0, 0, w, h);
 
       const isLight = htmlEl.getAttribute("data-theme") === "light";
-      const rgb = isLight ? "15, 23, 42" : "255, 255, 255";
+      // Dual-theme palette: Monochrome Platinum (Dark) vs Gargantua Gold (Light)
+      const rgbPrimary = isLight ? "245, 158, 11" : "255, 255, 255";
+      const rgbDeep    = isLight ? "146, 64, 14" : "226, 232, 240";
+      const rgbCream   = isLight ? "254, 243, 199" : "255, 255, 255";
       const cx = w * 0.5;
       const cy = h * 0.43;
-      const bhR = w >= 768 ? 45 : 39;
-      const tilt = -0.26;
+      const bhR = w >= 768 ? 44 : 38;
+      const tilt = -0.245;
       const cosT = Math.cos(tilt);
       const sinT = Math.sin(tilt);
 
-      // 1. Cosmic Stars / Stardust
+      // 1. Cosmic Stars / Warm Stardust
       for (let i = 0; i < BH_STARS.length; i++) {
         const s = BH_STARS[i];
         const x = ((s.rx + phase * s.speed) % 1) * w;
         const y = s.ry * h * 0.92;
         const twinkle = 0.6 + 0.4 * Math.sin(phase * 0.03 + s.phase);
-        ctx.fillStyle = `rgba(${rgb}, ${(s.baseAlpha * twinkle).toFixed(3)})`;
+        ctx.fillStyle = `rgba(${rgbCream}, ${(s.baseAlpha * twinkle * (isLight ? 0.72 : 1)).toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(x, y, s.size, 0, Math.PI * 2);
         ctx.fill();
       }
 
       // 2. Outer Diffuse Corona
-      if (!isLight) ctx.globalCompositeOperation = "lighter";
+      ctx.globalCompositeOperation = "lighter";
       const haloGrad = ctx.createRadialGradient(cx, cy, bhR * 0.85, cx, cy, bhR * 3.1);
-      haloGrad.addColorStop(0, `rgba(${rgb}, ${isLight ? 0.16 : 0.36})`);
-      haloGrad.addColorStop(0.45, `rgba(${rgb}, ${isLight ? 0.06 : 0.12})`);
-      haloGrad.addColorStop(1, `rgba(${rgb}, 0)`);
+      haloGrad.addColorStop(0, `rgba(${rgbPrimary}, ${isLight ? 0.36 : 0.36})`);
+      haloGrad.addColorStop(0.45, `rgba(${rgbDeep}, ${isLight ? 0.16 : 0.12})`);
+      haloGrad.addColorStop(1, `rgba(${rgbPrimary}, 0)`);
       ctx.fillStyle = haloGrad;
       ctx.beginPath();
       ctx.arc(cx, cy, bhR * 3.1, 0, Math.PI * 2);
       ctx.fill();
       ctx.globalCompositeOperation = "source-over";
 
-      // Helper for back/front disk particles
       const drawDiskHalf = (frontHalf) => {
         for (let i = 0; i < BH_DISK_POINTS.length; i++) {
           const p = BH_DISK_POINTS[i];
@@ -4401,72 +5286,68 @@
           const px = cx + lx * cosT - ly * sinT;
           const py = cy + lx * sinT + ly * cosT;
 
-          ctx.fillStyle = `rgba(${rgb}, ${(p.alpha * (frontHalf ? 0.98 : 0.50)).toFixed(3)})`;
+          const rgbUse = (i % 3 === 0) ? rgbCream : rgbPrimary;
+          ctx.fillStyle = `rgba(${rgbUse}, ${(p.alpha * (frontHalf ? 0.98 : 0.52)).toFixed(3)})`;
           ctx.beginPath();
           ctx.arc(px, py, p.size, 0, Math.PI * 2);
           ctx.fill();
         }
       };
 
-      // 3. Back Accretion Disk + Gravitational Lensing Upper Arc
+      // 3. Back Disk + Gravitational Lensing Upper Arc
       drawDiskHalf(false);
       ctx.save();
       ctx.translate(cx, cy);
       ctx.rotate(tilt);
-      ctx.strokeStyle = `rgba(${rgb}, ${isLight ? 0.48 : 0.85})`;
+      ctx.strokeStyle = `rgba(${rgbCream}, ${isLight ? 0.78 : 0.85})`;
       ctx.lineWidth = 3;
-      if (!isLight) {
-        ctx.shadowColor = "rgba(255, 255, 255, 0.85)";
-        ctx.shadowBlur = 14;
-      }
+      ctx.shadowColor = `rgba(${rgbPrimary}, 0.85)`;
+      ctx.shadowBlur = 14;
       ctx.beginPath();
       ctx.arc(0, 0, bhR * 1.18, Math.PI * 1.02, Math.PI * 1.98);
       ctx.stroke();
-      ctx.strokeStyle = `rgba(${rgb}, ${isLight ? 0.22 : 0.42})`;
+      ctx.strokeStyle = `rgba(${rgbDeep}, ${isLight ? 0.48 : 0.42})`;
       ctx.lineWidth = 1.6;
       ctx.beginPath();
       ctx.arc(0, 0, bhR * 1.38, Math.PI * 1.08, Math.PI * 1.92);
       ctx.stroke();
       ctx.restore();
 
-      // 4. Event Horizon Pitch-Black Sphere Mask
+      // 4. Event Horizon Sphere Mask
       ctx.save();
       ctx.beginPath();
       ctx.arc(cx, cy, bhR, 0, Math.PI * 2);
-      ctx.fillStyle = isLight ? "#0f172a" : "#020306";
+      ctx.fillStyle = isLight ? "#0b0603" : "#020306";
       ctx.fill();
       ctx.lineWidth = 2.2;
-      ctx.strokeStyle = isLight ? "rgba(255, 255, 255, 0.95)" : "rgba(255, 255, 255, 0.96)";
-      if (!isLight) {
-        ctx.shadowColor = "rgba(255, 255, 255, 0.9)";
-        ctx.shadowBlur = 18;
-      }
+      ctx.strokeStyle = isLight ? "rgba(254, 243, 199, 0.95)" : "rgba(255, 255, 255, 0.96)";
+      ctx.shadowColor = `rgba(${rgbPrimary}, 0.9)`;
+      ctx.shadowBlur = 18;
       ctx.stroke();
       ctx.restore();
 
-      // 5. Front Forward Sweeping Accretion Beam + Right Rim Specular Flare
+      // 5. Front Forward Sweeping Accretion Beam + Right Rim Flare
       ctx.save();
       ctx.translate(cx, cy);
       ctx.rotate(tilt);
-      if (!isLight) ctx.globalCompositeOperation = "lighter";
+      ctx.globalCompositeOperation = "lighter";
       const beamGrad = ctx.createLinearGradient(-bhR * 3.1, 0, bhR * 3.1, 0);
-      beamGrad.addColorStop(0, `rgba(${rgb}, 0)`);
-      beamGrad.addColorStop(0.22, `rgba(${rgb}, ${isLight ? 0.36 : 0.56})`);
-      beamGrad.addColorStop(0.5, `rgba(${rgb}, ${isLight ? 0.82 : 0.98})`);
-      beamGrad.addColorStop(0.76, `rgba(${rgb}, ${isLight ? 0.46 : 0.85})`);
-      beamGrad.addColorStop(1, `rgba(${rgb}, 0)`);
+      beamGrad.addColorStop(0, `rgba(${rgbDeep}, 0)`);
+      beamGrad.addColorStop(0.22, `rgba(${rgbPrimary}, ${isLight ? 0.56 : 0.56})`);
+      beamGrad.addColorStop(0.5, `rgba(${rgbCream}, ${isLight ? 0.96 : 0.98})`);
+      beamGrad.addColorStop(0.76, `rgba(${rgbPrimary}, ${isLight ? 0.82 : 0.85})`);
+      beamGrad.addColorStop(1, `rgba(${rgbDeep}, 0)`);
       ctx.strokeStyle = beamGrad;
       ctx.lineWidth = 4;
       ctx.beginPath();
       ctx.ellipse(0, 2, bhR * 2.85, bhR * 0.27, 0, 0.05, Math.PI - 0.05);
       ctx.stroke();
 
-      // Specular photon flare on right horizon edge (matches Interstellar mockup)
       const flareX = bhR * 0.96;
       const flareGrad = ctx.createRadialGradient(flareX, -2, 0, flareX, -2, bhR * 0.85);
-      flareGrad.addColorStop(0, `rgba(${rgb}, ${isLight ? 0.42 : 0.86})`);
-      flareGrad.addColorStop(0.45, `rgba(${rgb}, ${isLight ? 0.14 : 0.28})`);
-      flareGrad.addColorStop(1, `rgba(${rgb}, 0)`);
+      flareGrad.addColorStop(0, `rgba(${rgbCream}, ${isLight ? 0.88 : 0.86})`);
+      flareGrad.addColorStop(0.45, `rgba(${rgbPrimary}, ${isLight ? 0.34 : 0.28})`);
+      flareGrad.addColorStop(1, `rgba(${rgbDeep}, 0)`);
       ctx.fillStyle = flareGrad;
       ctx.beginPath();
       ctx.arc(flareX, -2, bhR * 0.85, 0, Math.PI * 2);
@@ -4474,6 +5355,48 @@
       ctx.restore();
 
       drawDiskHalf(true);
+    }
+
+    function drawBlackHoleFrame(phase = bhPhase) {
+      const canvas = document.getElementById("blackHoleCanvas");
+      if (!canvas) return;
+      const stage = canvas.parentElement;
+      if (!stage) return;
+
+      const glState = initBlackHoleWebGL(canvas);
+      if (glState && !glState.failed && !glState.gl.isContextLost()) {
+        const w = stage.clientWidth || 390;
+        const h = stage.clientHeight || 194;
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        const targetW = Math.max(1, Math.round(w * dpr));
+        const targetH = Math.max(1, Math.round(h * dpr));
+        if (canvas.width !== targetW || canvas.height !== targetH) {
+          canvas.width = targetW;
+          canvas.height = targetH;
+        }
+
+        const { gl, program, buf, posLoc, uResLoc, uTimeLoc, uThemeLoc } = glState;
+        const isLight = htmlEl.getAttribute("data-theme") === "light";
+
+        stage.classList.add("is-webgl2");
+        gl.viewport(0, 0, targetW, targetH);
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.useProgram(program);
+
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.enableVertexAttribArray(posLoc);
+        gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+        gl.uniform2f(uResLoc, targetW, targetH);
+        gl.uniform1f(uTimeLoc, phase * 0.014);
+        gl.uniform1f(uThemeLoc, isLight ? 1.0 : 0.0);
+
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+        return;
+      }
+
+      drawBlackHole2D(canvas, stage, phase);
     }
 
     function stopBlackHoleLoop() {
@@ -4572,8 +5495,8 @@
       const elapsedMin = startedAt ? Math.max(1, Math.round((Date.now() - startedAt) / 60000)) : 1;
 
       const allEx = [
-        ...WORKOUT_DAYS[dayNum].exercises.map(ex => ({ ex, allowDeload: true })),
-        ...getEmbeddedNeckExercises(dayNum).map(ex => ({ ex, allowDeload: false }))
+        ...WORKOUT_DAYS[dayNum].exercises.map(ex => ({ ex: getEffectiveExercise(ex), allowDeload: true })),
+        ...getEmbeddedNeckExercises(dayNum).map(ex => ({ ex: getEffectiveExercise(ex), allowDeload: false }))
       ];
 
       let totalVolume = 0;
@@ -4581,7 +5504,7 @@
 
       allEx.forEach(({ ex, allowDeload }) => {
         const count = getTargetSetCount(ex, cycleWeek, allowDeload);
-        const sets = getExerciseSets(ex.id, count);
+        const sets = getExerciseSets(ex, count);
         let currBestW = 0;
 
         sets.forEach(s => {
@@ -4595,8 +5518,12 @@
 
         if (currBestW > 0) {
           let prevBestW = 0;
+          const logKey = getVariantLogKey(ex);
           for (let wIdx = 1; wIdx < cycleWeek; wIdx++) {
-            const pArr = exerciseLogs[getWeekKey(wIdx)] && exerciseLogs[getWeekKey(wIdx)][ex.id];
+            const pWk = exerciseLogs[getWeekKey(wIdx)] || {};
+            const pArr = Array.isArray(pWk[logKey])
+              ? pWk[logKey]
+              : (!ex.isSwapped && Array.isArray(pWk[ex.id]) ? pWk[ex.id] : null);
             if (Array.isArray(pArr)) {
               pArr.forEach(ps => {
                 const pw = parseFloat((ps.weight || "").replace(",", "."));
@@ -4677,7 +5604,7 @@
       if (!found) return;
       const { ex, dayNum } = found;
       const targetSets = getTargetSetCount(ex, cycleWeek, allowDeload);
-      const sets = getExerciseSets(exId, targetSets);
+      const sets = getExerciseSets(ex, targetSets);
       const hitTop = hasHitDoubleProgression(ex, sets);
 
       const hintWrap = document.querySelector(`[data-prog-hint-wrap="${exId}"]`);
@@ -4743,14 +5670,17 @@
 
       const targetSets = getTargetSetCount(found.ex, cycleWeek, found.allowDeload);
       const wkKey = getWeekKey();
+      const logKey = getVariantLogKey(found.ex);
       if (!exerciseLogs[wkKey]) exerciseLogs[wkKey] = {};
-      exerciseLogs[wkKey][exId] = getExerciseSets(exId, targetSets);
-      exerciseLogs[wkKey][exId][idx][field] = target.value;
+      const sets = getExerciseSets(found.ex, targetSets);
+      sets[idx][field] = target.value;
+      exerciseLogs[wkKey][logKey] = sets;
       saveStore("hp_v6_logs", exerciseLogs);
       updateExerciseVisualState(exId, found.allowDeload);
     }
 
     function handleSetCheck(target) {
+      unlockAudioContext();
       const exId = target.dataset.setCheckEx;
       const idx = Number(target.dataset.setCheckIdx);
       const restSec = Number(target.dataset.restSecAuto);
@@ -4760,11 +5690,16 @@
 
       const targetSets = getTargetSetCount(found.ex, cycleWeek, found.allowDeload);
       const wkKey = getWeekKey();
+      const logKey = getVariantLogKey(found.ex);
       if (!exerciseLogs[wkKey]) exerciseLogs[wkKey] = {};
-      const sets = getExerciseSets(exId, targetSets);
+      const sets = getExerciseSets(found.ex, targetSets);
       sets[idx].done = target.checked;
-      exerciseLogs[wkKey][exId] = sets;
+      exerciseLogs[wkKey][logKey] = sets;
       saveStore("hp_v6_logs", exerciseLogs);
+
+      const wkSlotDone = getWeekSlotDone();
+      wkSlotDone[exId] = sets.map(s => !!s.done);
+      saveStore("hp_v6_slot_done", slotDoneMap);
 
       const row = target.closest(".set-row");
       if (row) row.classList.toggle("set-done", target.checked);
@@ -4788,11 +5723,16 @@
 
       const targetSets = getTargetSetCount(found.ex, cycleWeek, found.allowDeload);
       const wkKey = getWeekKey();
+      const logKey = getVariantLogKey(found.ex);
       if (!exerciseLogs[wkKey]) exerciseLogs[wkKey] = {};
-      const sets = getExerciseSets(exId, targetSets);
+      const sets = getExerciseSets(found.ex, targetSets);
       sets.forEach(s => { s.done = target.checked; });
-      exerciseLogs[wkKey][exId] = sets;
+      exerciseLogs[wkKey][logKey] = sets;
       saveStore("hp_v6_logs", exerciseLogs);
+
+      const wkSlotDone = getWeekSlotDone();
+      wkSlotDone[exId] = sets.map(() => target.checked);
+      saveStore("hp_v6_slot_done", slotDoneMap);
 
       const wkChecked = getWeekChecked();
       wkChecked[exId] = target.checked;
@@ -4874,6 +5814,12 @@
         return;
       }
 
+      const swapBtn = e.target.closest("[data-swap-ex]");
+      if (swapBtn) {
+        swapExerciseVariant(swapBtn.dataset.swapEx, Number(swapBtn.dataset.swapAltIdx));
+        return;
+      }
+
       const busyBtn = e.target.closest("[data-busy-toggle]");
       if (busyBtn) {
         const exId = busyBtn.dataset.busyToggle;
@@ -4899,11 +5845,16 @@
       if (resetBtn) {
         const dayNum = Number(resetBtn.dataset.resetDay);
         const wkChecked = getWeekChecked();
+        const wkSlotDone = getWeekSlotDone();
         const wkWarmups = getWeekWarmupChecked();
         const wkKey = getWeekKey();
         getDayAllExercises(dayNum).forEach(ex => {
           delete wkChecked[ex.id];
-          if (exerciseLogs[wkKey]) delete exerciseLogs[wkKey][ex.id];
+          delete wkSlotDone[ex.id];
+          if (exerciseLogs[wkKey]) {
+            delete exerciseLogs[wkKey][getVariantLogKey(ex)];
+            delete exerciseLogs[wkKey][ex.id];
+          }
         });
         WORKOUT_DAYS[dayNum].warmups.forEach(wKey => {
           WARMUP_ROUTINES[wKey].steps.forEach((_, idx) => {
@@ -4912,6 +5863,7 @@
         });
         delete summaryShown[`${wkKey}_d${dayNum}`];
         saveStore("hp_v6_checked", checkedMap);
+        saveStore("hp_v6_slot_done", slotDoneMap);
         saveStore("hp_v6_logs", exerciseLogs);
         saveStore("hp_v6_warmup_checked", warmupCheckedMap);
         saveStore("hp_v6_summary_shown", summaryShown);
@@ -5015,6 +5967,11 @@
 
     const neckListEl = document.getElementById("neckList");
     neckListEl.addEventListener("click", (e) => {
+      const swapBtn = e.target.closest("[data-swap-ex]");
+      if (swapBtn) {
+        swapExerciseVariant(swapBtn.dataset.swapEx, Number(swapBtn.dataset.swapAltIdx));
+        return;
+      }
       const busyBtn = e.target.closest("[data-busy-toggle]");
       if (busyBtn) {
         const exId = busyBtn.dataset.busyToggle;
@@ -5124,9 +6081,26 @@
 
     function getAllExercisesOptions() {
       const groups = [];
+      const seenKeys = new Set();
       for (const dayNum of [1, 2, 3, 4, 5]) {
         const d = WORKOUT_DAYS[dayNum];
-        groups.push({ label: `${d.dayNameAr} · ${d.shortEn}`, list: getDayAllExercises(dayNum) });
+        const list = [];
+        getDayBaseExercises(dayNum).forEach(baseEx => {
+          const eff = getEffectiveExercise(baseEx, cycleWeek);
+          const effKey = getVariantLogKey(eff);
+          if (!seenKeys.has(effKey)) {
+            seenKeys.add(effKey);
+            list.push({ key: effKey, legacyId: eff.isSwapped ? null : baseEx.id, en: eff.en, muscle: eff.muscle });
+          }
+          if (eff.isSwapped) {
+            const origKey = getVariantLogKey(baseEx);
+            if (!seenKeys.has(origKey)) {
+              seenKeys.add(origKey);
+              list.push({ key: origKey, legacyId: baseEx.id, en: baseEx.en, muscle: baseEx.muscle });
+            }
+          }
+        });
+        groups.push({ label: `${d.dayNameAr} · ${d.shortEn}`, list });
       }
       return groups;
     }
@@ -5134,19 +6108,35 @@
     function renderProgressDashboard() {
       const root = document.getElementById("progressRoot");
       const groups = getAllExercisesOptions();
+      const flatOpts = groups.flatMap(g => g.list);
 
-      // Auto-select first exercise with logged weight if current has none
-      const hasAnyDataFor = (exId) => {
+      // Normalize legacy exId selection -> variant log key if needed
+      if (!progressSelectedEx.startsWith("var:")) {
+        const found = findExerciseById(progressSelectedEx);
+        progressSelectedEx = found ? getVariantLogKey(found.ex) : (flatOpts[0] ? flatOpts[0].key : "var:incline dumbbell press");
+      }
+
+      const getArrForOptionInWeek = (opt, w) => {
+        const wkLogs = exerciseLogs[getWeekKey(w)] || {};
+        if (Array.isArray(wkLogs[opt.key])) return wkLogs[opt.key];
+        if (opt.legacyId && Array.isArray(wkLogs[opt.legacyId])) return wkLogs[opt.legacyId];
+        return null;
+      };
+
+      const hasAnyDataFor = (opt) => {
         for (let w = 1; w <= 6; w++) {
-          const arr = exerciseLogs[getWeekKey(w)] && exerciseLogs[getWeekKey(w)][exId];
+          const arr = getArrForOptionInWeek(opt, w);
           if (Array.isArray(arr) && arr.some(s => parseFloat((s.weight || "").replace(",", ".")) > 0)) return true;
         }
         return false;
       };
-      if (!hasAnyDataFor(progressSelectedEx)) {
-        for (const g of groups) {
-          const found = g.list.find(e => hasAnyDataFor(e.id));
-          if (found) { progressSelectedEx = found.id; break; }
+
+      let selectedOpt = flatOpts.find(o => o.key === progressSelectedEx) || flatOpts[0];
+      if (selectedOpt && !hasAnyDataFor(selectedOpt)) {
+        const withData = flatOpts.find(o => hasAnyDataFor(o));
+        if (withData) {
+          selectedOpt = withData;
+          progressSelectedEx = withData.key;
         }
       }
 
@@ -5156,7 +6146,7 @@
       let currentWeekVol = 0;
 
       for (let w = 1; w <= 6; w++) {
-        const arr = exerciseLogs[getWeekKey(w)] && exerciseLogs[getWeekKey(w)][progressSelectedEx];
+        const arr = selectedOpt ? getArrForOptionInWeek(selectedOpt, w) : null;
         let maxW = null;
         let maxE1rm = null;
         let wkVol = 0;
@@ -5183,7 +6173,7 @@
 
       const optionsHtml = groups.map(g => `
         <optgroup label="${g.label}">
-          ${g.list.map(ex => `<option value="${ex.id}" ${ex.id === progressSelectedEx ? "selected" : ""}>${ex.en} (${ex.muscle})</option>`).join("")}
+          ${g.list.map(opt => `<option value="${opt.key}" ${opt.key === progressSelectedEx ? "selected" : ""}>${opt.en} (${opt.muscle})</option>`).join("")}
         </optgroup>
       `).join("");
 
@@ -5731,9 +6721,12 @@
           cycleWeek = Math.min(6, Math.max(1, Number(loadStore("hp_v6_week", 1)) || 1));
           exerciseLogs = normalizeLogs(loadStore("hp_v6_logs", {}));
           checkedMap = normalizeWeekMap(loadStore("hp_v6_checked", {}));
+          slotDoneMap = normalizeWeekMap(loadStore("hp_v6_slot_done", {}));
+          exerciseSwaps = normalizeWeekMap(loadStore("hp_v6_swaps", {}));
           warmupCheckedMap = normalizeWeekMap(loadStore("hp_v6_warmup_checked", {}));
           wristCheckin = loadStore("hp_v6_wrist_log", { lastStatus: null, lastDay: null, lastScale: null, byDay: {} });
           autoTimerEnabled = loadStore("hp_v6_auto_timer", true) !== false;
+          timerSoundEnabled = loadStore("hp_v6_timer_sound", true) !== false;
           mealState = loadStore("hp_v6_meal_state", { preset: "A", overrides: {} });
           eatenMeals = loadStore("hp_v6_eaten_meals", {});
           bodyWeightLogs = loadStore("hp_v6_bodyweight", {});
@@ -5744,6 +6737,8 @@
 
           renderWeekStepper();
           renderAutoTimerBtn();
+          renderTimerSoundBtn();
+          syncFloatingTimerUI();
           renderHomeFlow();
           renderProgressDashboard();
           renderNeckSection();

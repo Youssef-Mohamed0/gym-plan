@@ -2743,6 +2743,185 @@
       margin: 14px 0 4px;
     }
 
+    /* Calisthenics Finisher Card + Pull-Up Milestone Tracker */
+    .calisthenics-card {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px dashed var(--primary-border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      margin: 14px 0 4px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    [data-theme="light"] .calisthenics-card {
+      background: var(--surface-solid);
+      border-color: var(--primary-border);
+      box-shadow: 0 8px 24px rgba(180, 83, 9, 0.08);
+    }
+
+    .cal-head-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--text);
+      font-family: inherit;
+      text-align: start;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cal-head-title {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .cal-head-sub {
+      font-size: 0.79rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .cal-head-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .cal-body {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      animation: viewEnter 0.18s ease;
+    }
+
+    .cal-body[hidden] {
+      display: none !important;
+    }
+
+    .pullup-milestone-box {
+      background: var(--surface-2);
+      border: 1px solid var(--primary-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .pullup-milestone-box.unlocked {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      box-shadow: var(--glow);
+    }
+
+    .pullup-milestone-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pullup-milestone-bar {
+      height: 7px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .pullup-milestone-fill {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .cal-item-row {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .cal-item-row.done {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary-soft) 45%, var(--surface-2));
+    }
+
+    .cal-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+    }
+
+    .cal-check-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      min-height: 36px;
+      flex: 1 1 195px;
+      min-width: 0;
+    }
+
+    .cal-check-wrap input {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .cal-log-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cal-log-input {
+      flex: 1;
+      min-width: 140px;
+      min-height: 38px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text);
+      font-family: 'Inter', 'Cairo', system-ui, sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      direction: ltr;
+    }
+
+    .cal-log-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
     .btn-finish-fire {
       width: 100%;
       min-height: 54px;
@@ -3121,7 +3300,7 @@
           <h2 class="card-title">تمارين الرقبة والفك (مدمجة في يوم 2 ويوم 4 + <span class="ltr">Chin Tuck</span> يوميًا)</h2>
           <span class="card-sub ltr">Neck &amp; Jaw</span>
         </div>
-        <p style="font-size:0.9rem; color:var(--muted); margin-top:0;">ابدأ بمقاومة خفيفة جدًا أول 2–3 أسابيع وزوّد تدريجيًا. <strong>وقّف فورًا</strong> لو حسيت بدوخة أو تنميل أو ألم حاد.</p>
+        <p style="font-size:0.9rem; color:var(--muted); margin-top:0;">ابدأ بمقاومة خفيفة جدًا أول 2–3 أسابيع وزوّد تدريجيًا — <strong>الوضعيات الـ 3:</strong> نايم على ضهرك = <span class="ltr">Curl</span> · نايم على بطنك = <span class="ltr">Extension</span> · نايم على جنبك = <span class="ltr">Side Flexion</span>. <strong>وقّف فورًا</strong> لو حسيت بدوخة أو تنميل أو ألم حاد.</p>
         <div class="ex-list" id="neckList"></div>
         <div class="callout callout-ember" style="margin-top:14px;">
           <strong>الفك (خليك واقعي):</strong> حدّة الفك تعتمد أساسًا على العظم ونسبة الدهون ووضع الرقبة. مضغ لبان قاسي ~10 دقائق (3–4 أيام/أسبوع) كافي؛ ولو ظهر طقطقة أو ألم أو صداع وقّف فورًا وابعد عن أجهزة تمرين الفك.
@@ -3720,23 +3899,35 @@
       }
     };
 
+    const NECK_VIDEOS_SET = [
+      { label: "▶ شرح عربي أساسي", url: "https://www.youtube.com/watch?v=2_RPQ3d-qFA", cls: "vid-ar" },
+      { label: "▶ الـ 3 تمارين بالتفصيل - عربي", url: "https://www.youtube.com/watch?v=RIv-YI-8hbk", cls: "vid-yt" },
+      { label: "▶ المرجع العلمي - Jeff Nippard", url: "https://www.youtube.com/watch?v=gimeRpdqWQw", cls: "vid-yt" }
+    ];
+
+    const CHIN_TUCK_VIDEOS_SET = [
+      { label: "▶ شرح عربي أساسي", url: "https://www.youtube.com/watch?v=u4cErwcJF8M", cls: "vid-ar" },
+      { label: "▶ أخطاء شائعة - عربي", url: "https://www.youtube.com/watch?v=oX8e6d_HBgQ", cls: "vid-yt" },
+      { label: "▶ شرح سريع - إنجليزي", url: "https://www.youtube.com/watch?v=3ctIwvT823s", cls: "vid-yt" }
+    ];
+
     const EMBEDDED_NECK_TEMPLATES = [
       {
-        suffix: "n1", en: "Neck Flexion (band / light plate)", muscle: "رقبة أمامية", type: "yt", url: "https://www.youtube.com/watch?v=gimeRpdqWQw", arUrl: "https://www.youtube.com/watch?v=K1pvMt0kJFI", work: "2 × 12–20", workSets: 2, reps: "12–20", topReps: 20, rest: "60s", restSec: 60, cue: "يوم 2 و 4. ابدأ بدون وزن أو بباند خفيف جدًا.",
+        suffix: "n1", en: "Neck Flexion (Curl · نايم على ضهرك)", muscle: "رقبة أمامية", type: "yt", url: "https://www.youtube.com/watch?v=2_RPQ3d-qFA", videoSet: NECK_VIDEOS_SET, work: "2 × 12–20", workSets: 2, reps: "12–20", topReps: 20, rest: "60s", restSec: 60, cue: "نايم على ضهرك (Curl): ارفع الدقن لصدرك ببطء بباند خفيف أو وزن الرأس — يوم 2 و 4.",
         alts: [
           { name: "Bodyweight Supine Neck Flexion", note: "بوزن الرأس فقط على طرف البنش", type: "yt", url: "https://www.youtube.com/results?search_query=supine+bodyweight+neck+flexion" },
           { name: "Hand-Resistance Isometric Hold", note: "مقاومة خفيفة بكف الإيد بدون أجهزة", type: "yt", url: "https://www.youtube.com/results?search_query=isometric+neck+flexion+hand+resistance" }
         ]
       },
       {
-        suffix: "n2", en: "Neck Extension", muscle: "رقبة خلفية", type: "yt", url: "https://www.youtube.com/watch?v=Qigdv84RfWI", arUrl: "https://www.youtube.com/watch?v=K1pvMt0kJFI", work: "2 × 12–20", workSets: 2, reps: "12–20", topReps: 20, rest: "60s", restSec: 60, cue: "حركة بطيئة، من غير ارتجاع أو عنف.",
+        suffix: "n2", en: "Neck Extension (نايم على بطنك)", muscle: "رقبة خلفية", type: "yt", url: "https://www.youtube.com/watch?v=2_RPQ3d-qFA", videoSet: NECK_VIDEOS_SET, work: "2 × 12–20", workSets: 2, reps: "12–20", topReps: 20, rest: "60s", restSec: 60, cue: "نايم على بطنك (Extension): حركة بطيئة لفوق بدون ارتجاع أو عنف.",
         alts: [
           { name: "Banded Neck Extension", note: "باند مطاطي خفيف حول مؤخرة الرأس", type: "yt", url: "https://www.youtube.com/results?search_query=banded+neck+extension+exercise" },
           { name: "Prone Bodyweight Neck Extension", note: "منبطح على البنش بوزن الرأس فقط", type: "yt", url: "https://www.youtube.com/results?search_query=prone+bodyweight+neck+extension" }
         ]
       },
       {
-        suffix: "n3", en: "Lateral Neck Flexion", muscle: "رقبة جانبية", type: "yt", url: "https://www.youtube.com/watch?v=WtKdTeMZx5E", arUrl: "https://www.youtube.com/watch?v=K1pvMt0kJFI", work: "2 × 12–15 / side", workSets: 2, reps: "12–15", topReps: 15, rest: "60s", restSec: 60, cue: "كل جانب لوحده، بوزن خفيف جدًا.",
+        suffix: "n3", en: "Lateral Neck Flexion (نايم على جنبك)", muscle: "رقبة جانبية", type: "yt", url: "https://www.youtube.com/watch?v=2_RPQ3d-qFA", videoSet: NECK_VIDEOS_SET, work: "2 × 12–15 / side", workSets: 2, reps: "12–15", topReps: 15, rest: "60s", restSec: 60, cue: "نايم على جنبك (Side Flexion): كل جانب لوحده بوزن خفيف جدًا.",
         alts: [
           { name: "Side-Lying Bodyweight Neck Flexion", note: "بوزن الرأس على الجانب بدون طارة", type: "yt", url: "https://www.youtube.com/results?search_query=side+lying+neck+flexion+exercise" },
           { name: "Isometric Side Hand Resistance", note: "ثبات 5 ثواني لكل جانب", type: "yt", url: "https://www.youtube.com/results?search_query=isometric+lateral+neck+hold" }
@@ -3757,12 +3948,171 @@
       { ...EMBEDDED_NECK_TEMPLATES[1], id: "n2" },
       { ...EMBEDDED_NECK_TEMPLATES[2], id: "n3" },
       {
-        id: "n4", en: "Chin Tuck", muscle: "وضع الرقبة والرأس", type: "yt", url: "https://www.youtube.com/watch?v=gIBoxQ6AlS0", arUrl: "https://www.youtube.com/watch?v=-Iz57PoU4RI", work: "2 × 10 (5s hold)", workSets: 2, reps: "10", topReps: 10, rest: "30s", restSec: 30, cue: "كل يوم؛ بيصلّح وضع الرأس للأمام.",
+        id: "n4", en: "Chin Tuck", muscle: "وضع الرقبة والرأس", type: "yt", url: "https://www.youtube.com/watch?v=u4cErwcJF8M", videoSet: CHIN_TUCK_VIDEOS_SET, work: "2 × 10 (5s hold)", workSets: 2, reps: "10", topReps: 10, rest: "30s", restSec: 30, cue: "كل يوم؛ بيصلّح وضع الرأس للأمام.",
         alts: [
           { name: "Wall Chin Tuck", note: "اسند ظهرك ورأسك على الحيطة واضغط للخلف 5ث", type: "yt", url: "https://www.youtube.com/results?search_query=wall+chin+tuck+posture+exercise" }
         ]
       }
     ];
+
+    const PULL_UP_VIDEOS_SET = [
+      { cls: "vid-ar", url: "https://www.youtube.com/watch?v=5j2XeUzsc8g", label: "▶ شرح عربي أساسي" },
+      { cls: "vid-yt", url: "https://www.youtube.com/watch?v=X4Wi4f6YZWE", label: "▶ بديل عربي: مسار العقلة" },
+      { cls: "vid-yt", url: "https://www.youtube.com/watch?v=x3NPAxiMRPw", label: "▶ شرح إنجليزي سريع" }
+    ];
+
+    const CALISTHENICS_FINISHERS = {
+      1: {
+        dayBadge: "Push A",
+        subtitle: "ثبات وتوازن على المتوازي وضغط ببطء (معصم محايد)",
+        unlockTrack: null,
+        items: [
+          { id: "cal_d1_1", en: "Parallel Bar Support Hold", spec: "2×25s", placeholder: "مثال: 25s / 25s", cue: "ادفع المتوازي لتحت بأكتاف مفرودة بعيد عن الودان وجسم مشدود بالكامل." },
+          { id: "cal_d1_2", en: "Tempo Push-Ups (on DB Handles)", spec: "2×8–12 · 3s eccentric", placeholder: "مثال: 10 / 9", cue: "امسك مقابض الدمبل لمعصم محايد، وانزل ببطء 3 ثواني كاملين لكل عدة." }
+        ]
+      },
+      2: {
+        dayBadge: "Pull-Up Unlock Track 1",
+        subtitle: "المرحلة الأولى لأول عدة عقلة: تفعيل الكتف والنزول البطيء",
+        unlockTrack: "track1",
+        videos: PULL_UP_VIDEOS_SET,
+        items: [
+          { id: "cal_d2_1", en: "Scapular Pull-Ups", spec: "2×8–10", placeholder: "مثال: 10 / 9", cue: "اتعلق بذراعين مفرودين تماماً واسحب لوحي الكتف لتحت فقط لتنشيط اللاتس والقبضة." },
+          { id: "cal_d2_2", en: "Slow Negative Pull-Ups", spec: "3×3–4 · 5s descent", placeholder: "مثال: 4×5s / 3×5s", cue: "انط لأعلى نقطة (الدقن فوق البار)، وانزل بأبطأ تحكم ممكن (5 ثواني كاملة لكل عدة)." }
+        ]
+      },
+      3: {
+        dayBadge: "Legs A",
+        subtitle: "تقوية القبضة وتخفيف ضغط الفقرات بعد السكوات",
+        unlockTrack: null,
+        items: [
+          { id: "cal_d3_1", en: "Dead Hang", spec: "2×30–45s", placeholder: "مثال: 35s / 40s", cue: "اتعلق على البار بأكتاف نشطة لتقوية الساعدين والقبضة وفرد العمود الفقري." },
+          { id: "cal_d3_2", en: "Hollow Body Hold", spec: "2×20–30s", placeholder: "مثال: 25s / 25s", cue: "ثبّت أسفل الظهر على الأرض تماماً واشدد البطن والأرجل لأقوى جسم متصل." }
+        ]
+      },
+      4: {
+        dayBadge: "Pull-Up Unlock Track 2",
+        subtitle: "المرحلة الثانية لأول عدة عقلة: الثبات العلوي والسحب المائل",
+        unlockTrack: "track2",
+        items: [
+          { id: "cal_d4_1", en: "Top Hold (Chin Over Bar)", spec: "2×10–15s", placeholder: "مثال: 12s / 15s", cue: "اثبت أعلى نقطة والدقن فوق البار مع شد الكتفين للخلف وأسفل بدون شد الرقبة." },
+          { id: "cal_d4_2", en: "Inverted / Australian Rows", spec: "2×8–12", placeholder: "مثال: 12 / 10", cue: "تحت بار منخفض أو Smith Machine، جسم مستقيم تماماً واسحب الصدر حتى يلمس البار." }
+        ]
+      },
+      5: {
+        dayBadge: "Legs B",
+        subtitle: "توازن الرجل الواحدة وقوة الكور المتقدمة",
+        unlockTrack: null,
+        items: [
+          { id: "cal_d5_1", en: "L-Sit Tuck Hold (Parallel Bars)", spec: "2×10–15s", placeholder: "مثال: 15s / 12s", cue: "ادفع المتوازي لتحت وارفـع الركبتين للصدر بأقصى تحكم في أسفل البطن." },
+          { id: "cal_d5_2", en: "Assisted Pistol Squat", spec: "2×6 / leg", placeholder: "مثال: 6+6 / 6+6", cue: "امسك دعامة خفيفة للتوازن وانزل على رجل واحدة بتحكم كامل لكل جنب." }
+        ]
+      }
+    };
+
+    const PULL_UP_MILESTONE_IDS = ["cal_d2_1", "cal_d2_2", "cal_d4_1", "cal_d4_2"];
+
+    function escHtmlText(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function getWeekCalisthenics() {
+      const wkKey = getWeekKey();
+      if (!calisthenicsState.byWeek || typeof calisthenicsState.byWeek !== "object") {
+        calisthenicsState.byWeek = {};
+      }
+      if (!calisthenicsState.byWeek[wkKey] || typeof calisthenicsState.byWeek[wkKey] !== "object") {
+        calisthenicsState.byWeek[wkKey] = {};
+      }
+      return calisthenicsState.byWeek[wkKey];
+    }
+
+    function getPullUpMilestoneProgress() {
+      const wkCal = getWeekCalisthenics();
+      const doneSteps = PULL_UP_MILESTONE_IDS.filter(id => wkCal[id]?.done).length;
+      const unlocked = !!calisthenicsState.pullUpUnlocked;
+      const pct = unlocked ? 100 : Math.round((doneSteps / PULL_UP_MILESTONE_IDS.length) * 100);
+      return { doneSteps, totalSteps: PULL_UP_MILESTONE_IDS.length, unlocked, pct };
+    }
+
+    function renderCalisthenicsFinisherCard(dayNum) {
+      const cfg = CALISTHENICS_FINISHERS[dayNum];
+      if (!cfg) return "";
+      const wkCal = getWeekCalisthenics();
+      const doneCount = cfg.items.filter(item => wkCal[item.id]?.done).length;
+      const isOpen = calisthenicsDrawerOpen[dayNum] !== false;
+      const milestone = getPullUpMilestoneProgress();
+      const isUnlockDay = cfg.unlockTrack === "track1" || cfg.unlockTrack === "track2";
+
+      const milestoneHtml = isUnlockDay || milestone.unlocked || milestone.doneSteps > 0 ? `
+        <div class="pullup-milestone-box ${milestone.unlocked ? "unlocked" : ""}">
+          <div class="pullup-milestone-top">
+            <span style="font-size:0.84rem; font-weight:900; color:var(--text);">🎯 الهدف: أول عدة عقلة كاملة (${milestone.unlocked ? "تم الفتح ✓" : `${milestone.doneSteps}/${milestone.totalSteps} خطوات هذا الأسبوع`})</span>
+            <button type="button" class="btn btn-mini ${milestone.unlocked ? "btn-primary" : "btn-ghost"}" data-pullup-unlock="1" aria-pressed="${milestone.unlocked}">
+              ${milestone.unlocked ? "🏆 تم تحقيق أول عقلة ✓" : "تفعيل عند عمل أول عقلة"}
+            </button>
+          </div>
+          <div class="pullup-milestone-bar" aria-label="تقدم هدف أول عدة عقلة ${milestone.pct}%">
+            <span class="pullup-milestone-fill" style="width: ${milestone.pct}%"></span>
+          </div>
+        </div>
+      ` : "";
+
+      const videosHtml = Array.isArray(cfg.videos) && cfg.videos.length > 0 ? `
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+          ${cfg.videos.map(v => `<a class="vid-btn ${v.cls || "vid-yt"}" style="width:auto; min-height:34px; padding:5px 10px; font-size:0.78rem;" target="_blank" rel="noopener" href="${v.url}">${v.label}</a>`).join("")}
+        </div>
+      ` : "";
+
+      const itemsHtml = cfg.items.map(item => {
+        const entry = wkCal[item.id] || {};
+        const done = !!entry.done;
+        const safeLog = escHtmlText(entry.log || "");
+        return `
+          <div class="cal-item-row ${done ? "done" : ""}" data-cal-row="${item.id}">
+            <div class="cal-item-top">
+              <label class="cal-check-wrap" aria-label="إتمام ${item.en}">
+                <input type="checkbox" data-cal-check="${item.id}" data-cal-day="${dayNum}" ${done ? "checked" : ""}>
+                <span class="ex-name-en ltr">${item.en}</span>
+              </label>
+              <span class="badge badge-work ltr">${item.spec}</span>
+            </div>
+            <p class="ex-cue" style="margin:0;">${item.cue}</p>
+            <div class="cal-log-row">
+              <label for="cal-log-${item.id}" style="font-size:0.78rem; color:var(--muted); font-weight:800;">سجل الثبات / العدات:</label>
+              <input id="cal-log-${item.id}" type="text" class="cal-log-input" data-cal-log="${item.id}" data-cal-day="${dayNum}" value="${safeLog}" placeholder="${item.placeholder}">
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <section class="calisthenics-card" data-calisthenics-card="${dayNum}" aria-label="تحدي قوة الجسم">
+          <button type="button" class="cal-head-btn" data-toggle-calisthenics="${dayNum}" aria-expanded="${isOpen}">
+            <div>
+              <div class="cal-head-title">
+                <span>⚡ تحدي قوة الجسم <span style="unicode-bidi:isolate; display:inline-block;">(<span class="ltr">Calisthenics Finisher</span> · 5 د)</span></span>
+                <span class="badge ltr">${cfg.dayBadge}</span>
+              </div>
+              <div class="cal-head-sub">${cfg.subtitle}</div>
+            </div>
+            <div class="cal-head-meta">
+              <span class="badge ${doneCount === cfg.items.length ? "badge-work" : ""}" data-cal-count="${dayNum}">${doneCount}/${cfg.items.length}</span>
+              <span aria-hidden="true" style="font-weight:900; color:var(--muted);">${isOpen ? "▾" : "◂"}</span>
+            </div>
+          </button>
+          <div class="cal-body" ${isOpen ? "" : "hidden"}>
+            ${milestoneHtml}
+            ${videosHtml}
+            ${itemsHtml}
+          </div>
+        </section>
+      `;
+    }
 
     const MEAL_SWAPS = {
       breakfast: [
@@ -3938,7 +4288,8 @@
       "hp_v6_measurements",
       "hp_v6_session_start",
       "hp_v6_summary_shown",
-      "hp_v6_streak"
+      "hp_v6_streak",
+      "hp_v6_calisthenics"
     ];
 
     function loadStore(key, fallback) {
@@ -3997,6 +4348,17 @@
     let sessionStarts = loadStore("hp_v6_session_start", {});
     let summaryShown = loadStore("hp_v6_summary_shown", {});
     let streakData = normalizeStreak(loadStore("hp_v6_streak", { count: 0, finishedSessions: {} }));
+    let calisthenicsState = normalizeCalisthenicsState(loadStore("hp_v6_calisthenics", {}));
+
+    function normalizeCalisthenicsState(raw) {
+      if (!raw || typeof raw !== "object") {
+        return { byWeek: {}, pullUpUnlocked: false };
+      }
+      return {
+        byWeek: raw.byWeek && typeof raw.byWeek === "object" ? raw.byWeek : {},
+        pullUpUnlocked: !!raw.pullUpUnlocked
+      };
+    }
 
     let activePanel = "panel-home";
     let homeStep = "launcher"; // "launcher" | "warmup" | "workout" | "all"
@@ -4004,6 +4366,7 @@
     let showAllWarmups = false;
     let activeTimelineFocus = {};
     let workoutWarmupDrawerOpen = {};
+    let calisthenicsDrawerOpen = { 1: true, 2: true, 3: true, 4: true, 5: true };
     let timerBarExpanded = false;
     let openSwapDrawers = {};
     let openBusyDrawers = {};
@@ -5045,10 +5408,23 @@
       return { setsHtml, busyHtml };
     }
 
+    function buildExerciseVideoButtons(ex, vidClass, vidLabel) {
+      if (Array.isArray(ex.videoSet) && ex.videoSet.length > 0) {
+        return ex.videoSet.map(v => `
+          <a class="vid-btn ${v.cls || "vid-yt"}" target="_blank" rel="noopener" href="${v.url}">${v.label}</a>
+        `).join("");
+      }
+      return `
+        <a class="vid-btn ${vidClass}" target="_blank" rel="noopener" href="${ex.url}">${vidLabel}</a>
+        ${ex.arUrl ? `<a class="vid-btn vid-ar" target="_blank" rel="noopener" href="${ex.arUrl}">${ex.arLabel || "▶ شرح عربي"}</a>` : ""}
+      `;
+    }
+
     function renderExerciseCard(rawEx, idx, options = {}) {
       const d = buildExerciseCoreData(rawEx, options);
       const { ex, isDone, vidClass, vidLabel, targetSets, prevWeekSummary, hitTop, livePR, hasAlts, showDeloadHint, allowDeload } = d;
       const { setsHtml, busyHtml } = buildSetRowsAndBusyHtml(d);
+      const vidsHtml = buildExerciseVideoButtons(ex, vidClass, vidLabel);
 
       return `
         <div class="ex-item ${isDone ? "done" : ""}" data-ex-id="${ex.id}">
@@ -5079,8 +5455,7 @@
             ${busyHtml}
           </div>
           <div class="ex-actions">
-            <a class="vid-btn ${vidClass}" target="_blank" rel="noopener" href="${ex.url}">${vidLabel}</a>
-            ${ex.arUrl ? `<a class="vid-btn vid-ar" target="_blank" rel="noopener" href="${ex.arUrl}">${ex.arLabel || "▶ شرح عربي"}</a>` : ""}
+            ${vidsHtml}
             ${hasAlts ? `<button type="button" class="btn btn-mini btn-accent" data-busy-toggle="${ex.id}">الجهاز مشغول؟ (بدائل)</button>` : ""}
           </div>
         </div>
@@ -5123,6 +5498,7 @@
       }
 
       const { setsHtml, busyHtml } = buildSetRowsAndBusyHtml(d);
+      const vidsHtml = buildExerciseVideoButtons(ex, vidClass, vidLabel);
       return `
         <div class="tl-node is-active" data-ex-id="${ex.id}">
           <div class="tl-active-card">
@@ -5155,8 +5531,7 @@
             <div class="tl-motiv-bar" data-motiv-cue="${ex.id}">${motivCue}</div>
 
             <div class="ex-actions" style="flex-direction:row; justify-content:flex-start; flex-wrap:wrap; margin-bottom:10px;">
-              <a class="vid-btn ${vidClass}" target="_blank" rel="noopener" href="${ex.url}">${vidLabel}</a>
-              ${ex.arUrl ? `<a class="vid-btn vid-ar" target="_blank" rel="noopener" href="${ex.arUrl}">${ex.arLabel || "▶ شرح عربي"}</a>` : ""}
+              ${vidsHtml}
               ${hasAlts ? `<button type="button" class="btn btn-mini btn-accent" data-busy-toggle="${ex.id}">الجهاز مشغول؟ (بدائل)</button>` : ""}
             </div>
 
@@ -5201,8 +5576,7 @@
               </div>
             </label>
             <div class="daily-item-vids">
-              <a class="vid-btn vid-yt" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=gIBoxQ6AlS0">▶ يوتيوب</a>
-              <a class="vid-btn vid-ar" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=-Iz57PoU4RI">▶ شرح عربي</a>
+              ${CHIN_TUCK_VIDEOS_SET.map(v => `<a class="vid-btn ${v.cls}" target="_blank" rel="noopener" href="${v.url}">${v.label}</a>`).join("")}
             </div>
           </div>
           <div class="daily-item-box ${todayEntry.kegels ? "done" : ""}">
@@ -5551,7 +5925,7 @@
         <div class="tl-section-divider">
           <div>
             <strong style="font-size:0.9rem; color:var(--text);">ختام اليوم: جلسة الرقبة (${dayNum === 2 ? "1" : "2"})</strong>
-            <div style="font-size:0.75rem; color:var(--muted);">مقاومة خفيفة جدًا — وقّف فورًا مع أي دوخة أو تنميل</div>
+            <div style="font-size:0.75rem; color:var(--muted);">نايم على ضهرك = <span class="ltr">Curl</span> · على بطنك = <span class="ltr">Extension</span> · على جنبك = <span class="ltr">Side Flexion</span></div>
           </div>
           <span class="wrist-tag tag-ok ltr">Neck Finisher</span>
         </div>
@@ -5624,6 +5998,8 @@
           ${mainTimelineHtml}
           ${embeddedNeckHtml}
         </div>
+
+        ${renderCalisthenicsFinisherCard(dayNum)}
 
         <div class="finish-workout-wrap">
           <button type="button" class="btn-finish-fire" data-finish-day="${dayNum}">
@@ -6681,6 +7057,23 @@
         return;
       }
 
+      const calToggleBtn = e.target.closest("[data-toggle-calisthenics]");
+      if (calToggleBtn) {
+        const dNum = Number(calToggleBtn.dataset.toggleCalisthenics);
+        calisthenicsDrawerOpen[dNum] = calisthenicsDrawerOpen[dNum] === false;
+        renderHomeFlow();
+        return;
+      }
+
+      const pullUpUnlockBtn = e.target.closest("[data-pullup-unlock]");
+      if (pullUpUnlockBtn) {
+        calisthenicsState.pullUpUnlocked = !calisthenicsState.pullUpUnlocked;
+        saveStore("hp_v6_calisthenics", calisthenicsState);
+        renderHomeFlow();
+        showToast(calisthenicsState.pullUpUnlocked ? "عاش يا بطل! تم تسجيل فتح أول عدة عقلة 🔥" : "تم إلغاء تفعيل شارة العقلة");
+        return;
+      }
+
       const finishBtn = e.target.closest("[data-finish-day]");
       if (finishBtn) {
         finishWorkoutAndCelebrate(Number(finishBtn.dataset.finishDay));
@@ -6734,12 +7127,18 @@
             delete wkWarmups[`wu_d${dayNum}_${wKey}_${idx}`];
           });
         });
+        const wkCal = getWeekCalisthenics();
+        const calCfg = CALISTHENICS_FINISHERS[dayNum];
+        if (calCfg && Array.isArray(calCfg.items)) {
+          calCfg.items.forEach(item => delete wkCal[item.id]);
+        }
         delete summaryShown[`${wkKey}_d${dayNum}`];
         delete activeTimelineFocus[dayNum];
         saveStore("hp_v6_checked", checkedMap);
         saveStore("hp_v6_slot_done", slotDoneMap);
         saveStore("hp_v6_logs", exerciseLogs);
         saveStore("hp_v6_warmup_checked", warmupCheckedMap);
+        saveStore("hp_v6_calisthenics", calisthenicsState);
         saveStore("hp_v6_summary_shown", summaryShown);
         renderHomeFlow();
         showToast(`تمت إعادة ضبط اليوم ${dayNum} (الأسبوع ${cycleWeek})`);
@@ -6823,11 +7222,47 @@
         saveStore("hp_v6_warmup_checked", warmupCheckedMap);
         renderHomeFlow();
       }
+      if (e.target.matches("[data-cal-check]")) {
+        const itemId = e.target.dataset.calCheck;
+        const wkCal = getWeekCalisthenics();
+        const prev = wkCal[itemId] && typeof wkCal[itemId] === "object" ? wkCal[itemId] : {};
+        wkCal[itemId] = { done: e.target.checked, log: prev.log || "" };
+        saveStore("hp_v6_calisthenics", calisthenicsState);
+        const calRow = e.target.closest("[data-cal-row]");
+        if (calRow) calRow.classList.toggle("done", e.target.checked);
+        const dayNum = Number(e.target.dataset.calDay);
+        const cfg = CALISTHENICS_FINISHERS[dayNum];
+        if (cfg) {
+          const doneCount = cfg.items.filter(it => wkCal[it.id]?.done).length;
+          const cntEl = homeFlowRoot.querySelector(`[data-cal-count="${dayNum}"]`);
+          if (cntEl) {
+            cntEl.textContent = `${doneCount}/${cfg.items.length}`;
+            cntEl.classList.toggle("badge-work", doneCount === cfg.items.length);
+          }
+        }
+        const milestoneBox = homeFlowRoot.querySelector(".pullup-milestone-box");
+        if (milestoneBox) {
+          const m = getPullUpMilestoneProgress();
+          const fill = milestoneBox.querySelector(".pullup-milestone-fill");
+          if (fill) fill.style.width = `${m.pct}%`;
+          const labelSpan = milestoneBox.querySelector(".pullup-milestone-top span");
+          if (labelSpan && !m.unlocked) {
+            labelSpan.textContent = `🎯 الهدف: أول عدة عقلة كاملة (${m.doneSteps}/${m.totalSteps} خطوات هذا الأسبوع)`;
+          }
+        }
+      }
     });
 
     homeFlowRoot.addEventListener("input", (e) => {
       if (e.target.matches("[data-set-ex]")) {
         handleSetInput(e.target);
+      }
+      if (e.target.matches("[data-cal-log]")) {
+        const itemId = e.target.dataset.calLog;
+        const wkCal = getWeekCalisthenics();
+        const prev = wkCal[itemId] && typeof wkCal[itemId] === "object" ? wkCal[itemId] : {};
+        wkCal[itemId] = { done: !!prev.done, log: e.target.value };
+        saveStore("hp_v6_calisthenics", calisthenicsState);
       }
     });
 
@@ -7609,6 +8044,7 @@
           sessionStarts = loadStore("hp_v6_session_start", {});
           summaryShown = loadStore("hp_v6_summary_shown", {});
           streakData = normalizeStreak(loadStore("hp_v6_streak", { count: 0, finishedSessions: {} }));
+          calisthenicsState = normalizeCalisthenicsState(loadStore("hp_v6_calisthenics", {}));
 
           renderWeekStepper();
           renderAutoTimerBtn();

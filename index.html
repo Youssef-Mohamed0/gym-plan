@@ -1010,7 +1010,14 @@
     .daily-item-vids {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
+    }
+
+    .daily-item-vids .vid-btn {
+      width: auto;
+      min-height: 36px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
     }
 
     /* 2-Column Glassmorphic Workout Grid */
@@ -2877,6 +2884,20 @@
       gap: 6px 10px;
     }
 
+    .cal-item-vids {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cal-item-vids .vid-btn {
+      width: auto;
+      min-height: 36px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+    }
+
     .cal-check-wrap {
       display: inline-flex;
       align-items: center;
@@ -3310,7 +3331,12 @@
             <div><strong class="ltr" style="font-size:0.9rem;">Pelvic Floor / Kegels (3×10, 3–5s holds)</strong></div>
             <div style="font-size:0.82rem; color:var(--muted);">4 أيام/أسبوع — ثبات قاع الحوض والتحكم في الضغط الداخلي للبطن.</div>
           </div>
-          <a class="vid-btn vid-yt" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=U9ZBHDHbm74">▶ يوتيوب</a>
+          <div class="daily-item-vids">
+            <a class="vid-btn vid-ar" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=webwmOi5eig">▶ شرح أخصائي حوض - عربي</a>
+            <a class="vid-btn vid-yt" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=LkYzw2RbWLk">▶ شرح مصري - د. علاج طبيعي</a>
+            <a class="vid-btn vid-yt" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=U9ZBHDHbm74">▶ شرح إنجليزي</a>
+            <a class="vid-btn vid-yt" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=cJUlTNc9_Fs">▶ مرجع إنجليزي إضافي</a>
+          </div>
         </div>
       </div>
     </section>
@@ -3911,6 +3937,13 @@
       { label: "▶ شرح سريع - إنجليزي", url: "https://www.youtube.com/watch?v=3ctIwvT823s", cls: "vid-yt" }
     ];
 
+    const KEGELS_VIDEOS_SET = [
+      { label: "▶ شرح أخصائي حوض - عربي", url: "https://www.youtube.com/watch?v=webwmOi5eig", cls: "vid-ar" },
+      { label: "▶ شرح مصري - د. علاج طبيعي", url: "https://www.youtube.com/watch?v=LkYzw2RbWLk", cls: "vid-yt" },
+      { label: "▶ شرح إنجليزي", url: "https://www.youtube.com/watch?v=U9ZBHDHbm74", cls: "vid-yt" },
+      { label: "▶ مرجع إنجليزي إضافي", url: "https://www.youtube.com/watch?v=cJUlTNc9_Fs", cls: "vid-yt" }
+    ];
+
     const EMBEDDED_NECK_TEMPLATES = [
       {
         suffix: "n1", en: "Neck Flexion (Curl · نايم على ضهرك)", muscle: "رقبة أمامية", type: "yt", url: "https://www.youtube.com/watch?v=2_RPQ3d-qFA", videoSet: NECK_VIDEOS_SET, work: "2 × 12–20", workSets: 2, reps: "12–20", topReps: 20, rest: "60s", restSec: 60, cue: "نايم على ضهرك (Curl): ارفع الدقن لصدرك ببطء بباند خفيف أو وزن الرأس — يوم 2 و 4.",
@@ -3955,30 +3988,63 @@
       }
     ];
 
-    const PULL_UP_VIDEOS_SET = [
-      { cls: "vid-ar", url: "https://www.youtube.com/watch?v=5j2XeUzsc8g", label: "▶ شرح عربي أساسي" },
-      { cls: "vid-yt", url: "https://www.youtube.com/watch?v=X4Wi4f6YZWE", label: "▶ بديل عربي: مسار العقلة" },
-      { cls: "vid-yt", url: "https://www.youtube.com/watch?v=x3NPAxiMRPw", label: "▶ شرح إنجليزي سريع" }
-    ];
-
     const CALISTHENICS_FINISHERS = {
       1: {
         dayBadge: "Push A",
         subtitle: "ثبات وتوازن على المتوازي وضغط ببطء (معصم محايد)",
         unlockTrack: null,
         items: [
-          { id: "cal_d1_1", en: "Parallel Bar Support Hold", spec: "2×25s", placeholder: "مثال: 25s / 25s", cue: "ادفع المتوازي لتحت بأكتاف مفرودة بعيد عن الودان وجسم مشدود بالكامل." },
-          { id: "cal_d1_2", en: "Tempo Push-Ups (on DB Handles)", spec: "2×8–12 · 3s eccentric", placeholder: "مثال: 10 / 9", cue: "امسك مقابض الدمبل لمعصم محايد، وانزل ببطء 3 ثواني كاملين لكل عدة." }
+          {
+            id: "cal_d1_1",
+            en: "Parallel Bar Support Hold",
+            spec: "2×25s",
+            placeholder: "مثال: 25s / 25s",
+            cue: "اطلع على المتوازي وافرد كوعك وازق كتفك لتحت بعيد عن ودنك واثبت بقبضة محايدة",
+            videos: [
+              { cls: "vid-ar", url: "https://www.youtube.com/watch?v=_vPttkLHZMw", label: "▶ شرح الحركة (42ث)" },
+              { cls: "vid-yt", url: "https://www.youtube.com/watch?v=eLI7t-5wHno", label: "▶ شرح تفصيلي" }
+            ]
+          },
+          {
+            id: "cal_d1_2",
+            en: "Tempo Push-Ups (on DB Handles)",
+            spec: "2×8–12",
+            placeholder: "مثال: 10 / 9",
+            cue: "ضغط على مقابض دمبل عشان رسغك يفضل مستقيم، انزل ببطء 3 ثواني واطلع",
+            videos: [
+              { cls: "vid-ar", url: "https://www.youtube.com/watch?v=qfFF4gVtavw", label: "▶ ضغط على الدمبل" },
+              { cls: "vid-yt", url: "https://www.youtube.com/watch?v=MO10KOoQx5E", label: "▶ الأداء الصح للضغط" }
+            ]
+          }
         ]
       },
       2: {
-        dayBadge: "Pull-Up Unlock Track 1",
+        dayBadge: "مسار العقلة 1",
         subtitle: "المرحلة الأولى لأول عدة عقلة: تفعيل الكتف والنزول البطيء",
         unlockTrack: "track1",
-        videos: PULL_UP_VIDEOS_SET,
         items: [
-          { id: "cal_d2_1", en: "Scapular Pull-Ups", spec: "2×8–10", placeholder: "مثال: 10 / 9", cue: "اتعلق بذراعين مفرودين تماماً واسحب لوحي الكتف لتحت فقط لتنشيط اللاتس والقبضة." },
-          { id: "cal_d2_2", en: "Slow Negative Pull-Ups", spec: "3×3–4 · 5s descent", placeholder: "مثال: 4×5s / 3×5s", cue: "انط لأعلى نقطة (الدقن فوق البار)، وانزل بأبطأ تحكم ممكن (5 ثواني كاملة لكل عدة)." }
+          {
+            id: "cal_d2_1",
+            en: "Scapular Pull-Ups",
+            spec: "2×8–10",
+            placeholder: "مثال: 10 / 9",
+            cue: "اتشعلق وذراعك مفرود تمامًا، اسحب لوح كتفك لتحت وراسك تطلع شوية لفوق من غير ما تثني كوعك",
+            videos: [
+              { cls: "vid-ar", url: "https://www.youtube.com/watch?v=9M8ylnbriB0", label: "▶ شرح سريع (13ث)" },
+              { cls: "vid-yt", url: "https://www.youtube.com/watch?v=-ZIpSoTRsuE", label: "▶ شرح تفصيلي" }
+            ]
+          },
+          {
+            id: "cal_d2_2",
+            en: "Slow Negative Pull-Ups",
+            spec: "3×3–4",
+            placeholder: "مثال: 4×5s / 3×5s",
+            cue: "اطلع بنطة أو كرسي لدقنك فوق البار، وانزل ببطء شديد في 5 ثواني؛ استعمل Straps لو الرسغ تعب",
+            videos: [
+              { cls: "vid-ar", url: "https://www.youtube.com/watch?v=3w8Pnbl70SQ", label: "▶ شرح النيجاتيف (55ث)" },
+              { cls: "vid-yt", url: "https://www.youtube.com/watch?v=5j2XeUzsc8g", label: "▶ دليل العقلة عربي" }
+            ]
+          }
         ]
       },
       3: {
@@ -3986,17 +4052,55 @@
         subtitle: "تقوية القبضة وتخفيف ضغط الفقرات بعد السكوات",
         unlockTrack: null,
         items: [
-          { id: "cal_d3_1", en: "Dead Hang", spec: "2×30–45s", placeholder: "مثال: 35s / 40s", cue: "اتعلق على البار بأكتاف نشطة لتقوية الساعدين والقبضة وفرد العمود الفقري." },
-          { id: "cal_d3_2", en: "Hollow Body Hold", spec: "2×20–30s", placeholder: "مثال: 25s / 25s", cue: "ثبّت أسفل الظهر على الأرض تماماً واشدد البطن والأرجل لأقوى جسم متصل." }
+          {
+            id: "cal_d3_1",
+            en: "Dead Hang",
+            spec: "2×30–45s",
+            placeholder: "مثال: 35s / 40s",
+            cue: "اتشعلق حر على البار بقبضة كاملة مع شد خفيف في الكتف لتقوية القبضة وفك ضغط الضهر",
+            videos: [
+              { cls: "vid-ar", url: "https://www.youtube.com/watch?v=dOCQjaasbGs", label: "▶ شرح الحركة (55ث)" }
+            ]
+          },
+          {
+            id: "cal_d3_2",
+            en: "Hollow Body Hold",
+            spec: "2×20–30s",
+            placeholder: "مثال: 25s / 25s",
+            cue: "نام على ضهرك، اضغط أسفل ضهرك في الأرض تمامًا، وارفع رجلك وكتفك شوية عن الأرض واثبت",
+            videos: [
+              { cls: "vid-ar", url: "https://www.youtube.com/watch?v=hf00_b2sRdc", label: "▶ شرح الحركة" },
+              { cls: "vid-yt", url: "https://www.youtube.com/watch?v=uZqTUwq96iU", label: "▶ تدرج للمبتدئين" }
+            ]
+          }
         ]
       },
       4: {
-        dayBadge: "Pull-Up Unlock Track 2",
+        dayBadge: "مسار العقلة 2",
         subtitle: "المرحلة الثانية لأول عدة عقلة: الثبات العلوي والسحب المائل",
         unlockTrack: "track2",
         items: [
-          { id: "cal_d4_1", en: "Top Hold (Chin Over Bar)", spec: "2×10–15s", placeholder: "مثال: 12s / 15s", cue: "اثبت أعلى نقطة والدقن فوق البار مع شد الكتفين للخلف وأسفل بدون شد الرقبة." },
-          { id: "cal_d4_2", en: "Inverted / Australian Rows", spec: "2×8–12", placeholder: "مثال: 12 / 10", cue: "تحت بار منخفض أو Smith Machine، جسم مستقيم تماماً واسحب الصدر حتى يلمس البار." }
+          {
+            id: "cal_d4_1",
+            en: "Top Hold (Chin Over Bar)",
+            spec: "2×10–15s",
+            placeholder: "مثال: 12s / 15s",
+            cue: "اطلع بنطة لحد ما دقنك تعدي البار واثبت فوق بأقصى تحكم ممكن",
+            videos: [
+              { cls: "vid-ar", url: "https://www.youtube.com/watch?v=ONNyO6FiLL4", label: "▶ شرح الحركة (60ث)" }
+            ]
+          },
+          {
+            id: "cal_d4_2",
+            en: "Inverted / Australian Rows",
+            spec: "2×8–12",
+            placeholder: "مثال: 12 / 10",
+            cue: "ظبّط بار السمث على مستوى خصرك، نام تحته واسحب صدرك ناحية البار وجسمك مفرود",
+            videos: [
+              { cls: "vid-ar", url: "https://www.youtube.com/watch?v=XZV9IwluPjw", label: "▶ شرح على السمث" },
+              { cls: "vid-yt", url: "https://www.youtube.com/watch?v=5W8F6MzZ8Rk", label: "▶ تدرج للمبتدئين" }
+            ]
+          }
         ]
       },
       5: {
@@ -4004,8 +4108,28 @@
         subtitle: "توازن الرجل الواحدة وقوة الكور المتقدمة",
         unlockTrack: null,
         items: [
-          { id: "cal_d5_1", en: "L-Sit Tuck Hold (Parallel Bars)", spec: "2×10–15s", placeholder: "مثال: 15s / 12s", cue: "ادفع المتوازي لتحت وارفـع الركبتين للصدر بأقصى تحكم في أسفل البطن." },
-          { id: "cal_d5_2", en: "Assisted Pistol Squat", spec: "2×6 / leg", placeholder: "مثال: 6+6 / 6+6", cue: "امسك دعامة خفيفة للتوازن وانزل على رجل واحدة بتحكم كامل لكل جنب." }
+          {
+            id: "cal_d5_1",
+            en: "L-Sit Tuck Hold (Parallel Bars)",
+            spec: "2×10–15s",
+            placeholder: "مثال: 15s / 12s",
+            cue: "اسند على المتوازي بقبضة محايدة، وارفع ركبتيك ناحية صدرك واثبت",
+            videos: [
+              { cls: "vid-ar", url: "https://www.youtube.com/watch?v=wQJC9JqPr3U", label: "▶ شكل الحركة (10ث)" },
+              { cls: "vid-yt", url: "https://www.youtube.com/watch?v=cu0fHp8HCDo", label: "▶ تدرج L-Sit" }
+            ]
+          },
+          {
+            id: "cal_d5_2",
+            en: "Assisted Pistol Squat",
+            spec: "2×6 / leg",
+            placeholder: "مثال: 6+6 / 6+6",
+            cue: "امسك عمود أو بار السمث بإيدك وانزل سكوات على رجل واحدة بتحكم كامل",
+            videos: [
+              { cls: "vid-ar", url: "https://www.youtube.com/watch?v=rATUO72cLQg", label: "▶ شرح سريع (57ث)" },
+              { cls: "vid-yt", url: "https://www.youtube.com/watch?v=vq5-vdgJc0I", label: "▶ شرح Squat Univ" }
+            ]
+          }
         ]
       }
     };
@@ -4062,16 +4186,15 @@
         </div>
       ` : "";
 
-      const videosHtml = Array.isArray(cfg.videos) && cfg.videos.length > 0 ? `
-        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
-          ${cfg.videos.map(v => `<a class="vid-btn ${v.cls || "vid-yt"}" style="width:auto; min-height:34px; padding:5px 10px; font-size:0.78rem;" target="_blank" rel="noopener" href="${v.url}">${v.label}</a>`).join("")}
-        </div>
-      ` : "";
-
       const itemsHtml = cfg.items.map(item => {
         const entry = wkCal[item.id] || {};
         const done = !!entry.done;
         const safeLog = escHtmlText(entry.log || "");
+        const itemVidsHtml = Array.isArray(item.videos) && item.videos.length > 0 ? `
+          <div class="cal-item-vids">
+            ${item.videos.map(v => `<a class="vid-btn ${v.cls || "vid-yt"}" target="_blank" rel="noopener" href="${v.url}">${v.label}</a>`).join("")}
+          </div>
+        ` : "";
         return `
           <div class="cal-item-row ${done ? "done" : ""}" data-cal-row="${item.id}">
             <div class="cal-item-top">
@@ -4081,6 +4204,7 @@
               </label>
               <span class="badge badge-work ltr">${item.spec}</span>
             </div>
+            ${itemVidsHtml}
             <p class="ex-cue" style="margin:0;">${item.cue}</p>
             <div class="cal-log-row">
               <label for="cal-log-${item.id}" style="font-size:0.78rem; color:var(--muted); font-weight:800;">سجل الثبات / العدات:</label>
@@ -4096,7 +4220,7 @@
             <div>
               <div class="cal-head-title">
                 <span>⚡ تحدي قوة الجسم <span style="unicode-bidi:isolate; display:inline-block;">(<span class="ltr">Calisthenics Finisher</span> · 5 د)</span></span>
-                <span class="badge ltr">${cfg.dayBadge}</span>
+                <span class="badge ${/[A-Za-z]/.test(cfg.dayBadge) ? "ltr" : ""}">${cfg.dayBadge}</span>
               </div>
               <div class="cal-head-sub">${cfg.subtitle}</div>
             </div>
@@ -4107,7 +4231,6 @@
           </button>
           <div class="cal-body" ${isOpen ? "" : "hidden"}>
             ${milestoneHtml}
-            ${videosHtml}
             ${itemsHtml}
           </div>
         </section>
@@ -5588,7 +5711,7 @@
               </div>
             </label>
             <div class="daily-item-vids">
-              <a class="vid-btn vid-yt" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=U9ZBHDHbm74">▶ يوتيوب</a>
+              ${KEGELS_VIDEOS_SET.map(v => `<a class="vid-btn ${v.cls}" target="_blank" rel="noopener" href="${v.url}">${v.label}</a>`).join("")}
             </div>
           </div>
         </div>
